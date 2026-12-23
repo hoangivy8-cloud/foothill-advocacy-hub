@@ -244,6 +244,7 @@ section h2{text-shadow:2px 2px 0 var(--tea2)}
 /* forms */
 .formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px;margin-top:24px;align-items:start}
 form{display:grid;gap:14px}
+#pollForm,#fbForm,#joinForm{display:grid;gap:18px}
 label{font-weight:700;display:block}
 .hint{font-weight:600;color:var(--soft);font-size:14px}
 input[type=text],input[type=email],textarea{width:100%;font:16px "Plus Jakarta Sans",sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
@@ -517,7 +518,7 @@ footer p{color:#d8c4b2;margin-top:8px}
     <h2>What should we fight for next?</h2>
     <p class="lead">Pick up to three issues. This is how we find out what Foothill students actually care about.</p>
     <div class="formGrid">
-      <form class="card" id="pollForm">
+      <form class="card frameB" id="pollForm">
         <div><label>Your top three</label><div class="chips" id="pollChips"></div></div>
         <div><label for="pollOther">Something else?</label><input type="text" id="pollOther" placeholder="Parking, Wi-Fi, class times..."></div>
         <button class="btn" type="submit">Submit my picks</button>
