@@ -719,6 +719,20 @@ footer{background:#3d0f18!important}
 .ctaGlow.frameB .acc{color:#ffc68f}
 .ctaGlow.frameB .b1{background:#ffc68f;color:#3d0f18}.ctaGlow.frameB .b1::before{background:#7b1e2e}
 .ctaGlow.frameB>.fbCv{color:#f0405c;outline-color:#ffc09a}
+/* ===== Moving backgrounds and highlighted sentences (Ivy, Dec 22), modelled on React Bits */
+.fx>.fxCv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.wmPause.fxPause{top:12px;bottom:auto;right:12px;z-index:2;background:#5e1422;color:#fff8ef;border-color:rgba(255,248,239,.35)}
+@media (max-width:760px){.wmPause.fxPause{top:0;right:0}}
+.view:not(#v-boba-bills) .fx[data-fx=stream].hero{background:radial-gradient(70% 60% at 50% 100%,#6a1830 0%,transparent 75%),#2a0813;padding-bottom:clamp(210px,24vw,300px)}
+.view:not(#v-boba-bills) .fx[data-fx=waves].hero{padding-block:clamp(88px,11vw,150px)}
+.bh mark{color:light-dark(#262222,#fff8ef);background:linear-gradient(var(--hl),var(--hl)) 0 50%/100% 100% no-repeat;padding:.08em .18em;margin-inline:-.04em}
+.bh{--hl:light-dark(#ffc68f,#7f2136)}
+.bhBig{font-size:clamp(18px,1.6vw,21px);line-height:1.6}
+.bh.wait{opacity:.25;filter:blur(8px)}.bh.wait mark{background-size:0 100%}
+.bh.go{transition:filter .8s var(--ease),opacity .8s var(--ease)}
+.bh.go mark{transition:background-size 1s var(--ease) calc(.4s + var(--i,0)*.18s)}
+.bh{color:var(--ink)}
+@media (hover:hover){.bh:has(mark:hover){color:color-mix(in srgb,var(--ink) 72%,transparent)}}
 /* ===== Sharp corners (Ivy, Dec 12): every rounded corner becomes a square one.
    Only true circles stay round: dots, numbered step markers, avatars, the SSCCC seal, boba pearls and the soft glows. */
 *,*::before,*::after{border-radius:0!important}
@@ -1106,7 +1120,7 @@ footer{background:#3d0f18!important}
 <main>
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="band hero"><div class="wrap">
+  <div class="band hero fx" data-fx="glitter"><button class="wmPause fxPause" type="button" aria-label="Pause background motion" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7Z"/></svg></button><div class="wrap">
     <a class="whatsnew" href="#boba-bills"><span class="wn1"><i></i>What's new</span><span class="wn2">Boba &amp; Bills launches the Hub in January 2027</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     <h1>Your voice goes <span class="acc">beyond the classroom.</span></h1>
     <p class="lede">Discover the decisions shaping your education, meet your student representatives, and learn how to make change at Foothill and across California.</p>
@@ -1250,7 +1264,7 @@ footer{background:#3d0f18!important}
   <div class="band" style="background:color-mix(in srgb,var(--bur) 7%,var(--bg))"><div class="wrap split">
     <div>
       <h2 class="sealH2"><img class="seal" src="img/ssccc-seal.svg" alt="SSCCC seal" width="136" height="136">What is SSCCC?</h2>
-      <p>The Student Senate for California Community Colleges represents all 1.8 million students at California's 116 community colleges at the state level. Its authority comes from Title 5, §50002, which guarantees students “a formal and effective means for participating in the formation of state policies that have or may have a significant impact on students.”</p>
+      <p class="bh bhBig">The Student Senate for California Community Colleges represents <mark>all 1.8 million students</mark> at California's 116 community colleges at the state level. Its authority comes from <mark>Title 5, §50002</mark>, which guarantees students “a formal and effective means for <mark>participating in the formation of state policies</mark> that have or may have a significant impact on students.”</p>
       <div class="facts"><div><b>1.8M</b><span>students represented</span></div><div><b>116</b><span>colleges</span></div><div><b>10</b><span>regions, including our Region IV</span></div><div><b>25+</b><span>statewide committees with student seats</span></div></div>
       <p>Its work rests on three pillars: <strong>system participatory governance</strong>, appointing students to committees, advisory groups and task forces; <strong>legislative and policy advocacy</strong>, setting priorities each fall and pushing for state and federal bills; and <strong>regional support and development</strong>, helping student governments in each region lead and advocate.</p>
       <p><strong>Foothill College is part of Region IV.</strong> Here at Foothill, the Associated Students of Foothill College (ASFC) is our student government. Our delegate carries Foothill's concerns to Region IV and to the Delegate Assembly, which passes the resolutions that guide SSCCC's advocacy.</p>
@@ -1571,19 +1585,19 @@ footer{background:#3d0f18!important}
 <a class="initCard initBb" href="#boba-bills"><span class="initK">Events</span><h3>Boba &amp; Bills</h3><p>Engage and educate the student population.</p><span class="go">Go to Boba &amp; Bills</span></a>
 </div>
 <div class="wg" id="get-involved-insight" style="margin-top:18px">
-<div class="wgHead"><span class="initK">Research</span><h2>INSIGHT</h2><p><b>Understand student problems through evidence.</b> INSIGHT turns research findings into actionable recommendations that improve the student experience, starting with registration: do students know they get priority registration, where they hear about it, why windows get missed, whether online students face different barriers, and how they&#8217;d like to be reminded.</p></div>
+<div class="wgHead"><span class="initK">Research</span><h2>INSIGHT</h2><p class="bh"><b><mark>Understand student problems</mark> through evidence.</b> INSIGHT turns research findings into <mark>actionable recommendations</mark> that improve the student experience, starting with registration: do students know they get priority registration, where they hear about it, why windows get missed, whether online students face different barriers, and how they&#8217;d like to be reminded.</p></div>
 <ol class="wgTeams"><li><b>Student outreach</b><span>Recruit survey participants across campus events, online classes and student programs.</span></li><li><b>Survey development</b><span>Review questions for clarity, accessibility and potential bias.</span></li><li><b>Communication</b><span>Audit registration emails, newsletters and Canvas announcements, and design reminder ideas with students.</span></li><li><b>Research coordination</b><span>Led by Ivy Hoang with Dr. Kuo: methodology, approved data analysis, interpretation and recommendations.</span></li></ol>
 <div class="wgFoot"><span class="ph">Survey coming soon</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="#research">See the research</a><a class="btn b1" href="#get-involved-join">Join INSIGHT</a></span></div>
 </div>
 <div class="wg" id="get-involved-impact" style="margin-top:18px">
-<div class="wgHead"><span class="initK">Policy</span><h2>IMPACT</h2><p><b>Develop policy solutions and resolutions.</b> IMPACT takes what students tell us and what INSIGHT finds, and turns it into concrete proposals: SSCCC resolutions, letters to legislators and recommendations to ASFC and the college.</p></div>
+<div class="wgHead"><span class="initK">Policy</span><h2>IMPACT</h2><p class="bh"><b>Develop <mark>policy solutions and resolutions</mark>.</b> IMPACT takes what students tell us and what INSIGHT finds, and turns it into <mark>concrete proposals</mark>: SSCCC resolutions, letters to legislators and recommendations to ASFC and the college.</p></div>
 <div class="wgFoot"><span class="ph">Details coming soon</span><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="#toolkit-resolution">How to write a resolution</a><a class="btn b1" href="#get-involved-join">Join IMPACT</a></span></div>
 </div>
 </div></div>
 <div id="get-involved-join" class="bbx giJoin"></div>
 </section>
 <section class="view" id="v-your-voice">
-<div class="band hero"><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Your <span class="acc">Voice</span></h1><p class="lede">Tell us what affects your education. Your answers decide what Foothill student leaders fight for.</p></div></div>
+<div class="band hero fx" data-fx="stream"><button class="wmPause fxPause" type="button" aria-label="Pause background motion" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7Z"/></svg></button><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Your <span class="acc">Voice</span></h1><p class="lede">Tell us what affects your education. Your answers decide what Foothill student leaders fight for.</p></div></div>
 <div id="your-voice-poll" class="bbx yvPoll"></div>
 <div class="band"><div class="wrap">
 <div class="head"><h2>More ways to be heard</h2></div>
@@ -1707,7 +1721,7 @@ Resolved, that the Student Senate for California Community Colleges [second acti
 </div></div>
 </section>
 <section class="view" id="v-research">
-<div class="band hero"><div class="wrap"><p class="tag">Student Research &amp; Innovation</p><h1>Better data. <span class="acc">Better student experiences.</span></h1><p class="lede">Turning student experiences into evidence-informed campus improvements.</p></div></div>
+<div class="band hero fx" data-fx="waves"><button class="wmPause fxPause" type="button" aria-label="Pause background motion" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7Z"/></svg></button><div class="wrap"><p class="tag">Student Research &amp; Innovation</p><h1>Better data. <span class="acc">Better student experiences.</span></h1><p class="lede">Turning student experiences into evidence-informed campus improvements.</p></div></div>
 <div class="band" id="research-featured" style="padding-top:8px"><div class="wrap"><div class="rsFeat">
 <div><p class="tag" style="margin:0">Featured research project</p><h2>Understanding Priority Registration</h2>
 <p class="rsLbl">Previously reported findings</p>
@@ -1809,7 +1823,7 @@ Resolved, that the Student Senate for California Community Colleges [second acti
 <section class="band" id="tonight">
   <div class="wrap">
     <h2>What happens at Boba &amp; Bills</h2>
-    <p class="lead">Grab a drink, sit with other Foothill students, and talk about the decisions that shape your classes, costs and campus. Here is what launch day is for.</p>
+    <p class="lead bh">Grab a drink, <mark>sit with other Foothill students</mark>, and talk about <mark>the decisions that shape your classes, costs and campus</mark>. Here is what launch day is for.</p>
     <div class="cols">
       <div class="card"><div class="goal"><span class="dot"></span><h3>Meet your student reps</h3></div><p>Find out who speaks for Foothill students at ASFC, in Region IV and at the statewide Student Senate (SSCCC).</p></div>
       <div class="card"><div class="goal"><span class="dot"></span><h3>See how bills reach your classroom</h3></div><p>A short, plain-language walk through how a California bill becomes law and where students can weigh in.</p></div>
@@ -2451,6 +2465,96 @@ document.querySelectorAll('.frameB').forEach(host=>{
   pulses.push({t:0,s:m===y?x:m===w-x?w+y:m===h-y?w+h+w-x:2*w+h+h-y});if(pulses.length>6)pulses.shift()});
  cv.addEventListener('webglcontextlost',()=>{seen=false;sync();cv.remove();host.classList.remove('fbOn')});
 })});
+</script>
+<script>
+/* Highlighted sentences: a .bh paragraph sharpens as it scrolls in, then each <mark> sweeps on */
+addEventListener('DOMContentLoaded',()=>{
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('go');e.target.classList.remove('wait')}),{threshold:.4,rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.bh').forEach(p=>{p.querySelectorAll('mark').forEach((m,i)=>m.style.setProperty('--i',i));p.classList.add('wait');io.observe(p)})});
+/* Moving backgrounds for .fx heroes: glitter (Home), stream (Your Voice), waves (Student Research).
+   They dim behind the words, stop off screen, can be paused, and hold still for reduced motion. */
+addEventListener('DOMContentLoaded',()=>{
+const HEAD=`precision highp float;uniform vec2 R,P;uniform float D,T,I,C,N;uniform vec4 B;uniform sampler2D G;
+float h1(float n){return fract(sin(n*91.345)*47453.5);}
+vec2 h2(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));q+=dot(q,q.yzx+33.33);return fract((q.xx+q.yz)*q.zy);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i).x,h2(i+vec2(1,0)).x,f.x),mix(h2(i+vec2(0,1)).x,h2(i+vec2(1,1)).x,f.x),f.y);}
+float glyph(float k,vec2 f){return texture2D(G,vec2((k+clamp(f.x,.02,.98))/N,f.y)).a;}
+// 0 behind the words, 1 well clear of them
+float clear(vec2 p,float soft){vec2 d=max(abs(p-B.xy)-B.zw,0.);return smoothstep(0.,soft,length(d));}
+const vec3 CREAM=vec3(1.,.96,.9),CAR=vec3(1.,.74,.48),ROSE=vec3(1.,.42,.54),PLUM=vec3(.8,.56,.88);
+`;
+const FX={
+glitter:{chars:' ',still:7,body:`
+void main(){vec2 p=gl_FragCoord.xy/D;p.y=R.y-p.y;vec2 o=B.xy,q=(p-o)/min(R.y,900.);float r=length(q);vec2 dir=q/max(r,1e-3);vec3 c=vec3(0.);
+ for(int i=0;i<12;i++){float fi=float(i),z=fract(fi/12.+T*.035),sc=mix(15.,1.1,pow(z,.7));vec2 g=q*sc+fi*17.31,id=floor(g),f=fract(g)-.5;vec2 a=h2(id+fi*3.7),b=h2(id+91.+fi);
+  vec2 v=f-(a-.5)*.5;float al=dot(v,dir),ac=dot(v,vec2(-dir.y,dir.x)),len=1.+3.2*z*smoothstep(.05,.7,r);
+  float px=sc/min(R.y,900.),w=max(.018+.03*b.x*b.x,px*1.1);float d=length(vec2(al/len,ac));
+  float core=smoothstep(w,w*.25,d),halo=.12*smoothstep(w*4.,0.,d);
+  float tw=pow(.5+.5*sin(T*(1.4+3.*b.y)+a.x*40.),9.);
+  float sp=tw*(exp(-abs(v.x)/.012)*exp(-abs(v.y)/.09)+exp(-abs(v.y)/.012)*exp(-abs(v.x)/.09))*.55;
+  float near=1.-smoothstep(0.,230.,length(p-P)),fl=C>=0.?exp(-C*2.6)*(1.-smoothstep(0.,120.+C*900.,length(p-P))):0.;
+  vec3 k=b.y<.42?CREAM:b.y<.68?CAR:b.y<.86?ROSE:PLUM;k=mix(k,CREAM,tw*.7);
+  float show=step(.2,a.y)*smoothstep(0.,.18,z)*smoothstep(1.,.82,z);
+  c+=k*(core*(.45+1.1*tw+near*.9+fl*2.)+halo*(tw+near+fl)+sp*smoothstep(.45,.0,max(abs(f.x),abs(f.y))))*show;}
+ c*=1.35*mix(R.x<600.?.42:.2,1.,clear(p,min(150.,R.x*.12)))*I;float a=clamp(max(c.r,max(c.g,c.b)),0.,1.);gl_FragColor=vec4(min(c,1.),a);}`},
+stream:{chars:'YOURVOICE',still:9,body:`
+const float E=1.65;
+void main(){vec2 p=gl_FragCoord.xy/D;p.y=R.y-p.y;float U=max(R.x*.5,430.);vec2 o=vec2(R.x*.5,R.y-min(118.,R.y*.24)),q=(p-o)/U;float x=max(abs(q.x),.004),sd=sign(q.x),g=pow(x,E)*.95+.012,s=-q.y/g,aw=1./(U*g);vec3 c=vec3(0.);
+ float along=pow(x,1.-E)/(E-1.)/.95;
+ float ends=smoothstep(.03,.2,x),in1=smoothstep(0.,.25,I*1.5-x);
+ // fine lines of light
+ for(int k=0;k<2;k++){float n=k==0?7.:15.,v=s*n*.5+float(k)*3.3,id=floor(v),f=abs(fract(v)-.5);float e=h1(id+float(k)*57.+(sd>0.?9.:0.));float wd=.02+aw*n*.55;
+  float pulse=.45+.9*pow(.5+.5*sin(q.x*5.-T*(.6+e)+e*40.),4.);
+  vec3 kc=e<.35?ROSE:e<.65?CAR:PLUM;c+=kc*smoothstep(wd,0.,f)*pulse*(k==0?.75:.34)*step(.28,e)*smoothstep(8.,3.,abs(s));c+=kc*exp(-f*9.)*.07*pulse*step(.28,e)*smoothstep(8.,3.,abs(s));}
+ // ribbons that carry the letters
+ for(int k=0;k<6;k++){float fk=float(k),s0=k<4?.95+fk*1.15:-.9-(fk-4.)*1.3,ds=.62,t=(s-s0)/ds;if(abs(t)<.5){
+   float cs=ds/3.,v=(t+.5)*3.,row=floor(v),u=-sd*along/cs/.72;// u grows left to right on both halves, so words read forwards and drift right
+   float w=u-T*(1.6+h1(row+fk*5.)*1.1),id=floor(w);vec2 f=vec2(fract(w),1.-fract(v));
+   float px=U*g*cs;float a=glyph(mod(id,N),f);float lum=.35+.65*h2(vec2(id,row+fk*7.)).x;
+   float near=1.-smoothstep(0.,170.,length(p-P));vec3 kc=mod(fk,3.)<1.?CAR:mod(fk,3.)<2.?ROSE:PLUM;
+   c+=mix(kc,CREAM,.35)*a*(lum+near*.9)*smoothstep(3.5,8.,px)*.95;c+=kc*.10*(1.-abs(t)*2.);}}
+ c*=ends*in1;
+ // the beam everything runs into, with a pulse heading right
+ float y=abs(q.y)*U,gl=exp(-x*2.6),be=exp(-y/1.6)*(.45+gl)+exp(-y/11.)*.5*gl+exp(-length(vec2(q.x*.55,q.y*2.4))*7.)*.55;
+ float bt=mod(T,6.)/2.2,bx=mix(-1.2,1.3,bt),pu=exp(-pow((q.x-bx)*5.,2.))*step(bt,1.);if(C>=0.){float cx=(P.x-o.x)/U+C*1.3;pu+=exp(-pow((q.x-cx)*5.,2.))*exp(-C*.8);}
+ float fr=smoothstep(.45,1.,q.x)*exp(-y/(6.+20.*q.x*q.x));
+ c+=(mix(CAR,CREAM,.6)*be*.9+CREAM*pu*(exp(-y/2.4)+.4*exp(-y/22.))+CAR*fr*(.45+pu))*smoothstep(0.,.4,I);
+ c*=mix(.16,1.,clear(p,120.));float a=clamp(max(c.r,max(c.g,c.b)),0.,1.);gl_FragColor=vec4(min(c,1.),a);}`},
+waves:{chars:' .:-+*=%@#',still:5,body:`
+void main(){vec2 p=gl_FragCoord.xy/D;p.y=R.y-p.y;float S=R.x<600.?13.:16.;vec2 id=floor(p/S),f=fract(p/S),q=(id+.5)*S/420.;
+ float near=1.-smoothstep(0.,210.,length((id+.5)*S-P)),rp=C>=0.?exp(-C*1.5)*sin(length((id+.5)*S-P)/26.-C*14.)*exp(-abs(length((id+.5)*S-P)-C*420.)/110.):0.;
+ float t=T*.22;for(int i=0;i<3;i++){float n=vn(q*1.5+vec2(t,-t*.6)+float(i)*4.1);float a=n*6.2832;q+=vec2(cos(a),sin(a))*(.16+.05*near);}
+ float w=.5+.5*sin((vn(q*1.25-vec2(t*.5,0))*3.2+q.x*.7)*3.1416+T*.35);w=clamp(w+near*.22+rp*.7,0.,.999);
+ float k=floor(w*N),a=glyph(k,vec2(f.x,f.y));vec3 c=mix(ROSE,mix(CAR,CREAM,.35),smoothstep(.45,.95,w));
+ float vis=mix(R.x<600.?.1:.05,.7,clear((id+.5)*S,min(150.,R.x*.14)))*smoothstep(0.,.35,I*1.35-id.x*S/R.x);a*=vis*(.4+.6*w);gl_FragColor=vec4(c*a,a);}`}};
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),all=[];let off=false;
+document.querySelectorAll('.fx').forEach(host=>{
+ const fx=FX[host.dataset.fx],btn=host.querySelector('.fxPause');let cv,gl,loc,w=0,h=0,d=1,cap=1.5,T=fx.still,I=calm.matches?1:0,raf=0,last=0,seen=false,px=-999,py=-999,clickT=-1,slow=0;
+ const start=()=>{cv=document.createElement('canvas');cv.className='fxCv';cv.setAttribute('aria-hidden','true');
+  gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power'});if(!gl)return false;
+  const pr=gl.createProgram();for(const[t,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,HEAD+fx.body]]){const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn('fx',host.dataset.fx,gl.getShaderInfoLog(o));gl.attachShader(pr,o)}
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+  loc={};['R','P','D','T','I','C','N','B','G'].forEach(k=>loc[k]=gl.getUniformLocation(pr,k));
+  const n=fx.chars.length,at2=document.createElement('canvas');at2.width=n*48;at2.height=48;const x=at2.getContext('2d');x.font='700 40px ui-monospace,Menlo,Consolas,monospace';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';[...fx.chars].forEach((c,i)=>x.fillText(c,i*48+24,26));
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,at2);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.uniform1f(loc.N,n);host.prepend(cv);addEventListener('fxsize',size);cv.addEventListener('webglcontextlost',()=>{seen=false;sync();cv.remove();btn.hidden=true});new ResizeObserver(size).observe(cv);return true};
+ const paint=()=>{if(!w)return;gl.uniform2f(loc.P,px,py);gl.uniform1f(loc.T,T);gl.uniform1f(loc.I,I);gl.uniform1f(loc.C,clickT);gl.drawArrays(gl.TRIANGLES,0,3)};
+ const size=()=>{w=cv.clientWidth;h=cv.clientHeight;if(!w)return;d=Math.min(cap,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(h*d);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(loc.R,w,h);gl.uniform1f(loc.D,d);
+  const o=cv.getBoundingClientRect(),b=[...host.querySelectorAll('.tag,.whatsnew,h1,.lede,.ctas')].map(e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()}).filter(r=>r.width),x0=Math.min(...b.map(r=>r.left))-o.left,x1=Math.max(...b.map(r=>r.right))-o.left,y0=Math.min(...b.map(r=>r.top))-o.top,y1=Math.max(...b.map(r=>r.bottom))-o.top;
+  gl.uniform4f(loc.B,(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2);paint()};
+ const tick=now=>{raf=requestAnimationFrame(tick);const ms=now-last,dt=Math.min(.05,ms/1000);last=now;T+=dt;I=Math.min(1,I+dt/1.6);if(clickT>=0&&(clickT+=dt)>4)clickT=-1;paint();
+  slow=ms>26&&ms<200?slow+1:Math.max(0,slow-1);if(slow>40&&cap>.6){cap=Math.max(.6,Math.min(cap,devicePixelRatio||1)*.75);slow=0;size()}};
+ const sync=()=>{if(seen&&!gl&&!start()){seen=false;return}if(!gl)return;const run=seen&&!off&&!calm.matches&&!document.hidden;btn.hidden=calm.matches;btn.setAttribute('aria-pressed',off);btn.setAttribute('aria-label',off?'Play background motion':'Pause background motion');
+  if(run&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}else if(!run&&raf){cancelAnimationFrame(raf);raf=0}if(!run&&seen){I=1;paint()}};
+ all.push(sync);new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;sync()},{threshold:.02}).observe(host);
+ const at=e=>{const r=host.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top};
+ host.addEventListener('pointermove',at);host.addEventListener('pointerleave',()=>{px=py=-999});
+ host.addEventListener('click',e=>{if(e.target.closest('a,button')||!e.clientX)return;at(e);clickT=0});
+ btn.addEventListener('click',()=>{off=!off;all.forEach(f=>f())})});
+document.addEventListener('visibilitychange',()=>all.forEach(f=>f()));calm.addEventListener('change',()=>all.forEach(f=>f()));document.fonts&&document.fonts.ready.then(()=>dispatchEvent(new Event('fxsize')));
+});
 </script>
 <script>
 /* Boba & Bills route script */
