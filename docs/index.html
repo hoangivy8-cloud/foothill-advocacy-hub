@@ -658,9 +658,11 @@ footer{border-top:0}
 .wmTabs button:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
 .wmSay{color:var(--ink);opacity:.85;margin:4px 0 6px;min-height:4.8em}
 .wmLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.wmStage{position:relative;min-height:460px;background-color:light-dark(#efe4d6,#221c1c);background-image:radial-gradient(circle,light-dark(rgba(94,20,34,.13),rgba(255,255,255,.08)) 1px,transparent 1.4px);background-size:14px 14px}
+.wmStage{position:relative;min-height:460px;background-color:light-dark(#fbf6ee,#1f1a1a);overflow:hidden}
+/* dotted land + signals: `color` is the land dot, `outline-color` the signal, read by the script */
+#wmSig{position:absolute;inset:0;width:100%;height:100%;display:block;color:light-dark(#d3b89c,#5d4c45);outline:0 solid light-dark(#7b1e2e,#e58592)}
 .wmStage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#wmCa{fill:light-dark(#fffaf2,#2f2828);stroke:light-dark(#b07a4f,#8a6a52);stroke-width:1.2;stroke-linejoin:round}
+#wmCa{fill:none;stroke:light-dark(#b07a4f,#8a6a52);stroke-opacity:.45;stroke-width:1;stroke-linejoin:round}
 .wmRing{fill:none;stroke:var(--bur);stroke-opacity:.28;stroke-dasharray:3 5}
 .wmLink{stroke:var(--bur);stroke-width:1.3;stroke-dasharray:2 5;stroke-opacity:0;transition:stroke-opacity .5s}
 .wmArc{fill:none;stroke:var(--bur);stroke-width:2.5;stroke-dasharray:6 7;opacity:0;transition:opacity .5s}
@@ -668,7 +670,16 @@ footer{border-top:0}
 .wmCap rect{fill:var(--bur);stroke:#fff;stroke-width:2}
 .wmStage text{font:650 12.5px "Plus Jakarta Sans",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fffaf2,#2f2828);stroke-width:4px;stroke-linejoin:round}
 .wmCap text{font-size:13.5px}
-.wmCol circle{fill:var(--panel);stroke:var(--bur);stroke-width:2.5}
+.wmCol circle{fill:var(--panel);stroke:var(--bur);stroke-width:2.5;transition:r .2s}
+.wmCol.hot circle{r:8px;fill:var(--bur)}
+.wmStage svg.canHit{cursor:pointer}
+.wmPause{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;background:var(--panel);color:var(--ink);border:1px solid var(--hair);cursor:pointer}
+.wmPause svg{position:static;width:20px;height:20px}
+.wmPause[hidden]{display:none}
+.wmPause:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.wmPause .pl,.wmPause[aria-pressed=true] .pz{display:none}.wmPause[aria-pressed=true] .pl{display:block}
+.whereMap.live .wmLink{display:none}
+.whereMap.live[data-level=state] .wmArc{opacity:.3}
 .wmCol text{opacity:0;transition:opacity .4s}
 .wmMe .wmPin{fill:#5e1422;stroke:#fff;stroke-width:2}
 .wmMe .wmDot{fill:#f7f1e6}
@@ -689,11 +700,9 @@ footer{border-top:0}
 .wmPulse{animation:wmPulse 2.6s ease-out infinite;transform-origin:0 -10px}
 .wmP2{animation-delay:1.3s}
 @keyframes wmPulse{0%{opacity:.35;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
-.wmArc{animation:wmFlow 1.2s linear infinite}
-.wmLink{animation:wmFlow 1.6s linear infinite}
-@keyframes wmFlow{to{stroke-dashoffset:-13}}}
+}
 @media(prefers-reduced-motion:reduce){.wmTabs button,.wmLink,.wmArc,.wmCap,.wmCol text{transition:none}}
-@media(max-width:560px){[data-level=region] .wmCol text{display:none}}
+@media(max-width:560px){[data-level=region] .wmCol:not(.hot) text{display:none}}
 @media(max-width:860px){.whereMap{grid-template-columns:minmax(0,1fr)}.wmInfo{border-right:0;border-bottom:1px solid var(--hair)}.wmStage{min-height:0;aspect-ratio:1/1.05}.wmSay{min-height:0}.wmStage text{font-size:11.5px}}
 </style>
 <style>
@@ -1078,12 +1087,14 @@ footer{border-top:0}
         </div>
       </div>
       <div class="wmStage">
+        <canvas id="wmSig" aria-hidden="true"></canvas>
         <svg id="wmSvg" role="img" aria-labelledby="wmSvgT"><title id="wmSvgT">Map of California showing Foothill College in Los Altos Hills, the other Region IV colleges, and the State Capitol in Sacramento</title>
           <g id="wmLand"><path id="wmCa" vector-effect="non-scaling-stroke"/></g>
           <g id="wmFx"></g>
           <g id="wmPts"></g>
         </svg>
         <span class="wmScale" id="wmScale" aria-hidden="true"></span>
+        <button class="wmPause" id="wmPause" type="button" aria-label="Pause map signals" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7Z"/></svg></button>
       </div>
     </div>
     <details class="wmList">
@@ -2161,6 +2172,7 @@ const box=lv=>{if(lv==='campus'){const[x,y]=F.p;return[x-20,y-13,x+20,y+11]}
 let W=0,H=0,cur=null,lv='campus',anim=0;
 const fit=b=>{const pad=Math.min(W,H)*.1,s=Math.min((W-2*pad)/(b[2]-b[0]),(H-2*pad)/(b[3]-b[1]));return{cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2,s}};
 const el=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||pts).appendChild(e);return e};
+let paintLand=()=>{},hot=-1;
 const draw=v=>{cur=v;const tx=W/2-v.s*v.cx,ty=H/2-v.s*v.cy,S=([x,y])=>[tx+v.s*x,ty+v.s*y];
  land.setAttribute('transform',`translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${v.s.toFixed(4)})`);
  pts.textContent='';fx.textContent='';const f=S(F.p),c=S(CAP.p);
@@ -2170,12 +2182,12 @@ const draw=v=>{cur=v;const tx=W/2-v.s*v.cx,ty=H/2-v.s*v.cy,S=([x,y])=>[tx+v.s*x,
  const mx=(f[0]+c[0])/2+(c[1]-f[1])*.25,my=(f[1]+c[1])/2-(c[0]-f[0])*.25;
  el('path',{d:`M${f[0]} ${f[1]}Q${mx} ${my} ${c[0]} ${c[1]}`,class:'wmArc'},fx);
  const cg=el('g',{class:'wmCap',transform:`translate(${c[0]} ${c[1]})`});el('rect',{x:-6,y:-6,width:12,height:12},cg);const ct=el('text',{x:12,y:4},cg);ct.textContent=CAP.n;
- C.slice(1).forEach(k=>{const[x,y]=S(k.p);const g=el('g',{class:'wmCol',transform:`translate(${x} ${y})`});el('circle',{r:5},g);const t=el('text',{},g);t.textContent=k.n;
+ C.slice(1).forEach((k,i)=>{const[x,y]=S(k.p);const g=el('g',{class:'wmCol'+(hot===i+1?' hot':''),transform:`translate(${x} ${y})`});el('circle',{r:5},g);const t=el('text',{},g);t.textContent=k.n;
   const o={r:[10,4,'start'],l:[-10,4,'end'],br:[8,17,'start'],bl:[-8,17,'end'],tr:[8,-8,'start'],b2:[4,23,'start']}[k.a];t.setAttribute('x',o[0]);t.setAttribute('y',o[1]);t.setAttribute('text-anchor',o[2])});
  const g=el('g',{class:'wmMe',transform:`translate(${f[0]} ${f[1]})`});el('circle',{r:16,class:'wmPulse'},g);el('circle',{r:16,class:'wmPulse wmP2'},g);
  el('path',{d:'M0 0C-3-7-11-11-11-19a11 11 0 0 1 22 0c0 8-8 12-11 19Z',class:'wmPin'},g);el('circle',{cy:-19,r:4,class:'wmDot'},g);
  const lb=el('g',{class:'wmLbl'},g);const lt=el('text',{x:12,y:22},lb);lt.textContent='Foothill College';const bb=lt.getBBox();el('rect',{x:0,y:0,width:bb.width+24,height:34},lb).parentNode.insertBefore(lb.lastChild,lt);lb.setAttribute('transform',(lv==='campus'||f[0]-bb.width-40<8)?'translate(16 -30)':`translate(${-bb.width-40} -30)`);
- const ppm=v.s/1.11*1.609,mi=[1,2,5,10,20,50,100,200].reduce((a,b)=>Math.abs(b*ppm-90)<Math.abs(a*ppm-90)?b:a),sc=document.getElementById('wmScale');sc.textContent=mi+' mi';sc.style.setProperty('--w',(mi*ppm).toFixed(1)+'px')};
+ const ppm=v.s/1.11*1.609,mi=[1,2,5,10,20,50,100,200].reduce((a,b)=>Math.abs(b*ppm-90)<Math.abs(a*ppm-90)?b:a),sc=document.getElementById('wmScale');sc.textContent=mi+' mi';sc.style.setProperty('--w',(mi*ppm).toFixed(1)+'px');paintLand()};
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const go=(n,inst)=>{lv=n;host.dataset.level=n;host.querySelectorAll('.wmTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===n));document.getElementById('wmSay').innerHTML=say[n];
  const to=fit(box(n));cancelAnimationFrame(anim);if(inst||calm()||!cur){draw(to);return}
@@ -2185,6 +2197,47 @@ const go=(n,inst)=>{lv=n;host.dataset.level=n;host.querySelectorAll('.wmTabs but
   const w=(fr.s===to.s)?k:(1/fr.s-1/s)/(1/fr.s-1/to.s);draw({cx:fr.cx+(to.cx-fr.cx)*w,cy:fr.cy+(to.cy-fr.cy)*w,s});if(t<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
 const size=()=>{const r=svg.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);cur=null;go(lv,true)};
 host.querySelectorAll('.wmTabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.lv)));
+// ---- Signals: land drawn as dots, light trails that arc between colleges, and a ripple of dots where each one lands
+{const cv=host.querySelector('#wmSig'),cx=cv.getContext('2d'),land2=document.createElement('canvas'),lx=land2.getContext('2d'),ca=new Path2D(CA),pause=host.querySelector('#wmPause');
+const GX=9,GY=GX*.866,R=2.1,TRAVEL=1600,TRAIL=.34,BOW=.26,DEEP=Math.PI*2;
+let dot='',sig='',dpr=1,list=[],rip=[],next=0,raf=0,last=0,seen=false,off=false;
+const at=p=>[W/2+cur.s*(p[0]-cur.cx),H/2+cur.s*(p[1]-cur.cy)];
+const inView=p=>{const[x,y]=at(p);return x>8&&y>8&&x<W-8&&y<H-8};
+// hexagon-packed dots inside a box, clipped to the coastline
+const dots=(c,x0,y0,x1,y1,r,test)=>{for(let j=Math.max(0,Math.floor(y0/GY));j*GY<=y1;j++){const o=j%2?GX/2:0;for(let i=Math.max(0,Math.floor((x0-o)/GX));i*GX+o<=x1;i++){const x=i*GX+o,y=j*GY;if(test&&!test(x,y))continue;c.moveTo(x+r,y);c.arc(x,y,r,0,DEEP)}}};
+const clip=c=>{const m=new DOMMatrix([cur.s,0,0,cur.s,W/2-cur.s*cur.cx,H/2-cur.s*cur.cy]),p=new Path2D();p.addPath(ca,m);c.clip(p)};
+paintLand=()=>{if(!cur||!W)return;dpr=Math.min(2,devicePixelRatio||1);const w=Math.round(W*dpr),h=Math.round(H*dpr);
+ if(cv.width!==w||cv.height!==h)for(const c of[cv,land2]){c.width=w;c.height=h}
+ const cs=getComputedStyle(cv);dot=cs.color;sig=cs.outlineColor;
+ lx.setTransform(dpr,0,0,dpr,0,0);lx.clearRect(0,0,W,H);lx.save();clip(lx);lx.fillStyle=dot;lx.beginPath();dots(lx,0,0,W,H,R);lx.fill();lx.restore();if(!raf)frame(0)};
+const bez=(a,m,b,t)=>{const u=1-t;return[u*u*a[0]+2*u*t*m[0]+t*t*b[0],u*u*a[1]+2*u*t*m[1]+t*t*b[1]]};
+const send=(a,b)=>{if(a===b||list.length>14)return;const A=at(a.p),B=at(b.p),d=Math.hypot(B[0]-A[0],B[1]-A[1]);list.push({a,b,t:0,D:TRAVEL*(.7+Math.min(1,d/500)*.6)})};
+const pick=l=>l[Math.floor(Math.random()*l.length)];
+// Campus and Region IV: Foothill trades signals with nearby colleges. Sacramento: Region IV colleges send theirs to the Capitol.
+const auto=()=>{if(lv==='state'){send(Math.random()<.6?F:pick(C),CAP);return}const near=C.slice(1).filter(c=>inView(c.p));if(!near.length)return;const c=pick(near);Math.random()<.65?send(F,c):send(c,F)};
+const burst=c=>{const o=lv==='state'?[CAP]:C.filter(k=>k!==c&&inView(k.p)).sort(()=>Math.random()-.5).slice(0,4);rip.push({p:c.p,t:0});o.forEach(k=>send(c,k))};
+const frame=dt=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(land2,0,0);cx.setTransform(dpr,0,0,dpr,0,0);
+ cx.fillStyle=cx.strokeStyle=sig;cx.lineCap='round';
+ rip=rip.filter(r=>(r.t+=dt/900)<1);
+ if(rip.length){cx.save();clip(cx);for(const r of rip){const[x,y]=at(r.p),q=1-Math.pow(1-r.t,2),rad=q*46,bw=13;cx.globalAlpha=(1-r.t)*.95;cx.beginPath();dots(cx,x-rad-bw,y-rad-bw,x+rad+bw,y+rad+bw,R+.7,(px,py)=>Math.abs(Math.hypot(px-x,py-y)-rad)<bw/2);cx.fill()}cx.restore()}
+ list=list.filter(g=>{g.t+=dt/g.D;if(g.t>=1&&!g.hit){g.hit=1;rip.push({p:g.b.p,t:0})}return g.t<1.6});
+ for(const g of list){const A=at(g.a.p),B=at(g.b.p),dx=B[0]-A[0],dy=B[1]-A[1],sgn=dx<0?-1:1,M=[(A[0]+B[0])/2+dy*BOW*2*sgn,(A[1]+B[1])/2-dx*BOW*2*sgn],k=Math.min(1,g.t),h=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,N=26;
+  // faint route line, fading once the signal lands
+  cx.globalAlpha=.28*(g.t>1?Math.max(0,1-(g.t-1)/.6):1);cx.lineWidth=1.2;cx.beginPath();for(let i=0;i<=N;i++){const[x,y]=bez(A,M,B,h*i/N);i?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+  // light trail
+  const end=g.t>1?(g.t-1)/.25:0;if(end<1){const from=Math.max(0,h-TRAIL*(1-end));let pv=bez(A,M,B,from);for(let i=1;i<=N;i++){const c=bez(A,M,B,from+(h-from)*i/N);cx.globalAlpha=Math.pow(i/N,1.6);cx.lineWidth=.8+2.2*i/N;cx.beginPath();cx.moveTo(...pv);cx.lineTo(...c);cx.stroke();pv=c}
+   if(g.t<1){cx.globalAlpha=.2;cx.beginPath();cx.arc(...pv,8,0,DEEP);cx.fill();cx.globalAlpha=1;cx.beginPath();cx.arc(...pv,3.4,0,DEEP);cx.fill()}}}
+ cx.globalAlpha=1};
+const tick=now=>{const dt=Math.min(50,now-last);last=now;if((next-=dt)<=0){auto();next=650+Math.random()*450}frame(dt);raf=requestAnimationFrame(tick)};
+const sync=()=>{const run=seen&&!off&&!calm()&&!document.hidden;host.classList.toggle('live',!calm());pause.hidden=calm();if(run&&!raf){last=performance.now();raf=requestAnimationFrame(tick)}else if(!run&&raf){cancelAnimationFrame(raf);raf=0}if(calm()){list=[];rip=[];if(cur)frame(0)}};
+pause.addEventListener('click',()=>{off=!off;pause.setAttribute('aria-pressed',off);pause.setAttribute('aria-label',off?'Play map signals':'Pause map signals');sync()});
+document.addEventListener('visibilitychange',sync);matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',sync);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>paintLand());
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;sync()},{threshold:.15}).observe(cv);
+// hover or tap a college to see its name; click to send signals from it
+const hit=e=>{if(!cur)return-1;const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=24;C.forEach((c,i)=>{const[px,py]=at(c.p),d=Math.hypot(px-x,py-(i?0:14)-y);if(d<bd){bd=d;b=i}});return b};
+const mark=i=>{if(i===hot)return;hot=i;svg.classList.toggle('canHit',i>=0);svg.querySelectorAll('.wmCol').forEach((g,j)=>g.classList.toggle('hot',j+1===i))};
+svg.addEventListener('pointermove',e=>mark(hit(e)));svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')mark(-1)});
+svg.addEventListener('click',e=>{const i=hit(e);mark(i);if(i>=0&&!off&&!calm())burst(C[i])});sync()}
 new ResizeObserver(size).observe(svg);
 // first time the map scrolls into view: start on California and fly in to Foothill
 if('IntersectionObserver' in window&&!calm()){let done=false;lv='state';const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!done&&W){done=true;io.disconnect();setTimeout(()=>go('campus'),350)}},{threshold:.5});io.observe(svg)}
