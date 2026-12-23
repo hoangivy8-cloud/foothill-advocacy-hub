@@ -13,7 +13,7 @@
    IDEA a transit route: a student's concern rides from Foothill to Sacramento, stop by stop
    PICTURE the hero route map: campus, ASFC, Region IV, SSCCC, the Capitol, with a token travelling it
    COLOUR burgundy dominant, cream ground, charcoal ink, muted sage + milk-tea accents
-   TYPE Geist throughout; headings 600, tight tracking
+   TYPE San Francisco on Apple devices, Geist elsewhere; headings 600, tight tracking
    LAYOUT laptop: title over full-width route picture; phone: title, picture, buttons, then stacked bands */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f1e6,#1d1a1a);--panel:light-dark(#ffffff,#292424);--ink:light-dark(#262222,#f4ece0);--mute:light-dark(#5d5552,#c2b8ad);--tea2:light-dark(#eedfe0,#2e2223);--teab:light-dark(#b07a4f,#c99266);
@@ -22,7 +22,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--bur)}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
@@ -745,7 +745,7 @@ footer{background:#3d0f18!important}
 .wmArc{fill:none;stroke:var(--bur);stroke-width:2.5;stroke-dasharray:6 7;opacity:0;transition:opacity .5s}
 .wmCap{opacity:0;transition:opacity .5s}
 .wmCap rect{fill:var(--bur);stroke:#fff;stroke-width:2}
-.wmStage text{font:600 12.5px "Geist",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fffaf2,#2f2828);stroke-width:4px;stroke-linejoin:round}
+.wmStage text{font:600 12.5px -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fffaf2,#2f2828);stroke-width:4px;stroke-linejoin:round}
 .wmCap text{font-size:13.5px}
 .wmCol circle{fill:var(--panel);stroke:var(--bur);stroke-width:2.5;transition:r .2s}
 .wmCol.hot circle{r:8px;fill:var(--bur)}
@@ -811,8 +811,8 @@ footer{background:#3d0f18!important}
 :root[data-theme=dark] :is(#v-boba-bills,.bbx){color-scheme:dark}
 :is(#v-boba-bills,.bbx),:is(#v-boba-bills,.bbx) *{box-sizing:border-box;min-width:0}
 :is(#v-boba-bills,.bbx){scroll-padding-top:120px;scroll-behavior:smooth}
-:is(#v-boba-bills,.bbx){margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip}
-:is(#v-boba-bills,.bbx) h1,:is(#v-boba-bills,.bbx) h2,:is(#v-boba-bills,.bbx) h3{font-family:"Geist",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+:is(#v-boba-bills,.bbx){margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif;overflow-x:clip}
+:is(#v-boba-bills,.bbx) h1,:is(#v-boba-bills,.bbx) h2,:is(#v-boba-bills,.bbx) h3{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 :is(#v-boba-bills,.bbx) h2{font-size:clamp(30px,4vw,44px);font-weight:700}
 :is(#v-boba-bills,.bbx) h3{font-size:20px;font-weight:700}
 :is(#v-boba-bills,.bbx) p{margin:0}
@@ -823,11 +823,11 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) .ph{display:inline-block;background:var(--ph);color:var(--phInk);font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px dashed currentColor;white-space:nowrap}
 :is(#v-boba-bills,.bbx) .top{position:sticky;top:0;z-index:5;background:var(--wineBg);color:#fff;padding:10px max(5vw,16px)}
 :is(#v-boba-bills,.bbx) .top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:space-between}
-:is(#v-boba-bills,.bbx) .brand{font-family:"Geist",sans-serif;font-weight:600;font-size:17px;color:#fff;text-decoration:none}
+:is(#v-boba-bills,.bbx) .brand{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-weight:600;font-size:17px;color:#fff;text-decoration:none}
 :is(#v-boba-bills,.bbx) .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 :is(#v-boba-bills,.bbx) .nav a{color:#fff;font-weight:600;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:99px;white-space:nowrap;flex:none}
 :is(#v-boba-bills,.bbx) .nav a:hover,:is(#v-boba-bills,.bbx) .nav a:focus-visible,:is(#v-boba-bills,.bbx) .nav a[aria-current]{background:rgba(255,255,255,.16)}
-:is(#v-boba-bills,.bbx) .brand small{display:block;font:600 13px "Geist",sans-serif;opacity:.85}
+:is(#v-boba-bills,.bbx) .brand small{display:block;font:600 13px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;opacity:.85}
 :is(#v-boba-bills,.bbx) .sub{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(5vw,16px)}
 :is(#v-boba-bills,.bbx) .sub .nav a{color:var(--ink)}
 :is(#v-boba-bills,.bbx) .sub .nav a:hover,:is(#v-boba-bills,.bbx) .sub .nav a:focus-visible{background:var(--tea2)}
@@ -839,7 +839,7 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) .hero{background:linear-gradient(180deg,var(--tea2),var(--bg) 85%)}
 :is(#v-boba-bills,.bbx) .heroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
 :is(#v-boba-bills,.bbx) .hero h1{font-size:clamp(48px,7.5vw,84px);font-weight:700;color:var(--wine)}
-:is(#v-boba-bills,.bbx) .tag{font-family:"Geist",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:12px}
+:is(#v-boba-bills,.bbx) .tag{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:12px}
 :is(#v-boba-bills,.bbx) .msg{font-size:18px;color:var(--soft);margin-top:6px}
 :is(#v-boba-bills,.bbx) .ticket{margin-top:22px;background:var(--card);border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px 18px;border:2px solid var(--line);position:relative}
 :is(#v-boba-bills,.bbx) .ticket::before,:is(#v-boba-bills,.bbx) .ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--tea2);transform:translateY(-50%)}
@@ -848,7 +848,7 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) .tk b{display:block;font-size:13px;color:var(--soft);font-weight:600}
 :is(#v-boba-bills,.bbx) .tk span{font-weight:700;font-size:17px}
 :is(#v-boba-bills,.bbx) .rsvp{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-:is(#v-boba-bills,.bbx) .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--wine);background:var(--wine);color:light-dark(#fff,#1b1210);font:600 16px "Geist",sans-serif;text-decoration:none;cursor:pointer}
+:is(#v-boba-bills,.bbx) .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--wine);background:var(--wine);color:light-dark(#fff,#1b1210);font:600 16px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;text-decoration:none;cursor:pointer}
 :is(#v-boba-bills,.bbx) .btn.ghost{background:transparent;color:var(--wine)}
 :is(#v-boba-bills,.bbx) .btn[aria-disabled=true]{opacity:.6;cursor:not-allowed}
 :is(#v-boba-bills,.bbx) .btn:focus-visible,:is(#v-boba-bills,.bbx) .chip:focus-visible,:is(#v-boba-bills,.bbx) input:focus-visible,:is(#v-boba-bills,.bbx) textarea:focus-visible,:is(#v-boba-bills,.bbx) .pearl:focus-visible,:is(#v-boba-bills,.bbx) .stop:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
@@ -928,7 +928,7 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) .q{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);min-height:64px}
 :is(#v-boba-bills,.bbx) .q:hover{border-color:var(--tea)}
 :is(#v-boba-bills,.bbx) .q svg{flex:none;width:34px;height:34px}
-:is(#v-boba-bills,.bbx) .q b{display:block;font-family:"Geist",sans-serif;font-weight:600;font-size:18px}
+:is(#v-boba-bills,.bbx) .q b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-weight:600;font-size:18px}
 :is(#v-boba-bills,.bbx) .q small{color:var(--soft);font-size:14px}
 :is(#v-boba-bills,.bbx) .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:16px;margin-top:24px}
 :is(#v-boba-bills,.bbx) .card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px}
@@ -938,7 +938,7 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px;list-style:none;padding:0}
 :is(#v-boba-bills,.bbx) .stop{width:100%;height:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);position:relative}
 :is(#v-boba-bills,.bbx) .stop[aria-pressed=true]{background:var(--wineBg);border-color:var(--wineBg);color:#fff}
-:is(#v-boba-bills,.bbx) .stop b{display:block;font-family:"Geist",sans-serif;font-weight:600;font-size:18px;line-height:1.15}
+:is(#v-boba-bills,.bbx) .stop b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-weight:600;font-size:18px;line-height:1.15}
 :is(#v-boba-bills,.bbx) .stop small{font-size:13px;opacity:.85}
 :is(#v-boba-bills,.bbx) .route{margin-top:24px;border-radius:24px;overflow:hidden;background:#6c1826}
 :is(#v-boba-bills,.bbx) .route svg{display:block;width:100%;height:auto}
@@ -1027,7 +1027,7 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) .learnGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;margin-top:24px;align-items:start}
 :is(#v-boba-bills,.bbx) .steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 :is(#v-boba-bills,.bbx) .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
-:is(#v-boba-bills,.bbx) .steps li span{width:44px;height:44px;border-radius:50%;background:var(--wineBg);color:#fff;display:grid;place-items:center;font:700 20px "Geist",sans-serif}
+:is(#v-boba-bills,.bbx) .steps li span{width:44px;height:44px;border-radius:50%;background:var(--wineBg);color:#fff;display:grid;place-items:center;font:700 20px -apple-system,BlinkMacSystemFont,"Geist",sans-serif}
 :is(#v-boba-bills,.bbx) .steps b{display:block}
 :is(#v-boba-bills,.bbx) .steps p{color:var(--soft);font-size:15px}
 :is(#v-boba-bills,.bbx) .links{display:grid;gap:10px}
@@ -1039,13 +1039,13 @@ footer{background:#3d0f18!important}
 :is(#v-boba-bills,.bbx) #pollForm,:is(#v-boba-bills,.bbx) #fbForm,:is(#v-boba-bills,.bbx) #joinForm{display:grid;gap:18px}
 :is(#v-boba-bills,.bbx) label{font-weight:600;display:block}
 :is(#v-boba-bills,.bbx) .hint{font-weight:600;color:var(--soft);font-size:14px}
-:is(#v-boba-bills,.bbx) input[type=text],:is(#v-boba-bills,.bbx) input[type=email],:is(#v-boba-bills,.bbx) textarea{width:100%;font:16px "Geist",sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+:is(#v-boba-bills,.bbx) input[type=text],:is(#v-boba-bills,.bbx) input[type=email],:is(#v-boba-bills,.bbx) textarea{width:100%;font:16px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
 :is(#v-boba-bills,.bbx) textarea{min-height:88px;resize:vertical}
 :is(#v-boba-bills,.bbx) .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-:is(#v-boba-bills,.bbx) .chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Geist",sans-serif;cursor:pointer}
+:is(#v-boba-bills,.bbx) .chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;cursor:pointer}
 :is(#v-boba-bills,.bbx) .chip[aria-pressed=true]{background:var(--wineBg);border-color:var(--wineBg);color:#fff}
 :is(#v-boba-bills,.bbx) .pearls{display:flex;gap:8px;margin-top:8px}
-:is(#v-boba-bills,.bbx) .pearl{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:600 15px "Geist",sans-serif;color:var(--soft)}
+:is(#v-boba-bills,.bbx) .pearl{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:600 15px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;color:var(--soft)}
 :is(#v-boba-bills,.bbx) .pearl.on{background:radial-gradient(circle at 35% 35%,#6b4a3a,#24140e);border-color:#24140e;color:#fff}
 :is(#v-boba-bills,.bbx) .check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:36px}
 :is(#v-boba-bills,.bbx) .check input{width:22px;height:22px;accent-color:var(--wine);flex:none}
@@ -1172,7 +1172,7 @@ footer{background:#3d0f18!important}
       <g fill="#3a2620" id="hpPearls"></g>
       <rect x="48" y="58" width="204" height="20" rx="10" fill="#7b1e2e"/>
       <path d="M78 96 92 300" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-      <text x="150" y="214" text-anchor="middle" font-family="Geist,sans-serif" font-size="34" font-weight="600" fill="#5e1422">AB · SB</text>
+      <text x="150" y="214" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Geist,sans-serif" font-size="34" font-weight="600" fill="#5e1422">AB · SB</text>
     </svg>
       <figcaption><b>What do AB and SB mean?</b> Every California bill starts in one of the two houses of the state Legislature. <b>AB</b> means Assembly Bill and <b>SB</b> means Senate Bill. The number is its place in line, like AB 2251. To become law, a bill must pass both houses and be signed by the Governor. <a href="#civic-ed-bill">How a bill becomes law</a></figcaption>
     </figure>
@@ -1774,7 +1774,7 @@ Resolved, that the Student Senate for California Community Colleges [second acti
           <path d="M70 110 L250 110 L226 370 Q224 384 210 384 L110 384 Q96 384 94 370 Z" fill="none" stroke="#2b1a14" stroke-opacity=".25" stroke-width="3"/>
           <!-- sleeve -->
           <path d="M82 214 L238 214 L232 276 L88 276 Z" fill="#7b1e2e"/>
-          <text text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="21" fill="#f5e9d8"><tspan x="160" y="241">Boba &amp;</tspan><tspan x="160" y="265">Bills</tspan></text>
+          <text text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Geist, sans-serif" font-weight="700" font-size="21" fill="#f5e9d8"><tspan x="160" y="241">Boba &amp;</tspan><tspan x="160" y="265">Bills</tspan></text>
           <!-- lid -->
           <path d="M60 112 Q160 50 260 112 Z" fill="#fffaf2" opacity=".85" stroke="#d8c2a6" stroke-width="2"/>
           <rect x="56" y="106" width="208" height="14" rx="7" fill="#fffaf2" stroke="#d8c2a6" stroke-width="2"/>

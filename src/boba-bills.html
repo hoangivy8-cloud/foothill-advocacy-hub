@@ -12,7 +12,7 @@
    IDEA a boba shop menu board: topics are the drinks, the event card is a cup ticket
    PICTURE a big illustrated milk tea cup with tapioca pearls, a burgundy straw and a rolled bill
    COLOUR milk tea cream ground, tea brown support, tapioca ink, Foothill burgundy accent; night is a tapioca-dark cafe
-   TYPE Geist throughout; headings 600, tight tracking
+   TYPE San Francisco on Apple devices, Geist elsewhere; headings 600, tight tracking
    LAYOUT laptop: title and event ticket left, cup right, quick-start row beneath; phone: title, cup, ticket, quick links */
 :root{color-scheme:light dark;
 --bg:light-dark(#f5e9d8,#1b1210);
@@ -30,8 +30,8 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Geist",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Geist",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px);font-weight:700}
 h3{font-size:20px;font-weight:700}
 p{margin:0}
@@ -43,11 +43,11 @@ a{color:var(--wine);font-weight:600}
 /* top bar */
 .top{position:sticky;top:0;z-index:5;background:var(--wineBg);color:#fff;padding:10px max(5vw,16px)}
 .top .wrap{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;justify-content:space-between}
-.brand{font-family:"Geist",sans-serif;font-weight:600;font-size:17px;color:#fff;text-decoration:none}
+.brand{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-weight:600;font-size:17px;color:#fff;text-decoration:none}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav a{color:#fff;font-weight:600;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:99px;white-space:nowrap;flex:none}
 .nav a:hover,.nav a:focus-visible,.nav a[aria-current]{background:rgba(255,255,255,.16)}
-.brand small{display:block;font:600 13px "Geist",sans-serif;opacity:.85}
+.brand small{display:block;font:600 13px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;opacity:.85}
 .sub{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(5vw,16px)}
 .sub .nav a{color:var(--ink)}
 .sub .nav a:hover,.sub .nav a:focus-visible{background:var(--tea2)}
@@ -60,7 +60,7 @@ a{color:var(--wine);font-weight:600}
 .hero{background:linear-gradient(180deg,var(--tea2),var(--bg) 85%)}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(48px,7.5vw,84px);font-weight:700;color:var(--wine)}
-.tag{font-family:"Geist",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:12px}
+.tag{font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:12px}
 .msg{font-size:18px;color:var(--soft);margin-top:6px}
 
 .ticket{margin-top:22px;background:var(--card);border-radius:22px;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px 18px;border:2px solid var(--line);position:relative}
@@ -69,7 +69,7 @@ a{color:var(--wine);font-weight:600}
 .tk b{display:block;font-size:13px;color:var(--soft);font-weight:600}
 .tk span{font-weight:700;font-size:17px}
 .rsvp{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--wine);background:var(--wine);color:light-dark(#fff,#1b1210);font:600 16px "Geist",sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--wine);background:var(--wine);color:light-dark(#fff,#1b1210);font:600 16px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--wine)}
 .btn[aria-disabled=true]{opacity:.6;cursor:not-allowed}
 .btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,.pearl:focus-visible,.stop:focus-visible{outline:3px solid var(--tea);outline-offset:2px}
@@ -138,7 +138,7 @@ section h2{text-shadow:2px 2px 0 var(--tea2)}
 .q{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;text-decoration:none;color:var(--ink);min-height:64px}
 .q:hover{border-color:var(--tea)}
 .q svg{flex:none;width:34px;height:34px}
-.q b{display:block;font-family:"Geist",sans-serif;font-weight:600;font-size:18px}
+.q b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-weight:600;font-size:18px}
 .q small{color:var(--soft);font-size:14px}
 /* agenda */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:16px;margin-top:24px}
@@ -150,7 +150,7 @@ section h2{text-shadow:2px 2px 0 var(--tea2)}
 .path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px;list-style:none;padding:0}
 .stop{width:100%;height:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:var(--ink);position:relative}
 .stop[aria-pressed=true]{background:var(--wineBg);border-color:var(--wineBg);color:#fff}
-.stop b{display:block;font-family:"Geist",sans-serif;font-weight:600;font-size:18px;line-height:1.15}
+.stop b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Geist",sans-serif;font-weight:600;font-size:18px;line-height:1.15}
 .stop small{font-size:13px;opacity:.85}
 .route{margin-top:24px;border-radius:24px;overflow:hidden;background:#6c1826}
 .route svg{display:block;width:100%;height:auto}
@@ -234,7 +234,7 @@ section h2{text-shadow:2px 2px 0 var(--tea2)}
 .learnGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;margin-top:24px;align-items:start}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
-.steps li span{width:44px;height:44px;border-radius:50%;background:var(--wineBg);color:#fff;display:grid;place-items:center;font:700 20px "Geist",sans-serif}
+.steps li span{width:44px;height:44px;border-radius:50%;background:var(--wineBg);color:#fff;display:grid;place-items:center;font:700 20px -apple-system,BlinkMacSystemFont,"Geist",sans-serif}
 .steps b{display:block}
 .steps p{color:var(--soft);font-size:15px}
 .links{display:grid;gap:10px}
@@ -247,13 +247,13 @@ form{display:grid;gap:14px}
 #pollForm,#fbForm,#joinForm{display:grid;gap:18px}
 label{font-weight:600;display:block}
 .hint{font-weight:600;color:var(--soft);font-size:14px}
-input[type=text],input[type=email],textarea{width:100%;font:16px "Geist",sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+input[type=text],input[type=email],textarea{width:100%;font:16px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
 textarea{min-height:88px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Geist",sans-serif;cursor:pointer}
+.chip{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--wineBg);border-color:var(--wineBg);color:#fff}
 .pearls{display:flex;gap:8px;margin-top:8px}
-.pearl{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:600 15px "Geist",sans-serif;color:var(--soft)}
+.pearl{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:600 15px -apple-system,BlinkMacSystemFont,"Geist",sans-serif;color:var(--soft)}
 .pearl.on{background:radial-gradient(circle at 35% 35%,#6b4a3a,#24140e);border-color:#24140e;color:#fff}
 .check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:36px}
 .check input{width:22px;height:22px;accent-color:var(--wine);flex:none}
@@ -341,7 +341,7 @@ footer p{color:#d8c4b2;margin-top:8px}
           <path d="M70 110 L250 110 L226 370 Q224 384 210 384 L110 384 Q96 384 94 370 Z" fill="none" stroke="#2b1a14" stroke-opacity=".25" stroke-width="3"/>
           <!-- sleeve -->
           <path d="M82 214 L238 214 L232 276 L88 276 Z" fill="#7b1e2e"/>
-          <text text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="21" fill="#f5e9d8"><tspan x="160" y="241">Boba &amp;</tspan><tspan x="160" y="265">Bills</tspan></text>
+          <text text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Geist, sans-serif" font-weight="700" font-size="21" fill="#f5e9d8"><tspan x="160" y="241">Boba &amp;</tspan><tspan x="160" y="265">Bills</tspan></text>
           <!-- lid -->
           <path d="M60 112 Q160 50 260 112 Z" fill="#fffaf2" opacity=".85" stroke="#d8c2a6" stroke-width="2"/>
           <rect x="56" y="106" width="208" height="14" rx="7" fill="#fffaf2" stroke="#d8c2a6" stroke-width="2"/>

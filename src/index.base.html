@@ -13,7 +13,7 @@
    IDEA a transit route: a student's concern rides from Foothill to Sacramento, stop by stop
    PICTURE the hero route map: campus, ASFC, Region IV, SSCCC, the Capitol, with a token travelling it
    COLOUR burgundy dominant, cream ground, charcoal ink, muted sage + milk-tea accents
-   TYPE Geist throughout; headings 600, tight tracking
+   TYPE San Francisco on Apple devices, Geist elsewhere; headings 600, tight tracking
    LAYOUT laptop: title over full-width route picture; phone: title, picture, buttons, then stacked bands */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f1e6,#1d1a1a);--panel:light-dark(#ffffff,#292424);--ink:light-dark(#262222,#f4ece0);--mute:light-dark(#5d5552,#c2b8ad);--tea2:light-dark(#eedfe0,#2e2223);--teab:light-dark(#b07a4f,#c99266);
@@ -22,7 +22,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Geist",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--bur)}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .4em}
 h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
@@ -745,7 +745,7 @@ footer{background:#3d0f18!important}
 .wmArc{fill:none;stroke:var(--bur);stroke-width:2.5;stroke-dasharray:6 7;opacity:0;transition:opacity .5s}
 .wmCap{opacity:0;transition:opacity .5s}
 .wmCap rect{fill:var(--bur);stroke:#fff;stroke-width:2}
-.wmStage text{font:600 12.5px "Geist",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fffaf2,#2f2828);stroke-width:4px;stroke-linejoin:round}
+.wmStage text{font:600 12.5px -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:light-dark(#fffaf2,#2f2828);stroke-width:4px;stroke-linejoin:round}
 .wmCap text{font-size:13.5px}
 .wmCol circle{fill:var(--panel);stroke:var(--bur);stroke-width:2.5;transition:r .2s}
 .wmCol.hot circle{r:8px;fill:var(--bur)}
@@ -876,7 +876,7 @@ footer{background:#3d0f18!important}
       <g fill="#3a2620" id="pearls"></g>
       <rect x="48" y="58" width="204" height="20" rx="10" fill="#7b1e2e"/>
       <path d="M78 96 92 300" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-      <text x="150" y="214" text-anchor="middle" font-family="Geist,sans-serif" font-size="34" font-weight="600" fill="#5e1422">AB · SB</text>
+      <text x="150" y="214" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Geist,sans-serif" font-size="34" font-weight="600" fill="#5e1422">AB · SB</text>
     </svg>
       <figcaption><b>What do AB and SB mean?</b> Every California bill starts in one of the two houses of the state Legislature. <b>AB</b> means Assembly Bill and <b>SB</b> means Senate Bill. The number is its place in line, like AB 2251. To become law, a bill must pass both houses and be signed by the Governor. <a href="#civic-ed-bill">How a bill becomes law</a></figcaption>
     </figure>

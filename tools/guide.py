@@ -13,7 +13,7 @@ PAGE = '''<!DOCTYPE html>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 "Geist",system-ui,sans-serif}
+body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
 a{color:#7b1e2e}
