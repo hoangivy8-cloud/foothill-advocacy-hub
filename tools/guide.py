@@ -16,11 +16,12 @@ if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.styl
 <style>
 *{box-sizing:border-box}
 :root{--font:"Geist",system-ui,sans-serif}
+h1,h2{font-weight:400}h3,b,strong,th{font-weight:500}
 body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 var(--font)}
 main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
 a{color:#7b1e2e}
-.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;font:inherit;font-weight:600}
+.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;font:inherit;font-weight:500}
 .bar button{border:0;background:#7b1e2e;color:#fff;padding:0 18px;cursor:pointer}
 :focus-visible{outline:3px solid #a87d55;outline-offset:3px}
 h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
