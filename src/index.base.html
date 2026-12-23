@@ -645,6 +645,77 @@ footer{border-top:0}
 .frameB>.fbCv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;color:light-dark(#7b1e2e,#c22d45);outline:0 solid light-dark(#e2405a,#ff8d9b)}
 .frameB.fbOn{border-color:transparent!important}
 .ctaGlow.frameB{border:1px solid var(--bur);padding-inline:clamp(20px,5vw,72px);padding-bottom:clamp(40px,7vw,96px)}
+/* ===== Bold colour (Ivy, Dec 22: the site felt bland)
+   Burgundy heroes with cream type, real student photos up front, colour-blocked sections, cards in rose, caramel and sage */
+:root{--rose:light-dark(#f8d2d3,#38171f);--caramel:light-dark(#f5cf9b,#3b2a18);--leaf:light-dark(#cbdcc6,#233228)}
+h1{font-weight:800}h2{font-weight:800}h3{font-weight:700}
+.view:not(#v-boba-bills) .hero{background:radial-gradient(60% 90% at 12% 0%,#b8324a 0%,transparent 70%),radial-gradient(50% 80% at 95% 100%,#a8443a 0%,transparent 70%),#7b1e2e;color:#fff8ef;overflow:clip}
+.view:not(#v-boba-bills) .hero::before{display:none}
+.view:not(#v-boba-bills) .hero :is(h1,.lede){color:#fff8ef}
+.view:not(#v-boba-bills) .hero .lede{opacity:1}
+.view:not(#v-boba-bills) .hero .acc{color:#ffc68f}
+.view:not(#v-boba-bills) .hero .tag{background:#5e1422;border-color:transparent;color:#ffe3c4}
+.view:not(#v-boba-bills) .hero .tag::before{background:#ffc68f;box-shadow:none}
+.view:not(#v-boba-bills) .hero.phero{padding-block:clamp(48px,7vw,96px)}
+.view:not(#v-boba-bills) .hero .facts div{border-color:rgba(255,255,255,.28)!important}
+.view:not(#v-boba-bills) .hero .facts b{color:#ffc68f}
+.view:not(#v-boba-bills) .hero .facts span{color:#fff8ef}
+.view:not(#v-boba-bills) .hero .b1{background:#ffc68f;color:#3d0f18}
+.view:not(#v-boba-bills) .hero .b1::before{background:#7b1e2e}
+.view:not(#v-boba-bills) .hero .b2{background:#fff8ef;color:#3d0f18}
+.view:not(#v-boba-bills) .hero .b3{color:#fff8ef}
+.view:not(#v-boba-bills) .hero a:focus-visible{outline:3px solid #ffc68f;outline-offset:3px}
+#v-home .hero{padding-bottom:0}
+#v-home .hero .ctas{margin-bottom:clamp(36px,5vw,64px)}
+.heroPics{display:flex;justify-content:center;width:min(1240px,100vw);margin:0 calc(50% - min(620px,50vw)) -28px}
+.heroPics img{flex:0 0 auto;width:clamp(150px,20vw,250px);height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff8ef;margin-inline:-7px;box-shadow:0 22px 40px -18px rgba(20,2,6,.75);transition:transform .35s var(--ease)}
+.heroPics img:nth-child(1){transform:rotate(-7deg) translateY(26px)}.heroPics img:nth-child(2){transform:rotate(4deg) translateY(6px)}.heroPics img:nth-child(3){transform:rotate(-2deg);z-index:1}.heroPics img:nth-child(4){transform:rotate(5deg) translateY(10px)}.heroPics img:nth-child(5){transform:rotate(-5deg) translateY(28px)}
+@media(hover:hover){.heroPics img:hover{transform:translateY(-10px);z-index:2}}
+@media(prefers-reduced-motion:reduce){.heroPics img{transition:none}}
+@media(max-width:700px){.heroPics img:nth-child(1),.heroPics img:nth-child(5){display:none}.heroPics img{width:36vw}}
+.view:not(#v-boba-bills) .ticker{position:relative;z-index:3;background:#ffc68f;color:#3d0f18;font-weight:800;border:0;-webkit-mask-image:none;mask-image:none;padding:18px 0}
+.view:not(#v-boba-bills) .ticker i{background:#7b1e2e;width:10px;height:10px}
+/* small labels stay readable on the coloured grounds */
+.pill-n,.tl .where{color:light-dark(#2f4a38,#b9d3bd)}.bar .pt{background:light-dark(#8a5a34,#7d5230)}
+.pill:not(.st-Chaptered):not(.st-Unknown){color:light-dark(#7b1e2e,#ffc9cf)}
+#v-about-ssccc .band li{color:var(--ink)}
+.view:not(#v-boba-bills):not(#v-home) :is(.hero,.chipbar)+.band{padding-top:clamp(44px,5vw,72px)!important}
+/* colour-blocked sections */
+.stepsBand{background:var(--rose)}
+.stepsBand .stepList li{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.stepBtn{color:color-mix(in srgb,var(--ink) 78%,transparent)}
+.stepsBand .head p{color:var(--ink)!important}
+.boba{background:#f0b878}
+#home-coming-up{background:var(--leaf)}
+#home-coming-up .note{color:var(--ink)}
+.alt{background:var(--rose)}
+.alt~.alt{background:var(--caramel)}
+.alt :is(.secintro,.note,.head p){color:var(--ink)!important}
+footer{background:#3d0f18!important}
+/* cards */
+.badge{background:#7b1e2e;color:#fff8ef;border:0}
+:is(.grid3,.grid4)>.card:not(.phbox){background:var(--rose);border-color:transparent!important;box-shadow:none}
+:is(.grid3,.grid4)>.card:not(.phbox):nth-child(3n+2){background:var(--caramel)}
+:is(.grid3,.grid4)>.card:not(.phbox):nth-child(3n){background:var(--leaf)}
+:is(.grid3,.grid4)>.card:not(.phbox) p,:is(.grid3,.grid4)>.card:not(.phbox) small{color:var(--ink)}
+.alt :is(.grid3,.grid4)>.card:not(.phbox){background:var(--panel)}
+.initCard{min-height:300px;box-shadow:none;border:0!important}
+.initCard h3{font-size:clamp(30px,3.2vw,44px);font-weight:800;letter-spacing:-.04em}
+.initCard p{font-size:17px}
+.initCard:nth-child(1){background:#3c5a45;color:#fff}
+.initCard:nth-child(1) :is(h3,p,.go){color:#fff}
+.initCard:nth-child(1) .initK{background:rgba(255,255,255,.18);color:#fff!important}
+.initCard:nth-child(2){background:#7b1e2e;min-height:340px}
+.initCard.initBb{background:#f0b878}
+.initCard.initBb :is(h3,p,.go){color:#2b1a14}
+.initCard.initBb .initK{background:#fff8ef;color:#2b1a14!important}
+/* closing sign-up on burgundy, so the red light frame glows */
+.ctaGlow.frameB{background:#4a0f1b;color:#fff8ef;border-color:#ff8d9b}
+.ctaGlow.frameB::before{display:none}
+.ctaGlow.frameB :is(h2,p){color:#fff8ef;opacity:1}
+.ctaGlow.frameB .acc{color:#ffc68f}
+.ctaGlow.frameB .b1{background:#ffc68f;color:#3d0f18}.ctaGlow.frameB .b1::before{background:#7b1e2e}
+.ctaGlow.frameB>.fbCv{color:#f0405c;outline-color:#ffc09a}
 /* ===== Sharp corners (Ivy, Dec 12): every rounded corner becomes a square one.
    Only true circles stay round: dots, numbered step markers, avatars, the SSCCC seal, boba pearls and the soft glows. */
 *,*::before,*::after{border-radius:0!important}
@@ -745,6 +816,19 @@ footer{border-top:0}
       <a class="btn b2" href="#bills">Explore Student Issues</a>
       <a class="btn b3" href="#your-voice">Share Your Voice</a>
     </div>
+    <div class="heroPics">
+      <img src="img/mim-marching.jpg" alt="Foothill students marching in Sacramento" width="675" height="900">
+      <img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly" width="692" height="900">
+      <img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol" width="675" height="900">
+      <img src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" width="620" height="797">
+      <img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol" width="675" height="900">
+    </div>
+  </div></div>
+
+
+  <div class="ticker" aria-hidden="true"><div class="tickTrack"><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span></div></div>
+  <div class="band" id="home-route"><div class="wrap">
+    <div class="head"><h2>How your voice <span class="acc">travels</span></h2></div>
     <div class="route" aria-label="How a student concern travels: Foothill students, ASFC and the Foothill delegate, Region IV, statewide SSCCC, state decision-makers">
       <svg viewBox="0 0 1000 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d2737"/><stop offset="1" stop-color="#6c1826"/></linearGradient></defs>
@@ -768,9 +852,6 @@ footer{border-top:0}
       </div>
     </div>
   </div></div>
-
-
-  <div class="ticker" aria-hidden="true"><div class="tickTrack"><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span></div></div>
   <div class="band stepsBand"><div class="wrap">
     <div class="head"><h2>Start anywhere. <span class="acc">No experience needed.</span></h2><p>Pick the door that fits what you want today. Nothing here needs an account.</p></div>
     <div class="steps" id="introCards"></div>
