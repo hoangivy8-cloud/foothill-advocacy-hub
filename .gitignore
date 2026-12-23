@@ -1,0 +1,7 @@
+# Private notes and files stay on your own computer
+CLAUDE.local.md
+private/
+.claude/settings.local.json
+
+__pycache__/
+.DS_Store
