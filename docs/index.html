@@ -905,6 +905,48 @@ footer{border-top:0}
 :is(#v-boba-bills,.bbx) .drink p{margin-top:8px;color:#f6e6e8;font-size:15px}
 :is(#v-boba-bills,.bbx) .drink q{display:block;margin-top:8px;font-weight:700;color:#fff;font-size:15px}
 :is(#v-boba-bills,.bbx) .drink q::before,:is(#v-boba-bills,.bbx) .drink q::after{content:""}
+:is(#v-boba-bills,.bbx) .rcp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,48px);border-top:1px solid rgba(255,255,255,.22);scroll-margin-top:180px}
+:is(#v-boba-bills,.bbx) .rcp h3{color:#fff;font-size:clamp(26px,3vw,36px)}
+:is(#v-boba-bills,.bbx) .rcp .chips{margin-top:18px}
+:is(#v-boba-bills,.bbx) .rcp .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+:is(#v-boba-bills,.bbx) .rcp .chip[aria-pressed=true]{background:#f3c9a0;border-color:#f3c9a0;color:#2b1a14}
+:is(#v-boba-bills,.bbx) .rcpActs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+:is(#v-boba-bills,.bbx) .rcp .btn{background:#fffaf2;border-color:#fffaf2;color:#5e1422}
+:is(#v-boba-bills,.bbx) .rcp .btn.ghost{background:transparent;color:#fff}
+:is(#v-boba-bills,.bbx) .rcp .chip:focus-visible,:is(#v-boba-bills,.bbx) .rcp .btn:focus-visible{outline:3px solid #f3c9a0}
+:is(#v-boba-bills,.bbx) .rcpHint{margin-top:14px;font-size:14px;color:#f3d9dd;min-height:1.6em}
+:is(#v-boba-bills,.bbx) .rcpStage{display:flex;flex-direction:column;align-items:center}
+:is(#v-boba-bills,.bbx) .rcpOut{width:min(300px,86%);min-height:556px;display:flex;align-items:flex-end;perspective:900px;position:relative;z-index:1}
+:is(#v-boba-bills,.bbx) .rcpOut.feeding{overflow:hidden}
+:is(#v-boba-bills,.bbx) .rcpLift{width:100%;filter:drop-shadow(0 10px 14px rgba(30,8,10,.35));transform-origin:50% 100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+:is(#v-boba-bills,.bbx) .rcpLift.held{cursor:grabbing}
+:is(#v-boba-bills,.bbx) .rcpPaper{background:linear-gradient(180deg,#fffdf8 70%,#efe4d4);color:#2b1a14;padding:26px 20px 24px;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;
+-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/12px 51% repeat-x}
+:is(#v-boba-bills,.bbx) .rcpPaper>*{margin:0}
+:is(#v-boba-bills,.bbx) .rcpTop{text-align:center}
+:is(#v-boba-bills,.bbx) .rcpTop b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase}
+:is(#v-boba-bills,.bbx) .rcpPaper .rule{border-top:2px dashed #b79f88;margin:12px 0}
+:is(#v-boba-bills,.bbx) .rcpRow{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+:is(#v-boba-bills,.bbx) .rcpRow span:last-child{flex:none;text-align:right}
+:is(#v-boba-bills,.bbx) .rcpRow.sum{font-weight:800;font-size:17px;margin-top:6px}
+:is(#v-boba-bills,.bbx) .rcpPaper small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6b5145}
+:is(#v-boba-bills,.bbx) .rcpAsk{font-weight:800;font-size:18px;line-height:1.25;margin-top:3px!important;text-wrap:balance}
+:is(#v-boba-bills,.bbx) .rcpBars{height:40px;margin-top:14px!important}
+:is(#v-boba-bills,.bbx) .rcpEnd{text-align:center;font-weight:800;margin-top:8px!important}
+:is(#v-boba-bills,.bbx) .rcpBox{position:relative;z-index:2;width:min(372px,100%);margin-top:-9px;height:104px;background:linear-gradient(180deg,#f1dcc0,#d9b892 62%,#c39c72);box-shadow:0 20px 30px -14px rgba(20,4,6,.6),inset 0 2px 0 rgba(255,255,255,.55);color:#3a2620}
+:is(#v-boba-bills,.bbx) .rcpBox::before{content:"";position:absolute;left:7%;right:7%;top:0;height:11px;background:#24140e;box-shadow:inset 0 3px 5px rgba(0,0,0,.6)}
+:is(#v-boba-bills,.bbx) .rcpBox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:#3a2620}
+:is(#v-boba-bills,.bbx) .rcpBox b{position:absolute;left:7%;top:38px;font-size:18px;letter-spacing:-.01em}
+:is(#v-boba-bills,.bbx) .rcpBox i{position:absolute;right:7%;top:42px;width:34px;height:12px;background:#7d8f6d;transition:background-color .2s}
+:is(#v-boba-bills,.bbx) .rcpStage.busy .rcpBox i{background:#7b1e2e}
+@media(prefers-reduced-motion:no-preference){:is(#v-boba-bills,.bbx) .rcpStage.busy .rcpBox i{animation:bb-rcpblink .32s steps(2) infinite}
+:is(#v-boba-bills,.bbx) .rcpStage.busy .rcpBox{animation:bb-rcpshake .12s linear infinite}
+}
+@keyframes bb-rcpblink{50%{opacity:.35}}
+@keyframes bb-rcpshake{50%{transform:translateY(1px)}}
+@media(max-width:860px){:is(#v-boba-bills,.bbx) .rcp{grid-template-columns:minmax(0,1fr)}
+:is(#v-boba-bills,.bbx) .rcpOut{min-height:540px}
+}
 :is(#v-boba-bills,.bbx) .learnGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;margin-top:24px;align-items:start}
 :is(#v-boba-bills,.bbx) .steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 :is(#v-boba-bills,.bbx) .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
@@ -1765,6 +1807,34 @@ Resolved, that the Student Senate for California Community Colleges [second acti
     <h2>The discussion menu</h2>
     <p class="lead">Each Boba &amp; Bills event features one or two of these topics. Related bills will be linked from the Hub's bill tracker once they're verified from official sources.</p>
     <div class="menu" id="menu"></div>
+    <div class="rcp" id="receipt">
+      <div>
+        <h3>Order your conversation</h3>
+        <p class="lead">Pick a topic and the printer makes a starter for your table: one question to ask, and one thing to do next.</p>
+        <div class="chips" id="rcpChips" role="group" aria-label="Topic to print"></div>
+        <div class="rcpActs"><button type="button" class="btn" id="rcpTear">Tear it off</button><a class="btn ghost" href="#your-voice-poll" id="rcpVote">Vote for this topic</a></div>
+        <p class="rcpHint" id="rcpSay" role="status"></p>
+      </div>
+      <div class="rcpStage" id="rcpStage">
+        <div class="rcpOut" id="rcpOut"><div class="rcpLift" id="rcpLift"><div class="rcpPaper">
+          <p class="rcpTop"><b>Boba &amp; Bills</b>Library Quad, Foothill College<br>Order <span id="rcpNo"></span></p>
+          <div class="rule"></div>
+          <p class="rcpRow"><span>1 &times; <span id="rcpTopic"></span></span><span>$0.00</span></p>
+          <p class="rcpRow"><span>1 &times; Boba, while supplies last</span><span>$0.00</span></p>
+          <p class="rcpRow sum"><span>Total</span><span>$0.00</span></p>
+          <p class="rcpRow"><span>You bring</span><span>Your voice</span></p>
+          <div class="rule"></div>
+          <small>Ask your table</small>
+          <p class="rcpAsk" id="rcpAsk"></p>
+          <div class="rule"></div>
+          <small>To go</small>
+          <p id="rcpGo"></p>
+          <div class="rcpBars" id="rcpBars" aria-hidden="true"></div>
+          <p class="rcpEnd">Sip. Discuss. Advocate.</p>
+        </div></div></div>
+        <div class="rcpBox" aria-hidden="true"><b>Boba &amp; Bills</b><i></i></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2357,6 +2427,43 @@ document.getElementById('joinForm').addEventListener('submit',e=>{e.preventDefau
  const t=document.querySelector('input[name=jTime]:checked');
  const ints=interestNames.filter((n,i)=>document.getElementById('i'+(i+1)).checked);
  handoff(jd,"You're almost on the list! One more tap to send it.",prefill(GF.join.url,[[GF.join.name,val('jName')],[GF.join.email,val('jEmail')],[GF.join.time,t?t.value:''],...ints.map(n=>[GF.join.interests,n])]))});
+
+/* receipt printer */
+{const $=id=>document.getElementById(id),stage=$('rcpStage'),slot=$('rcpOut'),lift=$('rcpLift'),chips=$('rcpChips'),say=$('rcpSay'),tearBtn=$('rcpTear');
+const togo=['Vote for this issue on the Hub, so it can become a future Boba & Bills topic.','Bring it to an ASFC public meeting: Thursdays, 2 to 4 p.m., Toyon Room 2020.','Find your state legislators at ca.gov and ask where they stand.'];
+chips.innerHTML=topics.map((t,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="false">${esc(t[0])}</button>`).join('');
+const quiet=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hint=matchMedia('(pointer: coarse)').matches?'Swipe the receipt sideways to tear it off.':'Drag the receipt to tear it off.';
+let n=0,busy=false,printed=false,job=0;
+const fill=i=>{const t=topics[i];$('rcpNo').textContent=`${i+1} of ${topics.length}`;$('rcpTopic').textContent=t[0];$('rcpAsk').textContent=t[3];$('rcpGo').textContent=togo[i%togo.length];
+ let x=0,k=(i+3)*7919,g=[];while(x<100){k=k*16807%2147483647;const w=.7+k%4*.55,s=.7+(k>>4)%3*.5;g.push(`#2b1a14 ${x}% ${Math.min(100,x+w)}%,#0000 ${Math.min(100,x+w)}% ${Math.min(100,x+w+s)}%`);x+=w+s}
+ $('rcpBars').style.background=`linear-gradient(90deg,${g.join(',')})`;
+ chips.querySelectorAll('.chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i))};
+const print=async i=>{const me=++job;n=i;printed=true;lift.getAnimations().forEach(a=>a.cancel());lift.style.transform='';fill(i);
+ if(!quiet()){busy=true;stage.classList.add('busy');slot.classList.add('feeding');say.textContent='Printing...';
+  const a=lift.animate([{transform:'translateY(101%) rotateX(-16deg)'},{transform:'translateY(0) rotateX(0deg)'}],{duration:1900,easing:'steps(38,end)',fill:'backwards'});
+  try{await a.finished}catch(e){return}
+  if(me!==job)return;busy=false;stage.classList.remove('busy');slot.classList.remove('feeding')}
+ say.textContent=`Printed: ${topics[i][0]}. ${hint}`};
+const tear=async(dx=30,dy=-60)=>{if(busy)return;busy=true;const me=++job;
+ if(!quiet()){const far=Math.hypot(dx,dy)||1,ux=dx/far,uy=Math.min(dy/far,-.25);
+  try{await lift.animate([{transform:lift.style.transform||'none',opacity:1},{transform:`translate(${dx+ux*160}px,${dy+uy*260}px) rotate(${ux*22+4}deg)`,opacity:0}],{duration:480,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).finished}catch(e){return}}
+ if(me!==job)return;busy=false;print((n+1)%topics.length)};
+/* on phones the printer sits below the buttons, so bring it into view */
+const show=()=>{const r=stage.getBoundingClientRect();if(r.bottom>innerHeight+40)stage.scrollIntoView({block:'end',behavior:quiet()?'auto':'smooth'})};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){show();print(+b.dataset.i)}});
+tearBtn.addEventListener('click',()=>{show();tear()});
+$('rcpVote').addEventListener('click',()=>{if(!picks.includes(n)&&picks.length<3)chipsEl.children[n].click()});
+/* drag with a mouse in any direction, or swipe sideways on a phone (up and down still scrolls the page) */
+let from=null;
+lift.addEventListener('pointerdown',e=>{if(busy||e.button)return;from=[e.clientX,e.clientY];lift.setPointerCapture(e.pointerId);lift.classList.add('held')});
+lift.addEventListener('pointermove',e=>{if(!from)return;const dx=e.clientX-from[0],dy=e.pointerType==='touch'?-Math.abs(dx)*.25:Math.min(6,e.clientY-from[1]),d=Math.hypot(dx,dy);
+ if(d>90){from=null;lift.classList.remove('held');tear(dx*.6,dy*.6);return}
+ lift.style.transform=`translate(${dx*.6}px,${dy*.6}px) rotate(${dx*.06}deg)`});
+const letGo=()=>{if(!from)return;from=null;lift.classList.remove('held');const was=lift.style.transform;lift.style.transform='';if(was&&!quiet())lift.animate([{transform:was},{transform:'none'}],{duration:260,easing:'cubic-bezier(.3,1.6,.5,1)'})};
+lift.addEventListener('pointerup',letGo);lift.addEventListener('pointercancel',letGo);
+/* the first receipt prints when the printer scrolls into view */
+fill(0);if(quiet()||!('IntersectionObserver' in window))print(0);else{lift.style.transform='translateY(101%)';slot.classList.add('feeding');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();if(!printed)print(0)}},{threshold:.45}).observe(stage)}}
 
 /* ticker */
 const tw=['Free boba','Real conversations','Your voice','Sip. Discuss. Advocate.','Foothill Student Advocacy Hub'];
