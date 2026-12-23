@@ -727,6 +727,8 @@ footer{background:#3d0f18!important}
 .gcBar{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px 8px;text-align:center}
 .gcCap{width:min(340px,58vw);min-height:3em;display:grid;align-content:center;margin:0;font-size:15px;font-weight:600;line-height:1.4}
 .gcCap span{display:block;font-size:14px;font-weight:400}
+/* room for the longest caption, so the page never jumps while browsing */
+.gc[id] .gcCap{min-height:4.4em}@media(max-width:700px){.gc[id] .gcCap{min-height:7.2em}}
 .gcBtn{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#5e1422;color:#fff8ef;border:1px solid rgba(255,248,239,.35);cursor:pointer;transition:background-color .2s}
 .gcBtn:hover{background:#7b1e2e}.gcBtn:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}.hero .gcBtn:focus-visible{outline-color:#ffc68f}
 .gcBtn svg{width:20px;height:20px}
