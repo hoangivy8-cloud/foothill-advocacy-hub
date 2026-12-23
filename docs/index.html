@@ -670,6 +670,12 @@ h1,h2,h3{font-weight:600}h1,h2{letter-spacing:-.045em}
 .view:not(#v-boba-bills) .hero a:focus-visible{outline:3px solid #ffc68f;outline-offset:3px}
 #v-home .hero{padding-bottom:0}
 #v-home .hero .ctas{margin-bottom:clamp(36px,5vw,64px)}
+.heroPics{display:flex;justify-content:center;width:min(1240px,100vw);margin:0 calc(50% - min(620px,50vw)) -28px}
+.heroPics img{flex:0 0 auto;width:clamp(150px,20vw,250px);height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff8ef;margin-inline:-7px;box-shadow:0 22px 40px -18px rgba(20,2,6,.75);transition:transform .35s var(--ease)}
+.heroPics img:nth-child(1){transform:rotate(-7deg) translateY(26px)}.heroPics img:nth-child(2){transform:rotate(4deg) translateY(6px)}.heroPics img:nth-child(3){transform:rotate(-2deg);z-index:1}.heroPics img:nth-child(4){transform:rotate(5deg) translateY(10px)}.heroPics img:nth-child(5){transform:rotate(-5deg) translateY(28px)}
+@media(hover:hover){.heroPics img:hover{transform:translateY(-10px);z-index:2}}
+@media(prefers-reduced-motion:reduce){.heroPics img{transition:none}}
+@media(max-width:700px){.heroPics img:nth-child(1),.heroPics img:nth-child(5){display:none}.heroPics img{width:36vw}}
 .view:not(#v-boba-bills) .ticker{position:relative;z-index:3;background:#ffc68f;color:#3d0f18;font-weight:700;border:0;-webkit-mask-image:none;mask-image:none;padding:18px 0}
 .view:not(#v-boba-bills) .ticker i{background:#7b1e2e;width:10px;height:10px}
 /* small labels stay readable on the coloured grounds */
@@ -733,8 +739,7 @@ footer{background:#3d0f18!important}
 .gcBtn:hover{background:#7b1e2e}.gcBtn:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}.hero .gcBtn:focus-visible{outline-color:#ffc68f}
 .gcBtn svg{width:20px;height:20px}
 /* the glow reaches up behind the words above it, never over them */
-#v-home .hero .ctas,#v-boba-bills .galHead{position:relative;z-index:1}
-#v-home .hero .gc{margin-top:-30px;padding-bottom:20px;color:#fff8ef}
+#v-boba-bills .galHead{position:relative;z-index:1}
 /* ===== Moving backgrounds and highlighted sentences (Ivy, Dec 22), modelled on React Bits */
 .fx>.fxCv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .wmPause.fxPause{top:12px;bottom:auto;right:12px;z-index:2;background:#5e1422;color:#fff8ef;border-color:rgba(255,248,239,.35)}
@@ -1133,12 +1138,12 @@ footer{background:#3d0f18!important}
       <a class="btn b2" href="#bills">Explore Student Issues</a>
       <a class="btn b3" href="#your-voice">Share Your Voice</a>
     </div>
-    <div class="gc" aria-label="Photos of Foothill students">
-      <figure><img src="img/mim-marching.jpg" alt="Foothill students marching in Sacramento" width="675" height="900"></figure>
-      <figure><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly" width="692" height="900"></figure>
-      <figure><img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol" width="675" height="900"></figure>
-      <figure><img src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" width="620" height="797"></figure>
-      <figure><img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol" width="675" height="900"></figure>
+    <div class="heroPics">
+      <img src="img/mim-marching.jpg" alt="Foothill students marching in Sacramento" width="675" height="900">
+      <img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly" width="692" height="900">
+      <img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol" width="675" height="900">
+      <img src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" width="620" height="797">
+      <img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol" width="675" height="900">
     </div>
   </div></div>
 
