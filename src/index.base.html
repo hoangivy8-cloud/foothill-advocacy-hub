@@ -670,12 +670,6 @@ h1,h2,h3{font-weight:600}h1,h2{letter-spacing:-.045em}
 .view:not(#v-boba-bills) .hero a:focus-visible{outline:3px solid #ffc68f;outline-offset:3px}
 #v-home .hero{padding-bottom:0}
 #v-home .hero .ctas{margin-bottom:clamp(36px,5vw,64px)}
-.heroPics{display:flex;justify-content:center;width:min(1240px,100vw);margin:0 calc(50% - min(620px,50vw)) -28px}
-.heroPics img{flex:0 0 auto;width:clamp(150px,20vw,250px);height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff8ef;margin-inline:-7px;box-shadow:0 22px 40px -18px rgba(20,2,6,.75);transition:transform .35s var(--ease)}
-.heroPics img:nth-child(1){transform:rotate(-7deg) translateY(26px)}.heroPics img:nth-child(2){transform:rotate(4deg) translateY(6px)}.heroPics img:nth-child(3){transform:rotate(-2deg);z-index:1}.heroPics img:nth-child(4){transform:rotate(5deg) translateY(10px)}.heroPics img:nth-child(5){transform:rotate(-5deg) translateY(28px)}
-@media(hover:hover){.heroPics img:hover{transform:translateY(-10px);z-index:2}}
-@media(prefers-reduced-motion:reduce){.heroPics img{transition:none}}
-@media(max-width:700px){.heroPics img:nth-child(1),.heroPics img:nth-child(5){display:none}.heroPics img{width:36vw}}
 .view:not(#v-boba-bills) .ticker{position:relative;z-index:3;background:#ffc68f;color:#3d0f18;font-weight:700;border:0;-webkit-mask-image:none;mask-image:none;padding:18px 0}
 .view:not(#v-boba-bills) .ticker i{background:#7b1e2e;width:10px;height:10px}
 /* small labels stay readable on the coloured grounds */
@@ -719,6 +713,26 @@ footer{background:#3d0f18!important}
 .ctaGlow.frameB .acc{color:#ffc68f}
 .ctaGlow.frameB .b1{background:#ffc68f;color:#3d0f18}.ctaGlow.frameB .b1::before{background:#7b1e2e}
 .ctaGlow.frameB>.fbCv{color:#f0405c;outline-color:#ffc09a}
+/* ===== Photo carousel (Ivy, Dec 22), modelled on React Bits' Gradient Carousel: photos turn in 3D and the glow takes the centre photo's colours */
+.gc{--cw:clamp(210px,25vw,330px);--gap:clamp(14px,2vw,28px);position:relative;isolation:isolate;width:100vw;margin-inline:calc(50% - 50vw);overflow-x:clip;display:flex;gap:var(--gap)}
+.gc figure{margin:0;flex:none;width:var(--cw)}.gc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.gc.gcOn{display:block}
+.gcStage{position:relative;height:calc(var(--cw)*1.25 + 84px);perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.gcStage.drag{cursor:grabbing}
+.gcStage:focus-visible{outline:3px solid var(--plum2);outline-offset:-4px}.hero .gcStage:focus-visible{outline-color:#ffc68f}
+.gcStage figure{position:absolute;left:50%;top:46px;margin-left:calc(var(--cw)/-2);will-change:transform;box-shadow:0 34px 50px -26px rgba(20,2,6,.7)}
+.gcStage img{border:5px solid #fff8ef;pointer-events:none}
+.gcStage figcaption{display:none}
+.gcGlow{position:absolute;z-index:-1;inset:-50px 0 64px;pointer-events:none;background:radial-gradient(ellipse min(58vw,780px) 50% at 40% 48%,rgb(var(--g1,184 50 74)),rgb(var(--g1,184 50 74)/.55) 45%,transparent),radial-gradient(ellipse min(54vw,720px) 50% at 62% 52%,rgb(var(--g2,255 198 143)),rgb(var(--g2,255 198 143)/.5) 45%,transparent)}
+.gcBar{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px 8px;text-align:center}
+.gcCap{width:min(340px,58vw);min-height:3em;display:grid;align-content:center;margin:0;font-size:15px;font-weight:600;line-height:1.4}
+.gcCap span{display:block;font-size:14px;font-weight:400}
+.gcBtn{flex:none;width:44px;height:44px;display:grid;place-items:center;background:#5e1422;color:#fff8ef;border:1px solid rgba(255,248,239,.35);cursor:pointer;transition:background-color .2s}
+.gcBtn:hover{background:#7b1e2e}.gcBtn:focus-visible{outline:3px solid var(--plum2);outline-offset:3px}.hero .gcBtn:focus-visible{outline-color:#ffc68f}
+.gcBtn svg{width:20px;height:20px}
+/* the glow reaches up behind the words above it, never over them */
+#v-home .hero .ctas,#v-boba-bills .galHead{position:relative;z-index:1}
+#v-home .hero .gc{margin-top:-30px;padding-bottom:20px;color:#fff8ef}
 /* ===== Moving backgrounds and highlighted sentences (Ivy, Dec 22), modelled on React Bits */
 .fx>.fxCv{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .wmPause.fxPause{top:12px;bottom:auto;right:12px;z-index:2;background:#5e1422;color:#fff8ef;border-color:rgba(255,248,239,.35)}
@@ -833,12 +847,12 @@ footer{background:#3d0f18!important}
       <a class="btn b2" href="#bills">Explore Student Issues</a>
       <a class="btn b3" href="#your-voice">Share Your Voice</a>
     </div>
-    <div class="heroPics">
-      <img src="img/mim-marching.jpg" alt="Foothill students marching in Sacramento" width="675" height="900">
-      <img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly" width="692" height="900">
-      <img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol" width="675" height="900">
-      <img src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" width="620" height="797">
-      <img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol" width="675" height="900">
+    <div class="gc" aria-label="Photos of Foothill students">
+      <figure><img src="img/mim-marching.jpg" alt="Foothill students marching in Sacramento" width="675" height="900"></figure>
+      <figure><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly" width="692" height="900"></figure>
+      <figure><img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol" width="675" height="900"></figure>
+      <figure><img src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" width="620" height="797"></figure>
+      <figure><img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol" width="675" height="900"></figure>
     </div>
   </div></div>
 
@@ -1951,6 +1965,42 @@ document.querySelectorAll('.fx').forEach(host=>{
  btn.addEventListener('click',()=>{off=!off;all.forEach(f=>f())})});
 document.addEventListener('visibilitychange',()=>all.forEach(f=>f()));calm.addEventListener('change',()=>all.forEach(f=>f()));document.fonts&&document.fonts.ready.then(()=>dispatchEvent(new Event('fxsize')));
 });
+</script>
+<script>
+/* Photo carousel: any .gc holding <figure><img> cards. Drag, swipe, arrow keys, the two buttons, or a click on a side photo. It loops. */
+addEventListener('DOMContentLoaded',()=>{
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+// two main colours of a photo; leaf greens turn caramel so the glow stays in the Hub's palette
+const tones=img=>{try{const c=document.createElement('canvas');c.width=c.height=20;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,20,20);const d=x.getImageData(0,0,20,20).data;
+ return[0,200].map(o=>{let t=[0,0,0],n=0;for(let i=o*4;i<(o+200)*4;i+=4){let[r,g,b]=[d[i],d[i+1],d[i+2]];const hi=Math.max(r,g,b),w=.04+((hi-Math.min(r,g,b))/255)**1.5*(hi/255);if(g>=r&&g>b)[r,g,b]=[g*1.05,g*.72,b*.75];t[0]+=r*w;t[1]+=g*w;t[2]+=b*w;n+=w}
+  t=t.map(v=>v/n);const m=(t[0]+t[1]+t[2])/3,k=190/Math.max(...t,1);return t.map(v=>Math.max(0,Math.min(255,(m+(v-m)*2.3)*k)))})}catch(e){return null}};
+document.querySelectorAll('.gc').forEach(gc=>{
+ const cards=[...gc.querySelectorAll('figure')],n=cards.length;if(n<3)return;
+ const stage=document.createElement('div'),glow=document.createElement('div'),bar=document.createElement('div');
+ stage.className='gcStage';stage.tabIndex=0;stage.setAttribute('role','group');stage.setAttribute('aria-roledescription','carousel');stage.setAttribute('aria-label',(gc.getAttribute('aria-label')||'Photos')+', use the arrow keys to browse');gc.removeAttribute('aria-label');
+ glow.className='gcGlow';bar.className='gcBar';bar.innerHTML=`<button type="button" class="gcBtn" aria-label="Previous photo">${ic('m15 5-7 7 7 7')}</button><p class="gcCap" aria-live="polite"></p><button type="button" class="gcBtn" aria-label="Next photo">${ic('m9 5 7 7-7 7')}</button>`;
+ stage.append(...cards);gc.append(glow,stage,bar);gc.classList.add('gcOn');
+ const cap=bar.querySelector('.gcCap'),[prev,next]=bar.querySelectorAll('button'),mod=v=>((v%n)+n)%n;let pos=0,to=0,vel=0,step=300,raf=0,last=0,cur=-1,drag=null,moved=false,rgb=null;
+ const cols=cards.map(()=>undefined),col=i=>{const im=cards[i].querySelector('img');if(cols[i]===undefined&&im.complete&&im.naturalWidth)cols[i]=tones(im);return cols[i]||null};
+ const setGlow=(ease)=>{const c=col(mod(Math.round(pos)));if(!c)return true;rgb=rgb?rgb.map((t,i)=>t.map((v,k)=>v+(c[i][k]-v)*ease)):c;rgb.forEach((t,i)=>glow.style.setProperty('--g'+(i+1),t.map(Math.round).join(' ')));return rgb.every((t,i)=>t.every((v,k)=>Math.abs(v-c[i][k])<1.5))};
+ const draw=()=>{cards.forEach((f,i)=>{let o=mod(i-pos);if(o>n/2)o-=n;const a=Math.abs(o),t=Math.max(-1,Math.min(1,o)),edge=Math.max(0,Math.min(1,(n/2-a)*2));
+   f.style.transform=`translateX(${o*step}px) translateZ(${-140*Math.min(1,a)}px) rotateY(${-28*t}deg) scale(${1.02-.08*Math.min(1,a)})`;f.style.zIndex=100-Math.round(a*10);f.style.opacity=edge;f.style.visibility=edge<.02?'hidden':'visible';f.style.filter=a>1.5?`blur(${Math.min(2,(a-1.5)*4)}px)`:'none'});
+  const k=mod(Math.round(pos));if(k!==cur){cur=k;const fc=cards[k].querySelector('figcaption');if(fc)cap.innerHTML=fc.innerHTML;else cap.textContent=cards[k].querySelector('img').alt}};
+ const tick=now=>{const dt=Math.min(.032,(now-last)/1000);last=now;if(!drag){const w=11;vel+=((to-pos)*w*w-2*w*vel)*dt;pos+=vel*dt}draw();const g=setGlow(Math.min(1,dt*5));
+  if(!drag&&Math.abs(to-pos)<.001&&Math.abs(vel)<.01){pos=to=mod(to);vel=0;draw();if(g){raf=0;return}}raf=requestAnimationFrame(tick)};
+ const go=t=>{to=t;if(calm.matches){pos=to=mod(t);vel=0;draw();setGlow(1);return}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+ const by=d=>go(Math.round(to)+d);prev.addEventListener('click',()=>by(-1));next.addEventListener('click',()=>by(1));
+ stage.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();by(d)}});
+ stage.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;drag={id:e.pointerId,x:e.clientX,p:pos,lx:e.clientX,lt:e.timeStamp,v:0}});
+ stage.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)<6)return;if(!moved){moved=true;stage.setPointerCapture(e.pointerId);stage.classList.add('drag')}
+  pos=drag.p-dx/step;const t=e.timeStamp-drag.lt;if(t>0){drag.v=drag.v*.6-(e.clientX-drag.lx)/step/t*1000*.4;drag.lx=e.clientX;drag.lt=e.timeStamp}if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}});
+ const end=e=>{if(!drag||e.pointerId!==drag.id)return;const v=e.timeStamp-drag.lt>90?0:drag.v;drag=null;stage.classList.remove('drag');if(moved){vel=calm.matches?0:v;go(Math.round(pos+Math.max(-2,Math.min(2,v*.22))))}};
+ stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+ stage.addEventListener('click',e=>{if(moved||e.detail===0)return;const m=innerWidth/2,half=cards[cur].getBoundingClientRect().width/2;if(e.clientX>m+half)by(1);else if(e.clientX<m-half)by(-1)});
+ let wx=0,wt=0;stage.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t-wt>250)wx=0;wt=t;wx+=e.deltaX;if(Math.abs(wx)>70){by(Math.sign(wx));wx=0}},{passive:false});
+ cards.forEach(f=>f.querySelector('img').addEventListener('load',()=>{if(!raf)setGlow(1)}));
+ new ResizeObserver(()=>{const w=cards[0].offsetWidth;if(!w)return;step=w+parseFloat(getComputedStyle(gc).columnGap||20)*.6;draw();setGlow(1)}).observe(stage);
+})});
 </script>
 </body>
 </html>

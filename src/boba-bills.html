@@ -79,16 +79,6 @@ a{color:var(--wine);font-weight:600}
 @keyframes bob{50%{transform:translateY(-6px)}}
 /* ticker */
 .galHead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.galBtns{display:flex;gap:8px}
-.galBtns .btn{width:48px;padding:0;font-size:20px}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 4px 12px;scrollbar-width:thin}
-.gal:focus-visible{outline:3px solid var(--tea);outline-offset:4px;border-radius:12px}
-.gal figure{flex:none;margin:0;scroll-snap-align:start;width:min(280px,78vw);background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 10px 24px -14px rgba(60,25,15,.45);transition:transform .3s ease}
-.gal figure:nth-child(odd){transform:rotate(-1.2deg)}.gal figure:nth-child(even){transform:rotate(1deg)}
-.gal img{display:block;width:100%;height:360px;object-fit:cover}
-.gal figcaption{padding:12px 14px 16px;font-size:14px;font-weight:600;line-height:1.35}
-.gal figcaption span{display:block;color:var(--soft);font-weight:600;font-size:13px;margin-top:2px}
-@media(hover:hover){.gal figure:hover{transform:rotate(0) translateY(-6px) scale(1.02)}}
 .ticker{background:var(--wineBg);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700;font-size:18px}
 .tickTrack{display:inline-flex;gap:28px;padding-left:28px}
 .tickTrack span{display:inline-flex;align-items:center;gap:28px}
@@ -451,9 +441,8 @@ footer p{color:#d8c4b2;margin-top:8px}
         <h2>Foothill students in action</h2>
         <p class="lead">From SSCCC Advocacy Academy and General Assembly to March in March at the State Capitol, Foothill Owls are already speaking up. You could be in the next photo.</p>
       </div>
-      <div class="galBtns"><button type="button" class="btn ghost" id="galPrev" aria-label="Previous photo">&#8592;</button><button type="button" class="btn ghost" id="galNext" aria-label="Next photo">&#8594;</button></div>
     </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+    <div class="gc" id="gal" aria-label="Photo gallery"></div>
   </div>
 </section>
 
@@ -781,10 +770,6 @@ const photos=[
  ['ga-student-rights','Know your rights in college decisions','SSCCC General Assembly']];
 const gal=document.getElementById('gal');
 gal.innerHTML=photos.map(p=>`<figure><img src="img/${p[0]}.jpg" alt="${esc(p[1])}, ${esc(p[2])}" loading="lazy" width="280" height="360"><figcaption>${esc(p[1])}<span>${esc(p[2])}</span></figcaption></figure>`).join('');
-const galStep=d=>{const f=gal.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;gal.scrollBy({left:d*w,behavior:still?'auto':'smooth'})};
-document.getElementById('galPrev').addEventListener('click',()=>galStep(-1));
-document.getElementById('galNext').addEventListener('click',()=>galStep(1));
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();galStep(1)}if(e.key==='ArrowLeft'){e.preventDefault();galStep(-1)}});
 /* highlight the section you're in */
 const subLinks=[...document.querySelectorAll('.sub .nav a')];
 const secIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){subLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
