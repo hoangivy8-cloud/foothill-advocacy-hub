@@ -755,6 +755,124 @@ footer{background:#3d0f18!important}
 .bh.go mark{transition:background-size 1s var(--ease) calc(.4s + var(--i,0)*.18s)}
 .bh{color:var(--ink)}
 @media (hover:hover){.bh:has(mark:hover){color:color-mix(in srgb,var(--ink) 72%,transparent)}}
+/* ===== Polish pass (Ivy, Dec 22): one menu row, words left, one colour per section, joined cards instead of floating ones */
+html{scroll-padding-top:90px}
+/* header */
+header .top{display:flex;align-items:center;gap:10px;max-width:1340px;margin:0 auto;padding:12px max(5vw,16px)}
+header .logo{margin-right:auto}
+#navList{padding:0;margin:0;gap:2px;overflow:visible;max-width:none}#navList .grp ul{overflow:visible}
+header nav.main{border:0;background:none}
+#navList button{font:inherit;font-size:15px;font-weight:500;color:var(--mute);background:none;border:0;min-height:44px;padding:8px 10px;display:flex;align-items:center;gap:4px;cursor:pointer}
+#navList button svg{width:16px;height:16px;transition:transform .2s}
+#navList>li>a{font-size:15px;min-height:44px;display:flex;align-items:center}
+#navList button:hover,#navList .grp:has([aria-current])>button{color:var(--bur)}
+#navList :is(a,button):focus-visible{outline:3px solid var(--plum2);outline-offset:-2px}
+#navList .grp{position:relative}#navList .grp ul{display:none}
+.topCta{background:#7b1e2e;color:#fff8ef;font-size:15px;padding:10px 18px;white-space:nowrap}
+.topCta:hover{background:#5e1422}
+@media(min-width:1001px){#menuBtn{display:none}#navList .grp ul{justify-content:stretch;gap:0}
+#navList .grp.open>button svg{transform:rotate(180deg)}
+#navList .grp.open ul{display:grid;position:absolute;top:calc(100% + 6px);left:0;min-width:230px;margin:0;padding:8px!important;background:var(--panel);border:1px solid var(--hair);box-shadow:0 24px 40px -20px rgba(40,10,16,.45)}
+#navList .grp:last-child ul{left:auto;right:0}
+#navList .grp ul a{font-size:16px;color:var(--ink);padding:12px 14px}}
+@media(max-width:1000px){#menuBtn{display:grid}header nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--hair);max-height:calc(100dvh - 72px);overflow:auto}header nav.main.open{display:block}
+#navList{flex-direction:column;padding:8px 16px 24px}#navList button{color:var(--mute);font-size:14px;cursor:default;padding:14px 12px 2px;min-height:0}#navList button svg{display:none}#navList .grp.open ul{display:block;padding:0;margin:0}#navList a{font-size:20px!important;padding:11px 12px;color:var(--ink)}}
+@media(max-width:520px){.topCta{display:none}}
+/* page tops */
+.view:not(#v-boba-bills) .hero.withPics{padding-block:clamp(44px,5vw,72px)}
+.hero.withPics .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;text-align:left}
+.hero.withPics h1{text-align:left;margin-bottom:.25em}.hero.withPics .lede{margin-inline:0;max-width:34em}
+.hero.withPics .chips{justify-content:flex-start}
+.hPics{position:relative;display:flex;justify-content:center;padding-block:8px}
+.hPics img{width:min(58%,270px);aspect-ratio:4/5;object-fit:cover;border:6px solid #fff8ef;box-shadow:0 26px 44px -20px rgba(20,2,6,.8);transform:rotate(-4deg)}
+.hPics img+img{width:min(46%,210px);align-self:flex-end;margin:0 0 -18px -44px;transform:rotate(5deg)}
+@media(max-width:760px){.hero.withPics .wrap{grid-template-columns:1fr;gap:26px}.hPics{justify-content:flex-start}.hPics img{width:44%;aspect-ratio:1}.hPics img+img{width:38%;margin:0 0 -8px -18px}}
+/* section titles */
+.band>.wrap>.head{align-items:flex-start;text-align:left}
+.view:not(#v-boba-bills) .band:not(.hero) .head h2,.tier h2{font-size:clamp(34px,4.8vw,66px);letter-spacing:-.05em;line-height:1.02}
+.band>.wrap>.head p{max-width:38em}
+/* flat surfaces: hairlines, no floating shadows */
+.card,.ev,.rung,.facts div,.gloss>div,.flow li,.joinTeaser,.wg,.update,.rsFeat,.rsTl li,.rsEco a,.whereMap,.route,.ctaGlow{box-shadow:none!important}
+/* cards join into one block with one colour */
+:is(.grid3,.grid4){gap:1px;background:var(--rule);border:1px solid var(--rule);--rule:color-mix(in srgb,var(--ink) 16%,var(--t));--t:var(--caramel)}
+:is(.grid3,.grid4)>.card,:is(.grid3,.grid4)>.card:not(.phbox):nth-child(n){background:var(--t);border:0!important;transition:background-color .25s,color .25s;transform:none!important}
+.alt :is(.grid3,.grid4),#v-about-ssccc :is(.grid3,.grid4){--t:var(--panel)}
+#v-transparency .grid3,#civic-ed-basics .grid3{--t:var(--rose)}#v-bills .grid3{--t:var(--plum)}#v-research .grid4{--t:var(--rose)}
+.badge{width:auto;height:auto;background:none!important;color:var(--bur);box-shadow:none;justify-content:start;margin-bottom:18px}.badge svg{width:34px;height:34px}
+@media(hover:hover){a.card:hover,:is(.grid3,.grid4)>a.card:hover:nth-child(n){background:#7b1e2e!important;color:#fff8ef}a.card:hover :is(h3,p,.go,.badge,.go::after){color:#fff8ef}a.card:hover .go::after{color:#ffc68f}}
+@media(max-width:600px){.grid3>.card:has(.badge){display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 16px;padding:20px}.grid3>.card .badge{grid-row:1/4;margin:0}.grid3>.card .badge svg{width:28px;height:28px}}
+/* Home */
+.bh.bhHuge{font-size:clamp(27px,3.9vw,54px);line-height:1.22;letter-spacing:-.035em;max-width:21em;margin:0}
+.factsXl{margin-top:clamp(36px,5vw,72px)!important;border-top:1px solid var(--hair);gap:0!important}
+.factsXl div{background:none!important;border:0!important;padding:26px 16px 0 0!important}
+.facts.factsXl b{font-size:clamp(58px,8.6vw,124px)!important;letter-spacing:-.065em!important;margin-bottom:10px}.factsXl span{font-size:16px;color:var(--mute)}
+.more2{display:inline-flex;gap:8px;margin-top:32px;min-height:44px;align-items:center;font-size:18px;font-weight:500;color:var(--bur);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.more2::after{content:"\2192"}
+#home-route{padding-top:0}
+#boba-banner{padding-block:clamp(48px,6vw,88px)}#boba-banner h2{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.05em;line-height:1}
+#boba-banner .cup{width:min(100%,380px);height:auto;transform:rotate(6deg)}
+#home-initiatives{padding:0!important}#home-initiatives>.wrap{max-width:none}
+#home-initiatives .head{max-width:1240px;margin:0 auto!important;padding:clamp(56px,7vw,104px) max(5vw,16px) clamp(28px,4vw,48px)}@media(min-width:1380px){#home-initiatives .head{padding-inline:0}}
+.initTrio{gap:0;align-items:stretch}
+.initCard,.initCard:nth-child(2){min-height:300px;box-shadow:none;transition:filter .25s}
+#home-initiatives .initCard,#home-initiatives .initCard:nth-child(2){min-height:clamp(260px,33vw,460px);padding:clamp(24px,3vw,48px)}
+#home-initiatives .initCard h3{font-size:clamp(46px,5.9vw,92px);margin-top:auto}#home-initiatives .initCard .go{margin-top:18px}#home-initiatives .initCard p{font-size:18px;min-height:3.2em}
+@media(hover:hover){.initCard:hover{transform:none!important;filter:brightness(1.08)}.initCard:hover .go::after{transform:translateX(6px)}}
+@media(max-width:760px){.initTrio{grid-template-columns:1fr}.initCard,.initCard:nth-child(2),#home-initiatives .initCard,#home-initiatives .initCard:nth-child(2){min-height:210px}#home-initiatives .initCard p{min-height:0}}
+/* schedule: big dates, ruled rows */
+.list:has(.date){gap:0}
+.ev{background:none!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent)!important;padding:22px 0;gap:clamp(18px,4vw,64px);transform:none!important}
+.ev:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 28%,transparent)!important}
+.ev h3{font-size:clamp(19px,1.9vw,26px);letter-spacing:-.02em}.ev p{font-size:16px;color:var(--ink);max-width:44em}
+#home-coming-up .head{margin-bottom:clamp(24px,3vw,44px)}
+/* right now: one big story, two small ones */
+.bento{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.bento>.card{border:0!important;transform:none!important;background:var(--rose)}
+.bento>.card:nth-child(2){grid-row:1/3;grid-column:1;order:-1;background:var(--caramel);padding:0;gap:0}
+.bento>.card:nth-child(2)>:not(img){margin-inline:clamp(20px,2.4vw,36px)}.bento>.card:nth-child(2) h3{font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;margin-top:26px}.bento>.card:nth-child(2) .go{padding-bottom:28px;margin-top:18px}
+.bento .upThumb{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 22%;margin:0}
+.bento>.card.phbox{background:none;border:1.5px dashed #c9a53a!important}
+@media(max-width:760px){.bento{grid-template-columns:1fr;grid-template-rows:none}.bento>.card:nth-child(2){grid-row:auto}}
+/* Get Involved: one row per amount of time */
+.tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(18px,4vw,64px);padding-block:clamp(32px,4.5vw,64px);border-top:1px solid var(--hair)}
+.tier:first-child{border-top:0;padding-top:0}.tier h2{margin:0;position:sticky;top:110px;align-self:start}
+.rows{display:grid;gap:1px;background:var(--rule);--rule:color-mix(in srgb,var(--ink) 16%,var(--t))}
+.t1 .rows{--t:var(--rose)}.t2 .rows{--t:var(--caramel)}.t3 .rows{--t:var(--plum)}
+.rows>.card{background:var(--t);border:0!important;transform:none!important;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:24px clamp(18px,2.4vw,34px);transition:background-color .25s}
+.rows .badge{grid-row:1/3;margin:0}.rows h3{grid-column:2;margin:0}.rows p{grid-column:2;margin:0}.rows .go{grid-column:3;grid-row:1/3;margin:0;padding:0;white-space:nowrap}
+@media(max-width:760px){.tier{grid-template-columns:1fr}.tier h2{position:static}.rows>.card{grid-template-columns:28px minmax(0,1fr);gap:4px 16px}.rows .badge{grid-row:1/4}.rows .badge svg{width:28px;height:28px}.rows .go{grid-column:2;grid-row:3;margin-top:8px}}
+/* fixes found on screen: one left edge, no empty card interiors, dates big enough to scan */
+#home-initiatives .head{max-width:none;margin:0!important;padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))!important}
+.stepPic{box-shadow:none}
+.bh mark{-webkit-box-decoration-break:clone;box-decoration-break:clone}.bh.bhHuge{line-height:1.3}.bh.bhHuge mark{padding:0 .12em}
+.list .date,.ev .date{width:clamp(76px,10vw,150px);height:auto;background:none!important;color:light-dark(#7b1e2e,#ffc68f)!important;font-size:clamp(22px,2.7vw,40px);line-height:1;place-items:start;text-align:left;align-self:start}
+.phero:not(.withPics) .lede{margin-inline:0;text-align:left;max-width:38em}
+.split>.card{align-self:start}
+.chipbar .chips svg{display:none}.chipbar .chips{gap:0;overflow-x:auto;flex-wrap:nowrap}.chipbar .chips a{border:0;background:none;box-shadow:none;padding:10px 14px;white-space:nowrap;flex:none;font-size:15px}.chipbar .chips a:first-child{padding-left:0}.chipbar .chips a.on{background:none!important;color:var(--bur)!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.repMe p,.rep a{overflow-wrap:anywhere}
+@media(min-width:761px){#about-ssccc-reps .grid4{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#about-ssccc-reps .repMe{grid-row:1/4;padding:clamp(24px,3vw,44px)}#about-ssccc-reps .repMe .face{width:170px;height:170px}#about-ssccc-reps .repMe h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.04em}#about-ssccc-reps .repMe p{font-size:18px}}
+@media(max-width:600px){.grid3>.card:has(.badge)>*{grid-column:2}.grid3>.card:has(.badge)>.badge{grid-column:1;grid-row:1/9;align-self:start}.rows>.card .badge{align-self:start}.whatsnew .wn1{display:none}}
+.b3[data-step="-1"]::after{content:none}
+.hero.phero:not(.withPics) .lede{align-self:flex-start;margin-inline:0;text-align:left}
+#about-ssccc-reps .repMe .go{margin-top:8px}
+/* Boba & Bills: words left like every other page, tidy ticket, one row of shortcuts */
+#v-boba-bills .hero{text-align:left;padding-top:clamp(32px,4.5vw,64px)}
+#v-boba-bills .hero .wrap{display:block}#v-boba-bills .hero .quick{margin-top:clamp(28px,4vw,56px)}
+section#v-boba-bills .hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-.065em;line-height:.9;margin:.12em 0 .18em}
+#v-boba-bills .hero .ticket{grid-template-columns:repeat(2,minmax(0,1fr))}#v-boba-bills .hero .ticket .rsvp{grid-column:1/-1}
+@media(min-width:1001px){#v-boba-bills .hero .quick{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#v-boba-bills .band:not(.hero) h2{font-size:clamp(34px,4.8vw,66px);letter-spacing:-.05em;line-height:1.02}
+#v-boba-bills #meet-ivy{max-width:none}
+/* questions */
+.faq{gap:0;border-top:1px solid var(--hair)}.faq details.card{border:0!important;border-bottom:1px solid var(--hair)!important;background:none;padding:0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:32px;font-weight:400;color:var(--bur);line-height:1}.faq details[open] summary::after{content:"\2013"}.faq details p{margin:0 0 24px;max-width:44em}
+/* footer */
+.fBig{font-size:clamp(38px,7.4vw,112px);line-height:.98;letter-spacing:-.055em;color:#fff8ef;margin:0 0 clamp(40px,6vw,88px);max-width:11em}.fBig i{font-style:normal;display:inline-block}.fBig .acc{color:#ffc68f}
+.fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}footer .fgrid a{text-decoration:none}footer .fgrid a:hover{text-decoration:underline}footer .fgrid li>a{display:inline-block;padding-block:4px}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}footer .fgrid a{overflow-wrap:anywhere}
+.fEnd{display:flex;align-items:center;gap:18px;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,248,239,.2)}.fEnd img{height:56px;width:auto;display:block}.fEnd p{margin:0;font-size:14px;color:#d6c6b8;max-width:62em}.fEnd .fhLogo{padding:6px;margin:0}
+@media(max-width:700px){.fEnd{flex-wrap:wrap}}
+
 /* ===== Standout type (Ivy, Dec 22, from a screenshot): Inter 700 set very tight, for numbers, dates and the three initiative names only */
 :root{--punch:"Inter",system-ui,sans-serif}
 .facts b,.rsStat>b,.rsStat span b,.bar span,.date,.initCard h3,.wgHead h2,.stepBtn .n{font-family:var(--punch);font-weight:700!important;letter-spacing:-.05em!important;line-height:1}
@@ -1124,10 +1242,11 @@ footer{background:#3d0f18!important}
       <img class="owl" src="img/logo-tile.png" alt="" width="40" height="40">
       <span>Student Advocacy Hub<small>Foothill College</small></span>
     </a>
+    <nav class="main" id="nav" aria-label="Main"><ul id="navList"></ul></nav>
     <button class="ico" id="searchBtn" aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    <a class="btn topCta" href="#get-involved">Get involved</a>
     <button class="ico" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span class="mlab" aria-hidden="true">Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <nav class="main" id="nav" aria-label="Main"><ul id="navList"></ul></nav>
 </header>
 
 <div id="search" role="dialog" aria-modal="true" aria-label="Search">
@@ -1161,6 +1280,11 @@ footer{background:#3d0f18!important}
 
 
   <div class="ticker" aria-hidden="true"><div class="tickTrack"><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span><span>Your Education.<i></i>Your Future.<i></i>Your Voice.<i></i>Know your rights<i></i>Meet your reps<i></i></span></div></div>
+  <div class="band" id="home-ssccc"><div class="wrap">
+    <p class="bh bhHuge">The Student Senate for California Community Colleges represents <mark>all 1.8 million students</mark> in the system. It gives you a say in <mark>state decisions about your education</mark>.</p>
+    <div class="facts factsXl"><div><b>1.8M</b><span>students represented</span></div><div><b>116</b><span>colleges</span></div><div><b>10</b><span>regions, including our Region IV</span></div><div><b>25+</b><span>statewide committees with student seats</span></div></div>
+    <a class="more2" href="#about-ssccc">How the Student Senate works</a>
+  </div></div>
   <div class="band" id="home-route"><div class="wrap">
     <div class="head"><h2>How your voice <span class="acc">travels</span></h2></div>
     <div class="route" aria-label="How a student concern travels: Foothill students, ASFC and the Foothill delegate, Region IV, statewide SSCCC, state decision-makers">
@@ -1212,7 +1336,6 @@ footer{background:#3d0f18!important}
       <path d="M78 96 92 300" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
       <text x="150" y="214" text-anchor="middle" style="font-family:var(--font)" font-size="34" font-weight="500" fill="#5e1422">AB · SB</text>
     </svg>
-      <figcaption><b>What do AB and SB mean?</b> Every California bill starts in one of the two houses of the state Legislature. <b>AB</b> means Assembly Bill and <b>SB</b> means Senate Bill. The number is its place in line, like AB 2251. To become law, a bill must pass both houses and be signed by the Governor. <a href="#civic-ed-bill">How a bill becomes law</a></figcaption>
     </figure>
   </div></div>
 
@@ -1224,16 +1347,12 @@ footer{background:#3d0f18!important}
 <a class="initCard" href="#get-involved-impact"><span class="initK">Policy</span><h3>IMPACT</h3><p>Develop policy solutions and resolutions.</p><span class="go">Meet IMPACT</span></a>
 <a class="initCard initBb" href="#boba-bills"><span class="initK">Events</span><h3>Boba &amp; Bills</h3><p>Engage and educate the student population.</p><span class="go">Go to Boba &amp; Bills</span></a>
 </div></div></div>
-<div class="band" id="home-coming-up"><div class="wrap split">
+<div class="band" id="home-coming-up"><div class="wrap">
     <div>
       <div class="head"><h2>Coming up</h2></div>
       <ul class="list" id="events"></ul>
       <p class="note" style="margin-top:12px">Dates marked TBA are added as soon as they are announced.</p>
     </div>
-    <div><div class="head"><h2>Drop in</h2></div>
-<div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>ASFC Welcome Center</h3><p>Fall 2026 (Sept. 14–Dec. 25): Monday–Thursday 8 a.m.–5 p.m., Friday 8 a.m.–3 p.m. In person and virtual.</p></div>
-<div class="card" style="margin-top:14px"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Every Thursday</h3><p>ASFC public meeting, 2:00–4:00 p.m., Toyon Room 2020. Open to all students.</p><a class="go ext" href="https://fhda-edu.zoom.us/j/85081942098" target="_blank" rel="noopener">Join on Zoom</a></div>
-</div>
   </div></div>
 
   <div class="band" id="home-map"><div class="wrap">
@@ -1273,7 +1392,7 @@ footer{background:#3d0f18!important}
 
   <div class="band" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>On the Hub right now</h2></div>
-    <div class="grid3">
+    <div class="bento">
       <a class="card phbox" href="#bills"><span class="ph">Coming January 2027</span><h3>Featured legislation</h3><p>Verified California bills that affect students, in plain language, with their official source.</p><span class="go">Open the bill tracker</span></a>
       <a class="card" href="#transparency-advocacy-academy"><img class="upThumb" src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" loading="lazy"><h3>What I learned at Advocacy Academy</h3><p>Our SSCCC delegate on lifting student voices into the rooms where decisions are made, and what comes next for ASFC.</p><span class="go">Read the update</span></a>
       <a class="card" href="https://ssccc.org/who-we-are/about-us/job-opportunities" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>SSCCC is hiring</h3><p>The Student Senate has open positions. See current openings and how to apply on its official jobs page. ASFC roles will be listed here soon.</p><span class="go ext">View SSCCC job openings</span></a>
@@ -1282,32 +1401,11 @@ footer{background:#3d0f18!important}
 
   <div class="band" style="padding-top:0"><div class="wrap"><div class="ctaGlow frameB"><h2>Get involved, <span class="acc">at your pace</span></h2><p>Leave a way to reach you and we'll send opportunities that fit your time. No account, no commitment.</p><a class="btn b1" href="#get-involved-join">Sign up</a><p class="ctaNote">Or drop by an ASFC meeting, Thursdays 2–4 p.m.</p></div></div></div>
 
-  <div class="band" style="background:color-mix(in srgb,var(--bur) 7%,var(--bg))"><div class="wrap split">
-    <div>
-      <h2 class="sealH2"><img class="seal" src="img/ssccc-seal.svg" alt="SSCCC seal" width="136" height="136">What is SSCCC?</h2>
-      <p class="bh bhBig">The Student Senate for California Community Colleges represents <mark>all 1.8 million students</mark> at California's 116 community colleges at the state level. Its authority comes from <mark>Title 5, §50002</mark>, which guarantees students “a formal and effective means for <mark>participating in the formation of state policies</mark> that have or may have a significant impact on students.”</p>
-      <div class="facts"><div><b>1.8M</b><span>students represented</span></div><div><b>116</b><span>colleges</span></div><div><b>10</b><span>regions, including our Region IV</span></div><div><b>25+</b><span>statewide committees with student seats</span></div></div>
-      <p>Its work rests on three pillars: <strong>system participatory governance</strong>, appointing students to committees, advisory groups and task forces; <strong>legislative and policy advocacy</strong>, setting priorities each fall and pushing for state and federal bills; and <strong>regional support and development</strong>, helping student governments in each region lead and advocate.</p>
-      <p><strong>Foothill College is part of Region IV.</strong> Here at Foothill, the Associated Students of Foothill College (ASFC) is our student government. Our delegate carries Foothill's concerns to Region IV and to the Delegate Assembly, which passes the resolutions that guide SSCCC's advocacy.</p>
-      <div class="quick" style="margin-top:16px">
-        <a href="#about-ssccc">How SSCCC works</a>
-        <a class="ext" href="https://ssccc.org/" target="_blank" rel="noopener">SSCCC official site</a>
-        <a class="ext" href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener">Join ASFC</a>
-        <a class="ext" href="https://ssccc.org/who-we-are/about-us/job-opportunities" target="_blank" rel="noopener">SSCCC job openings</a>
-        <a class="ext" href="https://ssccc.org/what-we-do/resolutions" target="_blank" rel="noopener">SSCCC resolutions</a>
-        <a class="ext" href="https://leginfo.legislature.ca.gov/" target="_blank" rel="noopener">CA bill search</a>
-        <a class="ext" href="https://findyourrep.legislature.ca.gov/" target="_blank" rel="noopener">Find your legislators</a>
-        <a class="ext" href="https://registertovote.ca.gov/" target="_blank" rel="noopener">Register to vote</a>
-        <a class="ext" href="https://foothill.edu/" target="_blank" rel="noopener">Foothill College</a>
-      </div>
-    </div>
-    <div class="ladder" id="ladder"></div>
-  </div></div>
 </section>
 <!-- ABOUT SSCCC -->
 <section class="view" id="v-about-ssccc">
   <div class="band hero phero"><div class="wrap">
-    <div class="sealHead"><img class="seal sealLg" src="img/ssccc-seal.svg" alt="SSCCC seal" width="136" height="136"><div><p class="tag">Your Education. Your Future. Your Voice.</p>
+    <div class="sealHead"><img class="seal sealLg" src="img/ssccc-seal.svg" alt="SSCCC seal" width="136" height="136"><div>
     <h1>Meet your <span class="acc">Student Senate</span></h1></div></div>
     <p class="lede">The Student Senate for California Community Colleges (SSCCC) is how students like you get a seat at the table in Sacramento. Here's what it does, how Foothill fits in, and how your idea can travel all the way to the Capitol.</p>
     <div class="facts" style="margin-top:20px"><div><b>1.8M</b><span>students represented</span></div><div><b>116</b><span>colleges</span></div><div><b>10</b><span>regions, including our Region IV</span></div><div><b>25+</b><span>statewide committees with student seats</span></div></div>
@@ -1409,11 +1507,10 @@ footer{background:#3d0f18!important}
 
 <!-- CIVIC EDUCATION -->
 <section class="view" id="v-civic-ed">
-  <div class="band hero phero"><div class="wrap">
-    <p class="tag">Your Education. Your Future. Your Voice.</p>
+  <div class="band hero phero withPics"><div class="wrap"><div class="hText">
     <h1>Civic Education, <span class="acc">made simple</span></h1>
     <p class="lede">No politics background needed. Short, plain-language guides to how decisions about your education actually get made, plus a quick quiz and a glossary for the jargon.</p>
-  </div></div>
+  </div><div class="hPics"><img src="img/mim-education-power.jpg" alt="Student holding an Education is power sign"><img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol"></div>  </div></div>
   <div class="chipbar"><div class="wrap"><nav class="chips" aria-label="On this page">
       <a href="#civic-ed-basics"><span data-ic="law"></span>California government</a>
       <a href="#civic-ed-bill"><span data-ic="doc"></span>How a bill becomes law</a>
@@ -1433,7 +1530,7 @@ footer{background:#3d0f18!important}
       <div class="card"><span class="badge" data-ic="doc"></span><h3>The Governor signs or vetoes</h3><p>The Governor also proposes the state budget each January, which decides how much money community colleges get.</p></div>
       <div class="card"><span class="badge" data-ic="gov"></span><h3>A board runs our college system</h3><p>The <strong>Board of Governors</strong> sets policy for all California community colleges, and the <strong>Chancellor's Office</strong> carries it out.</p></div>
     </div>
-    <p class="note" style="margin-top:14px">The Legislature works in two-year sessions. Each one starts on the first Monday of December in an even-numbered year and ends November 30 two years later. The 2027–28 session begins Monday, December 7, 2026.</p>
+    <p class="note" style="margin-top:14px">The Legislature works in two-year sessions. Each one starts on the first Monday of December in an even-numbered year and ends November 30 two years later. The 2027–28 session began Monday, December 7, 2026.</p>
   </div></div>
 
   <div class="band alt" id="civic-ed-bill"><div class="wrap">
@@ -1577,26 +1674,23 @@ footer{background:#3d0f18!important}
 </section>
 
 <section class="view" id="v-get-involved">
-<div class="band hero"><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Get <span class="acc">Involved</span></h1><p class="lede">Pick what fits the time you have. Every step counts, and none of them need an account.</p></div></div>
+<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Get <span class="acc">Involved</span></h1><p class="lede">Pick what fits the time you have. Every step counts, and none of them need an account.</p></div><div class="hPics"><img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol"><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly"></div></div></div>
 <div class="band" style="padding-top:8px"><div class="wrap">
-<div class="head"><h2>I have 5 minutes</h2></div>
-<div class="grid3">
+<div class="tier t1"><h2>I have 5 minutes</h2><div class="rows">
 <a class="card" href="#your-voice-poll"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><h3>Vote on what we fight for next</h3><p>Pick your top three issues on the Your Voice page, leave feedback, or follow the Hub for advocacy updates.</p><span class="go">Vote now</span></a>
 <a class="card" href="#bills"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><h3>Read up on a bill</h3><p>Plain-language summaries of California bills that affect students.</p><span class="go">Open the tracker</span></a>
 <a class="card" href="#get-involved-join"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span><h3>Join the interest list</h3><p>Leave your name and we will tell you about the next event and openings.</p><span class="go">Sign up</span></a>
-</div>
-<div class="head" style="margin-top:36px"><h2>I have an hour</h2></div>
-<div class="grid3">
+</div></div>
+<div class="tier t2"><h2>I have an hour</h2><div class="rows">
 <a class="card" href="https://fhda-edu.zoom.us/j/85081942098" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Speak at an ASFC meeting</h3><p>Thursdays, 2:00–4:00 p.m., Toyon Room 2020 or on Zoom. You can also come to a Region IV meeting or help with a letter to state legislators.</p><span class="go ext">Join on Zoom</span></a>
 <a class="card" href="#boba-bills"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Come to Boba & Bills</h3><p>January 2027 at the Library Quad, exact date TBA. Free boba while supplies last.</p><span class="go">See the event</span></a>
 <a class="card" href="#civic-ed"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 20V10l6-4 6 4v10M10 20v-5h4v5"/></svg></span><h3>Learn how Sacramento works</h3><p>Short guides on how a bill becomes law, shared governance and public comment.</p><span class="go">Start learning</span></a>
-</div>
-<div class="head" style="margin-top:36px"><h2>I'm ready to lead</h2></div>
-<div class="grid3">
+</div></div>
+<div class="tier t3"><h2>I'm ready to lead</h2><div class="rows">
 <a class="card" href="https://ssccc.org/who-we-are/about-us/job-opportunities" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>SSCCC is hiring</h3><p>The Student Senate for California Community Colleges has open positions. See current openings and how to apply.</p><span class="go ext">View job openings</span></a>
 <a class="card" href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span><h3>Join ASFC</h3><p>Run for ASFC, join a shared governance committee, or help plan the next Boba &amp; Bills. Stop by the ASFC Welcome Center to ask how.</p><span class="go ext">How to join ASFC</span></a>
 <a class="card" href="#home-coming-up"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Go regional with Region IV</h3><p>Foothill is part of Region IV. Delegates meet with nearby colleges; the next Delegate Assembly is January 2027, date TBA.</p><span class="go">See events</span></a>
-</div>
+</div></div>
 </div></div>
 <div class="band" id="get-involved-rrwg" style="padding-top:0"><div class="wrap">
 <div class="head" id="get-involved-initiatives"><h2>Our initiatives</h2><p>Each one does a different job: find the evidence, turn it into policy, and bring students into the conversation.</p></div>
@@ -1618,7 +1712,7 @@ footer{background:#3d0f18!important}
 <div id="get-involved-join" class="bbx giJoin"></div>
 </section>
 <section class="view" id="v-your-voice">
-<div class="band hero fx" data-fx="stream"><button class="wmPause fxPause" type="button" aria-label="Pause background motion" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7Z"/></svg></button><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Your <span class="acc">Voice</span></h1><p class="lede">Tell us what affects your education. Your answers decide what Foothill student leaders fight for.</p></div></div>
+<div class="band hero fx" data-fx="stream"><button class="wmPause fxPause" type="button" aria-label="Pause background motion" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pz" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5l11 7-11 7Z"/></svg></button><div class="wrap"><h1>Your <span class="acc">Voice</span></h1><p class="lede">Tell us what affects your education. Your answers decide what Foothill student leaders fight for.</p></div></div>
 <div id="your-voice-poll" class="bbx yvPoll"></div>
 <div class="band"><div class="wrap">
 <div class="head"><h2>More ways to be heard</h2></div>
@@ -1631,7 +1725,7 @@ footer{background:#3d0f18!important}
 </div></div>
 </section>
 <section class="view" id="v-transparency">
-<div class="band hero"><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Transparency</h1><p class="lede">See what your student representatives discuss and decide. Agendas and minutes come straight from the official sources.</p></div></div>
+<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Transparency</h1><p class="lede">See what your student representatives discuss and decide. Agendas and minutes come straight from the official sources.</p></div><div class="hPics"><img src="img/ga-region4.jpg" alt="Ivy beside the SSCCC Region IV banner at General Assembly"><img src="img/aa-sticker.jpg" alt="Advocacy Academy 2026 Level Up sticker"></div></div></div>
 <div class="band" style="padding-top:8px"><div class="wrap">
 <div class="head"><h2>Agendas and minutes</h2></div>
 <div class="grid3">
@@ -1651,7 +1745,7 @@ footer{background:#3d0f18!important}
 </article></div></div>
 </section>
 <section class="view" id="v-contact-faq">
-<div class="band hero"><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Contact &amp; <span class="acc">FAQ</span></h1><p class="lede">Questions, ideas or a problem on campus? Reach out. We read every message.</p></div></div>
+<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Contact &amp; <span class="acc">FAQ</span></h1><p class="lede">Questions, ideas or a problem on campus? Reach out. We read every message.</p></div><div class="hPics"><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly"><img src="img/mim-marching.jpg" alt="Foothill students marching in Sacramento"></div></div></div>
 <div class="band" style="padding-top:8px"><div class="wrap">
 <div class="grid3">
 <a class="card" href="mailto:foothilladvocacyhub@gmail.com"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Email the Hub</h3><p>foothilladvocacyhub@gmail.com</p><span class="go">Write to us</span></a>
@@ -1663,7 +1757,7 @@ footer{background:#3d0f18!important}
 </div></div>
 </section>
 <section class="view" id="v-bills">
-<div class="band hero"><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Bills &amp; <span class="acc">Resolutions</span></h1><p class="lede">California bills change tuition, financial aid, housing and transfer. SSCCC resolutions are how students set the Senate's positions. Find both here, always from official or clearly labelled sources.</p></div></div>
+<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Bills &amp; <span class="acc">Resolutions</span></h1><p class="lede">California bills change tuition, financial aid, housing and transfer. SSCCC resolutions are how students set the Senate's positions. Find both here, always from official or clearly labelled sources.</p></div><div class="hPics"><img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol"><img src="img/aa-ab1736.jpg" alt="Legislation to Law sign at Advocacy Academy"></div></div></div>
 <div class="band" style="padding-top:8px"><div class="wrap">
 <a class="billSearch" id="bills-search" href="https://airtable.com/app0E1i0CK15TaEdX/shrLYWjaqZNMRYBfG" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span><b>Search all bills</b><small>Searchable bill database (Airtable). Opens in a new tab.</small></span><span class="go ext">Open</span></a>
 <div class="btrack" id="bills-tracker">
@@ -1683,8 +1777,8 @@ footer{background:#3d0f18!important}
 </div></div>
 </section>
 <section class="view" id="v-toolkit">
-<div class="band hero"><div class="wrap"><p class="tag">Your Education. Your Future. Your Voice.</p><h1>Advocacy <span class="acc">Toolkit</span></h1><p class="lede">Practical, step-by-step tools for speaking up: write to your legislators, give public comment, draft a resolution and know your rights.</p>
-<div class="chips tkNav"><a href="#toolkit-contact">Contact legislators</a><a href="#toolkit-comment">Public comment</a><a href="#toolkit-resolution">Write a resolution</a><a href="#toolkit-rights">Your rights</a></div></div></div>
+<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Advocacy <span class="acc">Toolkit</span></h1><p class="lede">Practical, step-by-step tools for speaking up: write to your legislators, give public comment, draft a resolution and know your rights.</p>
+<div class="chips tkNav"><a href="#toolkit-contact">Contact legislators</a><a href="#toolkit-comment">Public comment</a><a href="#toolkit-resolution">Write a resolution</a><a href="#toolkit-rights">Your rights</a></div></div><div class="hPics"><img src="img/ga-student-rights.jpg" alt="Ivy beside the SSCCC Student Rights banner"><img src="img/aa-rights-sb271.jpg" alt="SSCCC Student Rights banner and a Legislation to Law sign"></div></div></div>
 
 <div class="band" id="toolkit-contact" style="padding-top:8px"><div class="wrap split">
 <div><div class="head"><h2>Contact your legislators</h2></div>
@@ -2068,13 +2162,14 @@ Resolved, that the Student Senate for California Community Colleges [second acti
 </main>
 
 <footer class="band"><div class="wrap">
+  <p class="fBig"><i>Your Education.</i> <i>Your Future.</i> <i class="acc">Your Voice.</i></p>
   <div class="fgrid">
-    <div><a class="fhLogo" href="https://www.foothill.edu/" target="_blank" rel="noopener"><img src="img/foothill-logo.png" alt="Foothill College" width="316" height="223"></a><p style="font-size:14px;color:#bdb2a5;margin-top:8px">A student-run hub for Foothill College students.</p><div class="fbrand"><img src="img/logo-tile.png" alt="" width="56" height="56"><h3 style="font-size:20px;margin:0">Foothill Student Advocacy Hub</h3></div><p>Your Education. Your Future. Your Voice.</p><p style="font-size:14px;color:#bdb2a5">A student-run project. Bills and positions are shown only from official sources, and official positions are always labelled.</p></div>
     <div><h3>Learn</h3><ul id="f1"></ul></div>
     <div><h3>Act</h3><ul id="f2"></ul></div>
+    <div><h3>Official sites</h3><ul><li><a href="https://ssccc.org/" target="_blank" rel="noopener">SSCCC</a></li><li><a href="https://ssccc.org/what-we-do/resolutions" target="_blank" rel="noopener">SSCCC resolutions</a></li><li><a href="https://ssccc.org/who-we-are/about-us/job-opportunities" target="_blank" rel="noopener">SSCCC job openings</a></li><li><a href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener">Join ASFC</a></li><li><a href="https://leginfo.legislature.ca.gov/" target="_blank" rel="noopener">CA bill search</a></li><li><a href="https://findyourrep.legislature.ca.gov/" target="_blank" rel="noopener">Find your legislators</a></li><li><a href="https://registertovote.ca.gov/" target="_blank" rel="noopener">Register to vote</a></li><li><a href="https://foothill.edu/" target="_blank" rel="noopener">Foothill College</a></li></ul></div>
     <div><h3>Contact</h3><ul><li><a href="mailto:foothilladvocacyhub@gmail.com">foothilladvocacyhub@gmail.com</a></li><li>ASFC Welcome Center, Fall 2026 (Sept. 14–Dec. 25): Mon–Thu 8 a.m.–5 p.m., Fri 8 a.m.–3 p.m., in person and virtual</li><li><a href="#contact-faq">Contact &amp; FAQ</a></li></ul></div>
   </div>
-  <p class="fine">Preview build. Items marked with a yellow tag are still waiting on real, approved information.</p>
+  <div class="fEnd"><a class="fhLogo" href="https://www.foothill.edu/" target="_blank" rel="noopener"><img src="img/foothill-logo.png" alt="Foothill College" width="316" height="223"></a><img src="img/logo-tile.png" alt="" width="56" height="56"><p>Foothill Student Advocacy Hub is a student-run project. Bills and positions are shown only from official sources, and official positions are always labelled. Preview build: items marked with a yellow tag are still waiting on real, approved information.</p></div>
 </div></footer>
 
 <script>
@@ -2122,7 +2217,8 @@ if('IntersectionObserver' in window&&!calm){new IntersectionObserver(es=>host.cl
 const events=[
  ['Jan','2027','Boba & Bills: Hub launch','Library Quad. Exact date, time and RSVP link TBA. Free boba while supplies last.','#ead6bd','#5e1422','#boba-bills'],
  ['Thu','2–4 pm','ASFC public meeting, weekly','Every Thursday, 2:00–4:00 p.m., Toyon Room 2020. Open to all students. <a href="https://fhda-edu.zoom.us/j/85081942098" target="_blank" rel="noopener">Join on Zoom</a>','var(--burBg)','#fff',''],
- ['Jan','2027','Region IV Delegate Assembly','January 2027, exact date TBA. Details posted here when Region IV announces them.','#e3c6e0','#1d1a1a','']
+ ['Jan','2027','Region IV Delegate Assembly','January 2027, exact date TBA. Details posted here when Region IV announces them.','#e3c6e0','#1d1a1a',''],
+ ['Mon','to Fri','ASFC Welcome Center','Fall 2026 (Sept. 14–Dec. 25): Monday–Thursday 8 a.m.–5 p.m., Friday 8 a.m.–3 p.m. In person and virtual.','#f5cf9b','#1d1a1a','']
 ];
 document.getElementById('events').innerHTML=events.map(([d1,d2,t,p,bg,fg,h])=>`<li class="ev"><span class="date" style="background:${bg};color:${fg}">${d1}<br>${d2}</span><div><h3>${h?`<a href="${h}" style="color:inherit">${t}</a>`:t}</h3><p>${p}</p></div></li>`).join('');
 
@@ -2133,7 +2229,7 @@ const ladder=[
  ['S','SSCCC','Represents all 1.8 million students at 116 colleges.'],
  ['CA','State decision-makers','The Legislature, the Governor and the Board of Governors.']
 ];
-document.getElementById('ladder').innerHTML=ladder.map(([n,t,d])=>`<div class="rung"><i>${n==='S'?'<img class="seal" src="img/ssccc-seal.svg" alt="SSCCC seal" width="44" height="44">':n}</i><div><h3 style="margin:0">${t}</h3><p>${d}</p></div></div>`).join('');
+const ladderEl=document.getElementById('ladder');if(ladderEl)ladderEl.innerHTML=ladder.map(([n,t,d])=>`<div class="rung"><i>${n==='S'?'<img class="seal" src="img/ssccc-seal.svg" alt="SSCCC seal" width="44" height="44">':n}</i><div><h3 style="margin:0">${t}</h3><p>${d}</p></div></div>`).join('');
 
 // pearls
 let s=7,pp='';const r=()=>(s=s*16807%2147483647)/2147483647;
@@ -2141,8 +2237,17 @@ for(const[y,x0,x1]of[[297,98,204],[279,92,212],[262,90,214]]){for(let x=x0;x<=x1
 document.getElementById('hpPearls').innerHTML=pp;
 
 // nav + footer
-const nav=pages.map(([id,n])=>`<li><a href="#${id}" data-id="${id}">${n}</a></li>`).join('');
+const navLink=id=>`<a href="#${id}" data-id="${id}">${pages.find(p=>p[0]===id)[1]}</a>`;
+const nav=[['Learn','about-ssccc','civic-ed','bills'],['Take action','get-involved','your-voice','toolkit'],'boba-bills','research',['More','transparency','contact-faq']].map((g,i)=>Array.isArray(g)
+ ?`<li class="grp"><button type="button" aria-expanded="false" aria-controls="navSub${i}">${g[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><ul id="navSub${i}">${g.slice(1).map(id=>`<li>${navLink(id)}</li>`).join('')}</ul></li>`
+ :`<li>${navLink(g)}</li>`).join('');
 document.getElementById('navList').innerHTML=nav;
+{const grps=[...document.querySelectorAll('#navList .grp')],set=(g,o)=>{g.classList.toggle('open',o);g.querySelector('button').setAttribute('aria-expanded',o)},shut=x=>grps.forEach(g=>g!==x&&set(g,false)),small=matchMedia('(max-width:1000px)');
+// phones show every group open under its name, so the names are plain labels there
+const fit=()=>grps.forEach(g=>{g.querySelector('button').disabled=small.matches;set(g,small.matches)});fit();small.addEventListener('change',fit);
+grps.forEach(g=>{g.querySelector('button').addEventListener('click',()=>{shut(g);set(g,!g.classList.contains('open'))});g.addEventListener('focusout',e=>{if(!small.matches&&!g.contains(e.relatedTarget))set(g,false)});
+ g.addEventListener('keydown',e=>{if(e.key==='Escape'&&!small.matches&&g.classList.contains('open')){set(g,false);g.querySelector('button').focus()}})});
+document.addEventListener('click',e=>{if(!small.matches&&!e.target.closest('#navList .grp'))shut()});window.addEventListener('hashchange',()=>{if(!small.matches)shut()})}
 const fl=(ids)=>ids.map(i=>{const p=pages.find(x=>x[0]===i);return `<li><a href="#${i}">${p[1]}</a></li>`}).join('');
 document.getElementById('f1').innerHTML=fl(['about-ssccc','bills','civic-ed','transparency']);
 document.getElementById('f2').innerHTML=fl(['boba-bills','toolkit','get-involved','your-voice']);
@@ -2295,13 +2400,16 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 
 // routing
 const navEl=document.getElementById('nav'),mb=document.getElementById('menuBtn');
-const show=()=>{const full=location.hash.slice(1);let [h,sub]=full.split('/'),tid=sub?h+'-'+sub:'';if(!pages.some(p=>p[0]===h)){const pg=pages.map(p=>p[0]).sort((a,b)=>b.length-a.length).find(id=>h.startsWith(id+'-'));if(pg){tid=document.getElementById(h)?h:h.slice(pg.length+1);h=pg}else{const el=h&&document.getElementById(h);const v=el&&el.closest('.view');if(v){tid=h;h=v.id.slice(2)}else h='home'}}
+// photos load late and push things down: land again on the linked section unless the visitor has moved
+let settleT=[];const unsettle=()=>{settleT.forEach(clearTimeout);settleT=[]};['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,unsettle,{passive:true}));
+const settle=t=>{unsettle();if(t)settleT=[1200,2400,4000].map(ms=>setTimeout(()=>{const y=t.getBoundingClientRect().top-parseFloat(document.documentElement.style.scrollPaddingTop||90);if(Math.abs(y)>24)t.scrollIntoView({behavior:'auto'})},ms))};
+const show=()=>{const full=location.hash.slice(1)==='events'?'home-coming-up':location.hash.slice(1);let [h,sub]=full.split('/'),tid=sub?h+'-'+sub:'';if(!pages.some(p=>p[0]===h)){const pg=pages.map(p=>p[0]).sort((a,b)=>b.length-a.length).find(id=>h.startsWith(id+'-'));if(pg){tid=document.getElementById(h)?h:h.slice(pg.length+1);h=pg}else{const el=h&&document.getElementById(h);const v=el&&el.closest('.view');if(v){tid=h;h=v.id.slice(2)}else h='home'}}
  {const t0=tid&&document.getElementById(tid),vv=t0&&t0.closest('.view');if(vv)h=vv.id.slice(2)}
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
  document.querySelectorAll('#navList a').forEach(a=>{if(a.dataset.id===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  navEl.classList.remove('open');mb.setAttribute('aria-expanded','false');if(typeof setOff==='function')setOff();
  const tgt=tid&&document.getElementById(tid);
- if(tgt)requestAnimationFrame(()=>tgt.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));else window.scrollTo({top:0,behavior:'auto'});
+ if(tgt)requestAnimationFrame(()=>tgt.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));settle(tgt);if(!tgt)window.scrollTo({top:0,behavior:'auto'});
  if(typeof tlTick==='function')requestAnimationFrame(tlTick)};
 window.addEventListener('hashchange',show);show();
 mb.addEventListener('click',()=>{const o=navEl.classList.toggle('open');mb.setAttribute('aria-expanded',o)});

@@ -127,7 +127,7 @@ ix=ix.replace('href="boba-bills.html" target="_blank" rel="noopener"','href="#bo
 # routing: #page, #page-section (QR friendly; full id first, then id inside the page), #page/sub, or a bare section id
 m=re.search(r"const show=\(\)=>\{.*?\n window\.scrollTo\(\{top:0,behavior:'auto'\}\);\n",ix,re.S) or re.search(r"const show=\(\)=>\{.*?\n if\(typeof tlTick===",ix,re.S)
 start=ix.index("const show=()=>{");end=ix.index("\n",ix.index("const tgt=",start))
-new=("const show=()=>{const full=location.hash.slice(1);let [h,sub]=full.split('/'),tid=sub?h+'-'+sub:'';"
+new=("const show=()=>{const full=location.hash.slice(1)==='events'?'home-coming-up':location.hash.slice(1);let [h,sub]=full.split('/'),tid=sub?h+'-'+sub:'';"
  "if(!pages.some(p=>p[0]===h)){const pg=pages.map(p=>p[0]).sort((a,b)=>b.length-a.length).find(id=>h.startsWith(id+'-'));"
  "if(pg){tid=document.getElementById(h)?h:h.slice(pg.length+1);h=pg}else{const el=h&&document.getElementById(h);const v=el&&el.closest('.view');if(v){tid=h;h=v.id.slice(2)}else h='home'}}\n"
  " document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));\n"
