@@ -35,7 +35,7 @@ Pages: `#home #about-ssccc #bills #civic-ed #boba-bills #research #toolkit #get-
 
 ## Design
 
-Read `.ux-profile.md` before any UI or wording change. In short: burgundy, cream, white and charcoal; the Apple system font (San Francisco) with Geist for everyone else, light weights only (400 and 500); Big Shoulders only for big numbers, dates and initiative names; plum as the third colour, never green (red and green looks like Christmas); square corners everywhere; the project's own line icons; warm plain wording; WCAG 2.1 AA. Check 375px and 1280px wide, light and dark. If the UI/UX skills (`page-patterns`, `viewports`, `ux-audit` and others) are installed, use them.
+Read `.ux-profile.md` before any UI or wording change. In short: burgundy, cream, white and charcoal; the Apple system font (San Francisco) with Geist for everyone else, light weights only (400 and 500); tight Inter 700 only for big numbers, dates and initiative names; plum as the third colour, never green (red and green looks like Christmas); square corners everywhere; the project's own line icons; warm plain wording; WCAG 2.1 AA. Check 375px and 1280px wide, light and dark. If the UI/UX skills (`page-patterns`, `viewports`, `ux-audit` and others) are installed, use them.
 
 ## Facts on the site (confirmed by Ivy, December 2026)
 
