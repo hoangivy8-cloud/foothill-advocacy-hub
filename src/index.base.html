@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="img/logo-tile.png">
 <link rel="apple-touch-icon" href="img/logo-tile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Big+Shoulders:opsz,wght@10..72,600&display=swap" rel="stylesheet">
 <script>/* Apple devices use their own font, San Francisco, like React Bits Pro. Everyone else gets Geist. */
 if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.style.setProperty('--font','system-ui,-apple-system,sans-serif')</script>
 <style>
@@ -755,6 +755,15 @@ footer{background:#3d0f18!important}
 .bh.go mark{transition:background-size 1s var(--ease) calc(.4s + var(--i,0)*.18s)}
 .bh{color:var(--ink)}
 @media (hover:hover){.bh:has(mark:hover){color:color-mix(in srgb,var(--ink) 72%,transparent)}}
+/* ===== Standout type (Ivy, Dec 22): tall poster letters for numbers, dates and the three initiative names only */
+:root{--punch:"Big Shoulders","Arial Narrow",sans-serif}
+.facts b,.rsStat>b,.rsStat span b,.bar span,.date,.initCard h3,.wgHead h2,.stepBtn .n{font-family:var(--punch);font-weight:600!important;letter-spacing:.005em!important;line-height:1}
+.facts b{font-size:clamp(52px,5.6vw,76px)!important;margin-bottom:6px}
+.rsStat>b{font-size:clamp(46px,4.4vw,60px);margin-bottom:4px}.rsStat span b{font-size:24px;margin-right:3px}
+.bar span{font-size:26px}
+.date{font-size:19px;line-height:1.05}
+.initCard h3{font-size:clamp(44px,4.4vw,62px)}.wgHead h2{font-size:clamp(52px,5.4vw,76px)}
+.stepBtn .n{font-size:1.35em;min-width:1.5em}
 /* ===== Sharp corners (Ivy, Dec 12): every rounded corner becomes a square one.
    Only true circles stay round: dots, numbered step markers, avatars, the SSCCC seal, boba pearls and the soft glows. */
 *,*::before,*::after{border-radius:0!important}
