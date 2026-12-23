@@ -10,10 +10,10 @@ PAGE = '''<!DOCTYPE html>
 <title>Boba &amp; Bills Discussion Guide</title>
 <link rel="icon" type="image/png" href="img/logo-tile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 "Inter",system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
 a{color:#7b1e2e}
