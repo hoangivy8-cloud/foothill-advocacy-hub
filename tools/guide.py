@@ -11,9 +11,12 @@ PAGE = '''<!DOCTYPE html>
 <link rel="icon" type="image/png" href="img/logo-tile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
+<script>/* Apple devices use their own font, San Francisco, like React Bits Pro. Everyone else gets Geist. */
+if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.style.setProperty('--font','system-ui,-apple-system,sans-serif')</script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Geist",system-ui,sans-serif}
+:root{--font:"Geist",system-ui,sans-serif}
+body{margin:0;background:#f7f1e6;color:#262222;font:16px/1.6 var(--font)}
 main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}
 a{color:#7b1e2e}
