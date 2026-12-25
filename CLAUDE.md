@@ -26,6 +26,8 @@ Pushing to `main` publishes to everyone. Show Ivy the change first and push once
 - `src/discussion-guide.md`: becomes the printable `docs/discussion-guide.html`.
 - `src/data/*.csv`: SSCCC active bills. After changing it run `python3 tools/bills-table.py [csv] [total] "[date]"`, then the build.
 - Images go in `docs/img/` and are referenced as `img/name.jpg`. Resize photos to about 900px and strip location data first.
+- `src/404.html` becomes the "page not found" page. The link preview (title, description, `img/share.jpg`) is written by `tools/build.py`. Both need the full web address: when the domain changes, edit the one `SITE` line there.
+- The privacy note is `#contact-faq-privacy`. Update it whenever a form asks for something new or visit counting is added.
 - Use relative links only. The site lives in a subfolder (`/foothill-advocacy-hub/`) now and will move to its own domain later.
 - `tools/build.py` finds exact strings in the source. If it stops with an AssertionError, a marker it needs was edited: fix the marker or the script, not the output.
 
@@ -53,7 +55,7 @@ Read `.ux-profile.md` before any UI or wording change. In short: burgundy, cream
 
 - Boba & Bills date, time, RSVP link, topics and recap photos
 - ASFC leadership names and photos. The "Meet your representatives" cards on Boba & Bills are hidden for now.
-- Student research survey link
+- Student research survey link. Seven "Coming soon" research boxes are commented out in `src/index.base.html`; bring each back when it has content.
 - Featured legislation (marked "Coming January 2027")
 - IMPACT details
 - Own domain: when Ivy buys one at Cloudflare, add it in GitHub under Settings > Pages, point the DNS at GitHub Pages and turn on HTTPS. Reprint or redirect QR codes.

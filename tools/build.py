@@ -16,6 +16,22 @@ SC2=':is(#v-boba-bills,.bbx)'
 bb=(SRC/'boba-bills.html').read_text(encoding='utf-8')
 ix=(SRC/'index.base.html').read_text(encoding='utf-8')
 HUB='index.html'
+# The site's public address. Change this one line when the site moves to its own domain.
+SITE='https://hoangivy8-cloud.github.io/foothill-advocacy-hub/'
+NAME='Foothill Student Advocacy Hub'
+ABOUT='See the decisions shaping your education, meet your student representatives, and find ways to speak up at Foothill College and across California.'
+# What people see when the link is texted or posted. Link previews need full addresses, not relative ones.
+SHARE=f'''<meta name="description" content="{ABOUT}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{NAME}">
+<meta property="og:description" content="{ABOUT}">
+<meta property="og:url" content="{SITE}">
+<meta property="og:image" content="{SITE}img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your voice goes beyond the classroom, with photos of Foothill students">
+<meta name="twitter:card" content="summary_large_image">'''
 
 css=re.search(r'<style>(.*?)</style>',bb,re.S).group(1)
 css=re.sub(r'/\*.*?\*/','',css,flags=re.S)
@@ -141,6 +157,10 @@ assert "if(tgt)requestAnimationFrame" in ix[start:start+2000]
 ix=ix.replace("document.querySelectorAll('.view.on '+rvSel.split(',').join(',.view.on '))","document.querySelectorAll('.view.on:not(#v-boba-bills) '+rvSel.split(',').join(',.view.on:not(#v-boba-bills) '))")
 # append boba script as its own block
 ix=ix.replace('</body>','<script>\n/* Boba & Bills route script */\n'+script+'</script>\n<script>{const mv=[["poll","your-voice-poll"],["join","get-involved-join"]];let n=0;for(const[a,b]of mv){const x=document.getElementById(a),y=document.getElementById(b);if(x&&y){y.appendChild(x);n++}}if(n&&location.hash.length>1)dispatchEvent(new HashChangeEvent("hashchange"))}{const hd=document.querySelector("header");const setH=()=>document.documentElement.style.setProperty("--hdrH",hd.offsetHeight+"px");setH();new ResizeObserver(setH).observe(hd)}</script>\n</body>',1)
+assert ix.count('<!--SHARE-->')==1
+ix=ix.replace('<!--SHARE-->',SHARE)
 (OUT/'index.html').write_text(ix,encoding='utf-8')
+# GitHub Pages shows this for any address that doesn't exist, at any depth, so its links are full addresses
+(OUT/'404.html').write_text((SRC/'404.html').read_text(encoding='utf-8').replace('{{SITE}}',SITE),encoding='utf-8')
 build_guide(SRC/'discussion-guide.md',OUT/'discussion-guide.html')
-print('Built docs/index.html and docs/discussion-guide.html')
+print('Built docs/index.html, docs/404.html and docs/discussion-guide.html')
