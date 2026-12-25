@@ -390,7 +390,7 @@ footer p{color:#d8c4b2;margin-top:8px}
         <path id="trk" d="M95 196 C230 196 250 150 340 150 S470 196 560 186 S690 140 760 150 S860 196 900 196" fill="none" stroke="#5e1422" stroke-width="14" stroke-linecap="round"/>
         <path id="trkFill" d="M95 196 C230 196 250 150 340 150 S470 196 560 186 S690 140 760 150 S860 196 900 196" fill="none" stroke="#d9b892" stroke-width="6" stroke-linecap="round"/>
         <g id="marks" fill="#f7f1e6" stroke="#5e1422" stroke-width="5"><circle cx="95" cy="196" r="13"/><circle cx="340" cy="150" r="13"/><circle cx="560" cy="186" r="13"/><circle cx="760" cy="150" r="13"/><circle cx="900" cy="196" r="13"/></g>
-        <circle id="voice" r="12" fill="url(#pearl)" stroke="#fff" stroke-width="3"/>
+        <g id="voice"></g>
       </svg>
     </div>
     <ol class="path" id="path"></ol>
@@ -628,10 +628,11 @@ const total=trk.getTotalLength();
 const stopLen=marks.map(m=>{const cx=+m.getAttribute('cx'),cy=+m.getAttribute('cy');let best=0,bd=1e9;for(let l=0;l<=total;l+=2){const q=trk.getPointAtLength(l),d=(q.x-cx)**2+(q.y-cy)**2;if(d<bd){bd=d;best=l}}return best});
 tf.style.strokeDasharray=total;
 let cur=0,timer=null,at=0,raf=0;
-const setAt=l=>{at=l;const q=trk.getPointAtLength(l);voice.setAttribute('cx',q.x);voice.setAttribute('cy',q.y);tf.style.strokeDashoffset=total-l};
+const crew=window.hubCrew(voice,trk,stopLen);// the running owls, from index.base.html
+const setAt=l=>{at=l;crew.place(l);tf.style.strokeDashoffset=total-l};
 const place=()=>{const to=stopLen[cur],from=at;marks.forEach((m,j)=>m.classList.toggle('on',j<=cur));stepNum.textContent=`Step ${cur+1} of ${stops.length}`;cancelAnimationFrame(raf);
- if(calm.matches||from===to){setAt(to);return}
- const t0=performance.now(),dur=1100;const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setAt(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+ if(calm.matches||from===to){crew.run(false);setAt(to);return}
+ const t0=performance.now(),dur=Math.max(900,Math.abs(to-from)*6);const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setAt(from+(to-from)*e);if(k<1)raf=requestAnimationFrame(tick);else crew.run(false)};crew.run(true);raf=requestAnimationFrame(tick)};
 const go=i=>{cur=i;showStop(i);place()};
 const stop=()=>{clearInterval(timer);timer=null;playBtn.textContent='Play';playBtn.setAttribute('aria-pressed','false')};
 const play=()=>{clearInterval(timer);if(cur>=stops.length-1)go(0);timer=setInterval(()=>{cur<stops.length-1?go(cur+1):setTimeout(()=>timer&&go(0),0)},3600);playBtn.textContent='Pause';playBtn.setAttribute('aria-pressed','true')};
