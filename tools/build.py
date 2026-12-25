@@ -103,11 +103,6 @@ secs=re.findall(r'<section[^>]*\sid="([\w-]+)"',body)
 for a,b in [('sky','bbSky'),('trk','bbTrk')]:
     body=body.replace(f'id="{a}"',f'id="{b}"').replace(f'url(#{a})',f'url(#{b})').replace(f'href="#{a}"',f'href="#{b}"')
     script=script.replace(f"getElementById('{a}')",f"getElementById('{b}')")
-# duplicate pearls ids: first (cup svg g) -> bbCupPearls; second (rating) -> bbRate
-body=body.replace('<g id="pearls">','<g id="bbCupPearls">',1)
-body=body.replace('class="pearls" id="pearls"','class="pearls" id="bbRate"',1)
-script=script.replace("const pg=document.getElementById('pearls')","const pg=document.getElementById('bbCupPearls')",1)
-script=script.replace("const pe=document.getElementById('pearls')","const pe=document.getElementById('bbRate')",1)
 # links
 body=body.replace(HUB+'#','#')
 body=body.replace('href="#start"','href="#boba-bills"')
@@ -129,9 +124,6 @@ def rep(a,b,cnt=1):
     assert ix.count(a)==cnt,(a[:90],ix.count(a)); ix=ix.replace(a,b)
 rep('</style>','</style>\n<style>\n/* Boba & Bills route: its own milk-tea styles, scoped */\n'+scoped+'</style>')
 rep('<div id="stubs"></div>',section+'<div id="stubs"></div>')
-# home cup pearls id clash
-rep('<g fill="#3a2620" id="pearls"></g>','<g fill="#3a2620" id="hpPearls"></g>')
-rep("document.getElementById('pearls').innerHTML=pp;","document.getElementById('hpPearls').innerHTML=pp;")
 assert "pages.slice(1).filter(p=>!document.getElementById('v-'+p[0]))" in ix
 # remove link-out
 ix=re.sub(r"const BB='[^']*';document\.querySelectorAll\('a\[href=\"#boba-bills\"\]'\)\.forEach\(a=>\{[^}]*\}\);\n","",ix)

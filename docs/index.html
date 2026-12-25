@@ -710,6 +710,7 @@ section#v-boba-bills .ticker{background:none;color:var(--ink);border-block:2px s
 section#v-boba-bills .dood{float:right;width:clamp(84px,17vw,210px);height:auto;margin:0 0 12px 20px;color:var(--ink)}
 section#v-boba-bills :is(.cols,.learnGrid,.gc){clear:both}section#v-boba-bills .gc::before,section#v-boba-bills .gcGlow{display:none!important}
 @media(min-width:1001px){section#v-boba-bills #tonight .cols{grid-template-columns:repeat(4,minmax(0,1fr))}}section#v-boba-bills .btn:not(.ghost){background:var(--burBg);border-color:var(--burBg);color:#fff}
+#boba-banner .owlSip{color:#1a1718;max-width:none;width:min(88%,380px);overflow:visible}#boba-banner h2{color:#1a1718}
 section#v-boba-bills .cupBox{color:var(--ink)}section#v-boba-bills .sway{transform-origin:210px 430px}
 section#v-boba-bills .route{background:none;overflow:visible}section#v-boba-bills .route .ink *{fill:var(--bg);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}section#v-boba-bills .route .ink{filter:url(#bbWob)}
 section#v-boba-bills #trk{stroke:var(--ink);stroke-width:3}section#v-boba-bills #trkFill{stroke:var(--wine);stroke-width:6}section#v-boba-bills #marks circle{fill:var(--bg);stroke:var(--ink);stroke-width:3.5}section#v-boba-bills #marks circle.on{fill:var(--wine)}
@@ -1424,17 +1425,21 @@ b[data-n].counting::after{transform:none;opacity:0}
       <div class="ctas" style="margin:0"><a class="btn b1" href="#boba-bills">See event details</a><a class="btn b2" href="#boba-bills-poll">Vote on topics</a><a class="btn b2" href="discussion-guide.html" target="_blank" rel="noopener">Discussion guide</a></div>
     </div>
     <figure class="cupfig">
-    <svg class="cup" viewBox="0 0 300 330" role="img" aria-label="Illustrated cup of milk tea with tapioca pearls">
-      <ellipse cx="150" cy="316" rx="96" ry="10" fill="#b7a294"/>
-      <rect x="168" y="6" width="20" height="150" rx="10" transform="rotate(14 178 80)" fill="#7b1e2e"/>
-      <path d="M58 70h184l-22 236a14 14 0 0 1-14 12H94a14 14 0 0 1-14-12Z" fill="#fdfbfa" opacity=".7"/>
-      <path d="M66 120h168l-17 186a12 12 0 0 1-12 10H95a12 12 0 0 1-12-10Z" fill="#c7b2a4"/>
-      <path d="M66 120h168l-3 30H69Z" fill="#d8c4b6"/>
-      <g fill="#3a2620" id="hpPearls"></g>
-      <rect x="48" y="58" width="204" height="20" rx="10" fill="#7b1e2e"/>
-      <path d="M78 96 92 300" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>
-      <text x="150" y="214" text-anchor="middle" style="font-family:var(--font)" font-size="34" font-weight="500" fill="#5e1422">AB · SB</text>
-    </svg>
+    <svg class="cup owlSip" role="img" aria-label="Hand-drawn owl sipping boba" viewBox="0 0 440 450" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><filter id="homeWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#homeWob)">
+          <path d="M165 412v18M150 432h30M255 412v18M240 432h30"/>
+          <path d="M210 62C118 62 70 132 70 242c0 112 52 172 140 172s140-60 140-172C350 132 302 62 210 62Z" fill="#fffdfc"/>
+          <path d="M77 212C66 154 78 112 96 86L82 26c28 6 52 20 66 40 36-12 88-12 124 0 14-20 38-34 66-40l-14 60c18 26 30 68 19 126-16-56-78-72-133-30-55-42-117-26-133 30Z" fill="currentColor"/>
+          <ellipse cx="122" cy="252" rx="17" ry="10" fill="#dcb9a4" stroke="none"/><ellipse cx="298" cy="252" rx="17" ry="10" fill="#dcb9a4" stroke="none"/>
+          <path d="M126 220q22 22 46 0M248 220q22 22 46 0"/>
+          <path d="M232 318 212 250" stroke="#7b1e2e" stroke-width="13"/>
+          <path d="M194 228h32l-16 24Z" fill="currentColor"/>
+          <path d="M152 316h116l-13 98q-1 8-9 8h-72q-8 0-9-8Z" fill="#fffdfc"/>
+          <path d="M160 340h100l-9 72q-1 6-7 6h-68q-6 0-7-6Z" fill="#d5bda6" stroke="none"/>
+          <path d="M152 316h116l-13 98q-1 8-9 8h-72q-8 0-9-8Z M142 314h136"/>
+          <g fill="#1a1718" stroke="none"><circle cx="184" cy="406" r="8"/><circle cx="204" cy="408" r="8"/><circle cx="224" cy="406" r="8"/><circle cx="194" cy="390" r="8"/><circle cx="215" cy="391" r="8"/><circle cx="236" cy="391" r="8"/></g>
+          <path d="M72 262c4 62 44 104 92 96 10-2 10-16 0-18-32-6-52-28-58-62" fill="#fffdfc"/><path d="M348 262c-4 62-44 104-92 96-10-2-10-16 0-18 32-6 52-28 58-62" fill="#fffdfc"/>
+          <path d="M372 150l22-14M380 182l28-2M366 122l12-22" stroke-width="5"/>
+        </g></svg>
     </figure>
   </div></div>
 
@@ -2342,11 +2347,6 @@ const ladder=[
  ['CA','State decision-makers','The Legislature, the Governor and the Board of Governors.']
 ];
 const ladderEl=document.getElementById('ladder');if(ladderEl)ladderEl.innerHTML=ladder.map(([n,t,d])=>`<div class="rung"><i>${n==='S'?'<img class="seal" src="img/ssccc-seal.svg" alt="SSCCC seal" width="44" height="44">':n}</i><div><h3 style="margin:0">${t}</h3><p>${d}</p></div></div>`).join('');
-
-// pearls
-let s=7,pp='';const r=()=>(s=s*16807%2147483647)/2147483647;
-for(const[y,x0,x1]of[[297,98,204],[279,92,212],[262,90,214]]){for(let x=x0;x<=x1;x+=20){const cx=x+(r()-.5)*6,cy=y+(r()-.5)*6,rr=9.5+r()*2;pp+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rr.toFixed(1)}"/><circle cx="${(cx-rr*.35).toFixed(1)}" cy="${(cy-rr*.4).toFixed(1)}" r="${(rr*.28).toFixed(1)}" fill="#fff" opacity=".45"/>`}}
-document.getElementById('hpPearls').innerHTML=pp;
 
 // nav + footer
 const navLink=id=>id==='contact-faq-help'?'<a href="#contact-faq-help">Get help now</a>':`<a href="#${id}" data-id="${id}">${pages.find(p=>p[0]===id)[1]}</a>`;
