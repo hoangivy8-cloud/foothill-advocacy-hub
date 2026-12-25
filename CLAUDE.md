@@ -56,7 +56,7 @@ Read `.ux-profile.md` before any UI or wording change. In short: burgundy red, b
 
 ## Still open
 
-- Boba & Bills date, time, RSVP link, dairy-free options, topics and recap photos
+- Boba & Bills date, time, RSVP link, dairy-free options, topics and recap photos. The "Past Boba & Bills" section is commented out in `src/boba-bills.html` until the first recap.
 - ASFC leadership names and photos. The "Meet your representatives" cards on Boba & Bills are hidden for now.
 - Student research survey link. Seven "Coming soon" research boxes are commented out in `src/index.base.html`; bring each back when it has content.
 - Featured legislation (marked "Coming January 2027")
