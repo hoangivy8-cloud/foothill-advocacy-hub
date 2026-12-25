@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="img/logo-tile.png">
 <link rel="apple-touch-icon" href="img/logo-tile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Inter:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Inter:wght@700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <script>/* Apple devices use their own font, San Francisco, like React Bits Pro. Everyone else gets Geist. */
 if(/Mac|iPhone|iPad|iPod/.test(navigator.platform))document.documentElement.style.setProperty('--font','system-ui,-apple-system,sans-serif')</script>
 <style>
@@ -674,6 +674,16 @@ h1,h2{font-weight:400!important}h3,b,strong,th{font-weight:500}h1,h2{letter-spac
 .heroPics{display:flex;justify-content:center;width:min(1240px,100vw);margin:0 calc(50% - min(620px,50vw)) -28px}
 .heroPics img{flex:0 0 auto;width:clamp(150px,20vw,250px);height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid #fdfbfa;margin-inline:-7px;box-shadow:0 22px 40px -18px rgba(20,2,6,.75);transition:transform .35s var(--ease)}
 .heroPics img[src*=mim-hug],.hPics img[src*=mim-hug]{object-position:50% 60%}
+/* handwriting (Gaegu): Boba & Bills only. Body text, forms and receipts keep the main font. */
+:root{--hand:"Gaegu",var(--font)}
+section#v-boba-bills :is(h1,h2,h3,.tag,.hub,.btn,.drink i,.sub .nav a,.q b,.stop b),#boba-banner :is(h2,.sub,.btn){font-family:var(--hand);font-weight:700;letter-spacing:0;word-spacing:-.16em;text-shadow:none}
+section#v-boba-bills .hero h1{font-size:clamp(72px,10vw,142px);letter-spacing:-.02em;line-height:.85}
+section#v-boba-bills .band:not(.hero) h2,#boba-banner h2{font-size:clamp(42px,5.6vw,78px);letter-spacing:-.01em;line-height:.95}
+section#v-boba-bills h3{font-size:26px;line-height:1.05}section#v-boba-bills :is(.rcp,.me) h3{font-size:clamp(32px,3.6vw,46px)}
+section#v-boba-bills .tag{font-size:clamp(28px,3.2vw,38px)}
+section#v-boba-bills :is(.hub,.btn,.sub .nav a,.q b,.stop b),#boba-banner .btn{font-size:21px;line-height:1.15}
+section#v-boba-bills .drink i{font-size:19px}
+#boba-banner .sub{font-size:20px;text-transform:none}
 .crewPic{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
 @media(max-width:700px){.crewPic{aspect-ratio:4/3}}
 .heroPics img[src*=find-a-way]{object-position:50% 100%}
