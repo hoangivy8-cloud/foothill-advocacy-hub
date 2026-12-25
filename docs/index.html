@@ -877,6 +877,14 @@ section#v-boba-bills .hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-
 #v-boba-bills .band:not(.hero) h2{font-size:clamp(34px,4.8vw,66px);letter-spacing:-.05em;line-height:1.02}
 #v-boba-bills #meet-ivy{max-width:none}
 :is(#v-boba-bills,.bbx) .note a{color:inherit;text-decoration:underline}
+/* get help now */
+.urgent{background:#1f1c1d;color:#fdfbfa;padding:clamp(20px,2.6vw,34px)}
+.urgent p{margin:0;padding:12px 0;font-size:clamp(17px,1.5vw,20px);border-bottom:1px solid rgba(253,251,250,.22)}.urgent p:first-child{padding-top:0}.urgent p:last-child{padding-bottom:0;border:0}
+.urgent b{font-weight:500}.urgent a{color:#fdfbfa;font-weight:500;white-space:nowrap;display:inline-block;padding-block:4px}
+.helpNote{color:var(--mute);margin:18px 0 0;max-width:44em}.rows p a{color:inherit;white-space:nowrap}
+.helpStrip{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:space-between;border-block:1px solid var(--ink);padding:22px 0}
+.helpStrip p{margin:0;font-size:clamp(17px,1.5vw,20px)}.helpStrip b{font-weight:500}.helpStrip .btn{margin:0}.helpBand{padding-block:clamp(28px,4vw,56px)}
+.grid4.g22{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.grid4.g22{grid-template-columns:1fr}}
 .privacy p{margin:0;padding:16px 0;border-bottom:1px solid var(--hair);max-width:44em}.privacy p:first-child{padding-top:0}.privacy b{font-weight:500}
 /* poster shadow: a dotted print of the number, slightly off register. It slides out when the count lands */
 b[data-n]{position:relative;isolation:isolate;--dot:light-dark(#a3a1a7,#b3324a);--off:.095em}
@@ -1055,6 +1063,8 @@ b[data-n].counting::after{transform:none;opacity:0}
 :is(#v-boba-bills,.bbx) .ticket::before,:is(#v-boba-bills,.bbx) .ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--tea2);transform:translateY(-50%)}
 :is(#v-boba-bills,.bbx) .ticket::before{left:-12px}
 :is(#v-boba-bills,.bbx) .ticket::after{right:-12px}
+:is(#v-boba-bills,.bbx) .access{grid-column:1/-1;margin:0;font-size:16px;overflow-wrap:anywhere}
+:is(#v-boba-bills,.bbx) .access b{font-weight:500}
 :is(#v-boba-bills,.bbx) .tk b{display:block;font-size:13px;color:var(--soft);font-weight:500}
 :is(#v-boba-bills,.bbx) .tk span{font-weight:500;font-size:17px}
 :is(#v-boba-bills,.bbx) .rsvp{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -1356,6 +1366,8 @@ b[data-n].counting::after{transform:none;opacity:0}
     <div class="head"><h2>Start anywhere. <span class="acc">No experience needed.</span></h2></div>
     <div class="steps" id="introCards"></div>
   </div></div>
+
+  <div class="band helpBand"><div class="wrap"><div class="helpStrip"><p><b>Need help right now?</b> Food, housing, money, mental health and disability services at Foothill.</p><a class="btn b2" href="#contact-faq-help">See where to go</a></div></div></div>
 
   <div class="band boba" id="boba-banner"><div class="wrap">
     <div>
@@ -1763,6 +1775,7 @@ b[data-n].counting::after{transform:none;opacity:0}
 <a class="card" href="#get-involved"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>Say it in public comment</h3><p>Speak at ASFC’s weekly Thursday meeting, in Toyon Room 2020 or on Zoom.</p><span class="go">How to take part</span></a>
 <a class="card" href="mailto:foothilladvocacyhub@gmail.com"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Email the Hub</h3><p>Questions, ideas or a problem on campus: foothilladvocacyhub@gmail.com</p><span class="go">Write to us</span></a>
 </div>
+<div class="helpStrip"><p><b>Need help right now?</b> Food, housing, money, mental health and disability services at Foothill.</p><a class="btn b2" href="#contact-faq-help">See where to go</a></div>
 <p class="note" style="margin-top:16px">Poll answers are collected with Google Forms in the Hub's account. No sign-in needed.</p>
 </div></div>
 </section>
@@ -1789,13 +1802,26 @@ b[data-n].counting::after{transform:none;opacity:0}
 <section class="view" id="v-contact-faq">
 <div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Contact &amp; <span class="acc">FAQ</span></h1><p class="lede">Questions, ideas or a problem on campus? Reach out. We read every message.</p></div><div class="hPics"><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly"><img src="img/mim-education-power.jpg" alt="Student holding an Education is power sign"></div></div></div>
 <div class="band" style="padding-top:8px"><div class="wrap">
-<div class="grid3">
+<div class="tier t1" id="contact-faq-help"><h2>Get help now</h2><div>
+<div class="urgent"><p><b>In danger?</b> Call <a href="tel:911">911</a>. On campus, police dispatch is <a href="tel:+14089248000">408-924-8000</a>.</p><p><b>In crisis, or need someone to talk to?</b> Call or text <a href="tel:988">988</a>, any time.</p><p><b>Need food, shelter or help with bills tonight?</b> Call <a href="tel:211">211</a>, any time.</p></div>
+<div class="rows">
+<div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0ZM8 20h8M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/></svg></span><h3>Food</h3><p>Free snacks and weekly groceries at the Owl's Nest, plus help applying for CalFresh. Building 2100, Room 2152. <a href="tel:+16509497618">650-949-7618</a></p><a class="go ext" href="https://www.foothill.edu/owls-nest/food-pantry.html" target="_blank" rel="noopener">Food pantry</a></div>
+<div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4ZM10 20v-6h4v6"/></svg></span><h3>Housing</h3><p>Student apartments, rental help and safe parking. The Owl's Nest can refer you to a housing partner. <a href="tel:+16509497618">650-949-7618</a></p><a class="go ext" href="https://www.foothill.edu/owls-nest/housing-support.html" target="_blank" rel="noopener">Housing support</a></div>
+<div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg></span><h3>Money</h3><p>Financial Aid is in Building 8100, Room 8101. <a href="tel:+16509497245">650-949-7245</a>. For an urgent cost, ask the Owl's Nest about its one-time cash grants. They are limited.</p><a class="go ext" href="https://www.foothill.edu/financial-aid/index.html" target="_blank" rel="noopener">Financial Aid</a></div>
+<div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.2 12 20 12 20Z"/></svg></span><h3>Mental health</h3><p>Free short-term counseling if you take for-credit classes, up to eight sessions a school year. Building 2100, Room 2120. <a href="tel:+16509497910">650-949-7910</a></p><a class="go ext" href="https://www.foothill.edu/mental-health-wellness/index.html" target="_blank" rel="noopener">Mental Health and Wellness</a></div>
+<div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 9l7 1.5L19 9M12 10.5V15M12 15l-3.5 6M12 15l3.5 6"/></svg></span><h3>Disability services</h3><p>Class accommodations for any disability, visible or invisible. Building 5400. <a href="tel:+16509497017">650-949-7017</a></p><a class="go ext" href="https://www.foothill.edu/dsps/index.html" target="_blank" rel="noopener">Disability support</a></div>
+</div>
+<p class="helpNote">These are Foothill College services, not run by the Hub. Offices close over breaks and hours change each quarter, so check their page before you go. Something else? See <a href="https://www.foothill.edu/services/here-to-help.html" target="_blank" rel="noopener">every support service at Foothill</a>. Checked December 2026.</p>
+</div></div>
+<div class="head" id="contact-faq-contact" style="margin-top:clamp(24px,4vw,48px)"><h2>Contact us</h2></div>
+<div class="grid4 g22">
 <a class="card" href="mailto:foothilladvocacyhub@gmail.com"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><h3>Email the Hub</h3><p>foothilladvocacyhub@gmail.com</p><span class="go">Write to us</span></a>
 <div class="card"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>ASFC Welcome Center</h3><p>Fall 2026 (Sept. 14–Dec. 25): Mon–Thu 8 a.m.–5 p.m., Fri 8 a.m.–3 p.m., in person and virtual.</p></div>
 <a class="card" href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span><h3>Join ASFC</h3><p>Run for a seat or join a committee in Foothill student government.</p><span class="go ext">How to join ASFC</span></a>
+<a class="card" href="https://www.instagram.com/foothilladvocacyhub/" target="_blank" rel="noopener"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg></span><h3>Follow us on Instagram</h3><p>@foothilladvocacyhub</p><span class="go ext">Open Instagram</span></a>
 </div>
 <div class="head" style="margin-top:40px"><h2>Frequently asked questions</h2></div>
-<div class="faq"><details class="card"><summary>Do I need an account to use the Hub?</summary><p>No. Everything here is open, and forms go through Google Forms with no sign-in.</p></details><details class="card"><summary>Is the Hub partisan?</summary><p>No. It explains bills and processes in plain language. Official ASFC or SSCCC positions are always labelled as official.</p></details><details class="card"><summary>How do I join ASFC?</summary><p>See the <a href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener">Join ASFC page</a>, or stop by the ASFC Welcome Center.</p></details><details class="card"><summary>Can I speak at an ASFC meeting?</summary><p>Yes. ASFC meets every Thursday, 2:00–4:00 p.m., in Toyon Room 2020 and on Zoom, and public comment is open to students.</p></details><details class="card"><summary>How do I suggest a topic for Boba &amp; Bills?</summary><p>Vote in the <a href="#your-voice-poll">Your Voice poll</a> and add your own idea in the "Something else?" box.</p></details></div>
+<div class="faq"><details class="card"><summary>Who runs the Hub?</summary><p>Ivy Hoang, Foothill's student delegate to SSCCC, created the Hub and leads it. It is also a subcommittee of ASFC, Foothill's student government. You can <a href="#about-ssccc-ivy">meet Ivy</a> or email <a href="mailto:foothilladvocacyhub@gmail.com">foothilladvocacyhub@gmail.com</a>.</p></details><details class="card"><summary>Do I need an account to use the Hub?</summary><p>No. Everything here is open, and forms go through Google Forms with no sign-in.</p></details><details class="card"><summary>Is the Hub partisan?</summary><p>No. It explains bills and processes in plain language. Official ASFC or SSCCC positions are always labelled as official.</p></details><details class="card"><summary>How do I join ASFC?</summary><p>See the <a href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener">Join ASFC page</a>, or stop by the ASFC Welcome Center.</p></details><details class="card"><summary>Can I speak at an ASFC meeting?</summary><p>Yes. ASFC meets every Thursday, 2:00–4:00 p.m., in Toyon Room 2020 and on Zoom, and public comment is open to students.</p></details><details class="card"><summary>How do I suggest a topic for Boba &amp; Bills?</summary><p>Vote in the <a href="#your-voice-poll">Your Voice poll</a> and add your own idea in the "Something else?" box.</p></details></div>
 <div class="tier" id="contact-faq-privacy" style="margin-top:clamp(40px,6vw,80px);padding-bottom:0"><h2>Your privacy</h2><div class="privacy">
 <p><b>Reading the Hub:</b> no account, no ads, and we don't track you or save anything on your device. GitHub hosts the site and Google supplies its lettering, so those companies can see your internet address, as with most websites.</p>
 <p><b>Voting on issues:</b> we get the issues you pick and anything you type.</p>
@@ -1926,9 +1952,11 @@ Resolved, that the Student Senate for California Community Colleges [second acti
           <div class="launch"><p><b>Launch day for the Foothill Student Advocacy Hub</b>, your place for student issues, bills, reps and ways to take action. No experience or account needed.</p><a class="btn" href="#home">Explore the Hub</a></div>
           <div class="ticket" aria-label="Event details">
             <div class="tk"><b>Date</b><span>January 2027</span> <span class="ph">Exact date TBA</span></div>
-            <div class="tk"><b>Time</b><span class="ph">Time to be announced</span></div>
+            <div class="tk"><b>Time</b><span class="ph">Time TBA</span></div>
             <div class="tk"><b>Where</b><span>Library Quad, Foothill College</span></div>
             <div class="tk"><b>Cost</b><span>Free boba while supplies last</span></div>
+            <div class="tk"><b>Dairy-free boba</b><span class="ph">To be confirmed</span></div>
+            <p class="access"><b>Need an accommodation?</b> Email <a href="mailto:foothilladvocacyhub@gmail.com?subject=Accommodation%20for%20Boba%20%26%20Bills">foothilladvocacyhub@gmail.com</a> and tell us what would help. The sooner the better, and you don't need to share a diagnosis.</p>
             <div class="rsvp">
               <a class="btn" href="#get-involved-join" id="rsvpBtn" aria-disabled="true" title="RSVP link placeholder">RSVP link coming soon</a>
               <a class="btn ghost" href="#boba-bills-topics">See the topics</a>
@@ -2222,9 +2250,9 @@ Resolved, that the Student Senate for California Community Colleges [second acti
     <div><h3>Learn</h3><ul id="f1"></ul></div>
     <div><h3>Act</h3><ul id="f2"></ul></div>
     <div><h3>Official sites</h3><ul><li><a href="https://ssccc.org/" target="_blank" rel="noopener">SSCCC</a></li><li><a href="https://ssccc.org/what-we-do/resolutions" target="_blank" rel="noopener">SSCCC resolutions</a></li><li><a href="https://ssccc.org/who-we-are/about-us/job-opportunities" target="_blank" rel="noopener">SSCCC job openings</a></li><li><a href="https://www.foothill.edu/asfc/join.html" target="_blank" rel="noopener">Join ASFC</a></li><li><a href="https://leginfo.legislature.ca.gov/" target="_blank" rel="noopener">CA bill search</a></li><li><a href="https://findyourrep.legislature.ca.gov/" target="_blank" rel="noopener">Find your legislators</a></li><li><a href="https://registertovote.ca.gov/" target="_blank" rel="noopener">Register to vote</a></li><li><a href="https://foothill.edu/" target="_blank" rel="noopener">Foothill College</a></li></ul></div>
-    <div><h3>Contact</h3><ul><li><a href="mailto:foothilladvocacyhub@gmail.com">foothilladvocacyhub@gmail.com</a></li><li>ASFC Welcome Center, Fall 2026 (Sept. 14–Dec. 25): Mon–Thu 8 a.m.–5 p.m., Fri 8 a.m.–3 p.m., in person and virtual</li><li><a href="#contact-faq">Contact &amp; FAQ</a></li><li><a href="#contact-faq-privacy">Your privacy</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:foothilladvocacyhub@gmail.com">foothilladvocacyhub@gmail.com</a></li><li>ASFC Welcome Center, Fall 2026 (Sept. 14–Dec. 25): Mon–Thu 8 a.m.–5 p.m., Fri 8 a.m.–3 p.m., in person and virtual</li><li><a href="https://www.instagram.com/foothilladvocacyhub/" target="_blank" rel="noopener">Instagram: @foothilladvocacyhub</a></li><li><a href="#contact-faq-help">Get help now</a></li><li><a href="#contact-faq">Contact &amp; FAQ</a></li><li><a href="#contact-faq-privacy">Your privacy</a></li></ul></div>
   </div>
-  <div class="fEnd"><a class="fhLogo" href="https://www.foothill.edu/" target="_blank" rel="noopener"><img src="img/foothill-logo.png" alt="Foothill College" width="316" height="223"></a><img src="img/logo-tile.png" alt="" width="56" height="56"><p>Foothill Student Advocacy Hub is a student-run project. Bills and positions are shown only from official sources, and official positions are always labelled. Items marked with a dashed gray tag are still waiting on real, approved information.</p></div>
+  <div class="fEnd"><a class="fhLogo" href="https://www.foothill.edu/" target="_blank" rel="noopener"><img src="img/foothill-logo.png" alt="Foothill College" width="316" height="223"></a><img src="img/logo-tile.png" alt="" width="56" height="56"><p>The Foothill Student Advocacy Hub is a student project created and led by Ivy Hoang, Foothill's student delegate to SSCCC. It is also an ASFC subcommittee. Bills and positions are shown only from official sources, and official positions are always labelled. Items marked with a dashed gray tag are still waiting on real, approved information.</p></div>
 </div></footer>
 
 <script>
@@ -2248,7 +2276,7 @@ const pages=[
  ['get-involved','Get Involved','Ways to take part sorted by the time you have, from five minutes to a full term.',['I have 5 minutes: explore issues, give feedback','I have an hour: attend a meeting or event','I have a semester: join a committee or ASFC']],
  ['your-voice','Your Voice','Tell us what affects your education. Feedback, issue polls and topic ideas.',['Anonymous issue survey','Suggest a Boba & Bills topic','What we heard, and what we did about it']],
  ['transparency','Transparency','What student representatives are working on, how votes went, and where the money goes.',['Advocacy updates','Meeting minutes and agendas','Positions taken and why']],
- ['contact-faq','Contact & FAQ','How to reach the Hub and ASFC, and answers to common questions.',['Official contact information','Office hours','Frequently asked questions','Your privacy']]
+ ['contact-faq','Contact & FAQ','How to reach the Hub and ASFC, and answers to common questions.',['Official contact information','Office hours','Frequently asked questions','Your privacy','Instagram']]
 ];
 
 const intro=[
@@ -2292,8 +2320,8 @@ for(const[y,x0,x1]of[[297,98,204],[279,92,212],[262,90,214]]){for(let x=x0;x<=x1
 document.getElementById('hpPearls').innerHTML=pp;
 
 // nav + footer
-const navLink=id=>`<a href="#${id}" data-id="${id}">${pages.find(p=>p[0]===id)[1]}</a>`;
-const nav=[['Learn','about-ssccc','civic-ed','bills'],['Take action','get-involved','your-voice','toolkit'],'boba-bills','research',['More','transparency','contact-faq']].map((g,i)=>Array.isArray(g)
+const navLink=id=>id==='contact-faq-help'?'<a href="#contact-faq-help">Get help now</a>':`<a href="#${id}" data-id="${id}">${pages.find(p=>p[0]===id)[1]}</a>`;
+const nav=[['Learn','about-ssccc','civic-ed','bills'],['Take action','get-involved','your-voice','toolkit'],'boba-bills','research',['More','contact-faq-help','transparency','contact-faq']].map((g,i)=>Array.isArray(g)
  ?`<li class="grp"><button type="button" aria-expanded="false" aria-controls="navSub${i}">${g[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><ul id="navSub${i}">${g.slice(1).map(id=>`<li>${navLink(id)}</li>`).join('')}</ul></li>`
  :`<li>${navLink(g)}</li>`).join('');
 document.getElementById('navList').innerHTML=nav;
@@ -2492,7 +2520,7 @@ const idx=[];
 pages.forEach(([id,n,d,plan])=>{idx.push({t:n,d,h:id});plan.forEach(x=>idx.push({t:x,d:n,h:id}))});
 intro.forEach(([,t,d,h])=>idx.push({t,d,h}));
 ladder.forEach(([,t,d])=>idx.push({t,d,h:'about-ssccc'}));
-[['about-ssccc-route','How your voice travels','From Foothill to Sacramento, stop by stop'],['about-ssccc-pillars','Three pillars of SSCCC','Governance, legislative advocacy, regional support'],['about-ssccc-reps','Meet your representatives','Foothill delegate, ASFC, Region IV'],['about-ssccc-meetings','Meetings and governing documents','ASFC meetings, Region IV, SSCCC bylaws'],['civic-ed-basics','California government in one minute','Legislature, Governor, Board of Governors'],['civic-ed-bill','How a bill becomes law','Timeline from idea to law, votes needed, Governor deadlines'],['civic-ed-funding','How community colleges are funded','Prop 98, SCFF, categorical programs, COLA'],['civic-ed-governance','Shared governance','Student seats on campus, district and statewide committees'],['civic-ed-meetings','Public comment and the Brown Act','Robert\'s Rules, motions, agendas, open meetings'],['civic-ed-vote','Find your reps and vote','Legislators and voter registration'],['civic-ed-quiz','Civic quiz','Eight quick questions'],['civic-ed-glossary','Glossary','Advocacy terms explained']].forEach(([h,t,d])=>idx.push({t,d,h}));
+[['contact-faq-help','Get help now','Food, food pantry, groceries, CalFresh, housing, rent, money, emergency grant, mental health, counseling, crisis, disability services, accommodations'],['about-ssccc-route','How your voice travels','From Foothill to Sacramento, stop by stop'],['about-ssccc-pillars','Three pillars of SSCCC','Governance, legislative advocacy, regional support'],['about-ssccc-reps','Meet your representatives','Foothill delegate, ASFC, Region IV'],['about-ssccc-meetings','Meetings and governing documents','ASFC meetings, Region IV, SSCCC bylaws'],['civic-ed-basics','California government in one minute','Legislature, Governor, Board of Governors'],['civic-ed-bill','How a bill becomes law','Timeline from idea to law, votes needed, Governor deadlines'],['civic-ed-funding','How community colleges are funded','Prop 98, SCFF, categorical programs, COLA'],['civic-ed-governance','Shared governance','Student seats on campus, district and statewide committees'],['civic-ed-meetings','Public comment and the Brown Act','Robert\'s Rules, motions, agendas, open meetings'],['civic-ed-vote','Find your reps and vote','Legislators and voter registration'],['civic-ed-quiz','Civic quiz','Eight quick questions'],['civic-ed-glossary','Glossary','Advocacy terms explained']].forEach(([h,t,d])=>idx.push({t,d,h}));
 GL.forEach(([t,d])=>idx.push({t,d:'Glossary: '+d,h:'civic-ed-glossary'}));
 const sw=document.getElementById('search'),q=document.getElementById('q'),sr=document.getElementById('sres');
 const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

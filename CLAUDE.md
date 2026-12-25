@@ -45,6 +45,9 @@ Read `.ux-profile.md` before any UI or wording change. In short: burgundy red, b
 - ASFC public meetings: Thursdays 2 to 4 p.m., Toyon Room 2020 and Zoom.
 - ASFC Welcome Center, Fall 2026 only (ends Dec 25): Mon to Thu 8 to 5, Fri 8 to 3. Winter hours need confirming.
 - Region IV Delegate Assembly: January 2027, date to be announced. Ivy adds Region IV meetings by hand. Regional Affairs Director: Nikil Gowda, radregioniv@ssccc.org.
+- Who runs it: the Hub is Ivy's own project and also an ASFC subcommittee.
+- Instagram: @foothilladvocacyhub.
+- Support services are in `#contact-faq-help`, from Foothill's official pages (checked December 2026). Recheck the phone numbers and rooms each quarter.
 - Three initiatives: INSIGHT (understand student problems through evidence), IMPACT (develop policy solutions and resolutions), Boba & Bills (engage and educate).
 - Sign-up checkbox wording must match the Google Form's options exactly, or prefilled links break.
 - Bills table: 24 SSCCC 2026 active bills, last updated Dec 5, 2026. Full database: the Airtable link on the Bills page. The 2027–28 session began in December 2026, so new bills will be needed.
@@ -53,7 +56,7 @@ Read `.ux-profile.md` before any UI or wording change. In short: burgundy red, b
 
 ## Still open
 
-- Boba & Bills date, time, RSVP link, topics and recap photos
+- Boba & Bills date, time, RSVP link, dairy-free options, topics and recap photos
 - ASFC leadership names and photos. The "Meet your representatives" cards on Boba & Bills are hidden for now.
 - Student research survey link. Seven "Coming soon" research boxes are commented out in `src/index.base.html`; bring each back when it has content.
 - Featured legislation (marked "Coming January 2027")
