@@ -8,7 +8,7 @@ PAGE = '''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boba &amp; Bills Discussion Guide</title>
-<link rel="icon" type="image/png" href="img/logo-tile.png">
+<link rel="icon" type="image/png" href="img/logo-boba.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap" rel="stylesheet">
 <script>/* Apple devices use their own font, San Francisco, like React Bits Pro. Everyone else gets Geist. */
