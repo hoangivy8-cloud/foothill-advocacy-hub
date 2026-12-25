@@ -673,6 +673,9 @@ h1,h2{font-weight:400!important}h3,b,strong,th{font-weight:500}h1,h2{letter-spac
 #v-home .hero .ctas{margin-bottom:clamp(36px,5vw,64px)}
 .heroPics{display:flex;justify-content:center;width:min(1240px,100vw);margin:0 calc(50% - min(620px,50vw)) -28px}
 .heroPics img{flex:0 0 auto;width:clamp(150px,20vw,250px);height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid #fdfbfa;margin-inline:-7px;box-shadow:0 22px 40px -18px rgba(20,2,6,.75);transition:transform .35s var(--ease)}
+.heroPics img[src*=mim-hug],.hPics img[src*=mim-hug]{object-position:50% 60%}
+.crewPic{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
+@media(max-width:700px){.crewPic{aspect-ratio:4/3}}
 .heroPics img[src*=find-a-way]{object-position:50% 100%}
 .heroPics img:nth-child(1){transform:rotate(-7deg) translateY(26px)}.heroPics img:nth-child(2){transform:rotate(4deg) translateY(6px)}.heroPics img:nth-child(3){transform:rotate(-2deg);z-index:1}.heroPics img:nth-child(4){transform:rotate(5deg) translateY(10px)}.heroPics img:nth-child(5){transform:rotate(-5deg) translateY(28px)}
 @media(hover:hover){.heroPics img:hover{transform:translateY(-10px);z-index:2}}
@@ -1015,7 +1018,7 @@ b[data-n].counting::after{transform:none;opacity:0}
     <div class="heroPics">
       <img src="img/mim-find-a-way.jpg" alt="Student holding a hand-painted sign that says We'll find a way" width="506" height="900">
       <img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly" width="692" height="900">
-      <img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol" width="675" height="900">
+      <img src="img/mim-hug.jpg" alt="Three friends in March in March shirts laughing and hugging outside the State Capitol" width="860" height="1075">
       <img src="img/aa-keynote.jpg" alt="Ivy with keynote speaker Jon'nae Sylvester at SSCCC Advocacy Academy" width="620" height="797">
       <img src="img/mim-capitol.jpg" alt="Students rallying at the State Capitol" width="675" height="900">
     </div>
@@ -1142,7 +1145,7 @@ b[data-n].counting::after{transform:none;opacity:0}
     </div>
   </div></div>
 
-  <div class="band" style="padding-top:0"><div class="wrap"><div class="ctaGlow frameB"><h2>Get involved, <span class="acc">at your pace</span></h2><p>Leave a way to reach you and we'll send opportunities that fit your time. No account, no commitment.</p><a class="btn b1" href="#get-involved-join">Sign up</a><p class="ctaNote">Or drop by an ASFC meeting, Thursdays 2–4 p.m.</p></div></div></div>
+  <div class="band" style="padding-top:0"><div class="wrap"><img class="crewPic" src="img/mim-crew.jpg" alt="A group of students in March in March shirts smiling with signs, one reading Our education our right" width="1600" height="1200" loading="lazy"><div class="ctaGlow frameB"><h2>Get involved, <span class="acc">at your pace</span></h2><p>Leave a way to reach you and we'll send opportunities that fit your time. No account, no commitment.</p><a class="btn b1" href="#get-involved-join">Sign up</a><p class="ctaNote">Or drop by an ASFC meeting, Thursdays 2–4 p.m.</p></div></div></div>
 
 </section>
 <!-- ABOUT SSCCC -->
@@ -1417,7 +1420,7 @@ b[data-n].counting::after{transform:none;opacity:0}
 </section>
 
 <section class="view" id="v-get-involved">
-<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Get <span class="acc">Involved</span></h1><p class="lede">Pick what fits the time you have. Every step counts, and none of them need an account.</p></div><div class="hPics"><img src="img/mim-group.jpg" alt="Foothill students together outside the State Capitol"><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly"></div></div></div>
+<div class="band hero withPics"><div class="wrap"><div class="hText"><h1>Get <span class="acc">Involved</span></h1><p class="lede">Pick what fits the time you have. Every step counts, and none of them need an account.</p></div><div class="hPics"><img src="img/mim-hug.jpg" alt="Three friends in March in March shirts laughing and hugging outside the State Capitol"><img src="img/ga-delegates.jpg" alt="Foothill students at the SSCCC General Assembly"></div></div></div>
 <div class="band" style="padding-top:8px"><div class="wrap">
 <div class="tier t1"><h2>I have 5 minutes</h2><div class="rows">
 <a class="card" href="#your-voice-poll"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg></span><h3>Vote on what we fight for next</h3><p>Pick your top three issues on the Your Voice page, leave feedback, or follow the Hub for advocacy updates.</p><span class="go">Vote now</span></a>
