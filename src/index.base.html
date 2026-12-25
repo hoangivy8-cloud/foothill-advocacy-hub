@@ -866,6 +866,15 @@ section#v-boba-bills .hero h1{font-size:clamp(58px,8.2vw,116px);letter-spacing:-
 #v-boba-bills #meet-ivy{max-width:none}
 :is(#v-boba-bills,.bbx) .note a{color:inherit;text-decoration:underline}
 .privacy p{margin:0;padding:16px 0;border-bottom:1px solid var(--hair);max-width:44em}.privacy p:first-child{padding-top:0}.privacy b{font-weight:500}
+/* poster shadow: a dotted print of the number, slightly off register. It slides out when the count lands */
+b[data-n]{position:relative;isolation:isolate;--dot:light-dark(#e0913f,#a8443a);--off:.095em}
+b[data-n]::after{content:attr(data-n);content:attr(data-n) / "";position:absolute;z-index:-1;left:0;top:0;padding-right:.1em;white-space:nowrap;color:transparent;background:radial-gradient(circle,var(--dot) 0 42%,transparent 47%) 0 0/var(--cell,5px) var(--cell,5px);-webkit-background-clip:text;background-clip:text;transform:translate(var(--off),var(--off));transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.factsXl b[data-n]{--cell:clamp(4px,.5vw,6.5px);margin-bottom:22px!important}
+/* at smaller sizes the dots turn to fuzz, so the shadow is solid there */
+:is(.hero,.rsStat) b[data-n]{--off:.065em}:is(.hero,.rsStat) b[data-n]::after{background-image:linear-gradient(var(--dot),var(--dot))}
+.hero b[data-n]{--dot:#4a0c18}.rsStat b[data-n]{--dot:#f0b472}
+b[data-n].counting::after{transform:none;opacity:0}
+@media(prefers-reduced-motion:reduce){b[data-n]::after{transition:none}}
 .counting{font-variant-numeric:tabular-nums;position:relative;white-space:nowrap}
 /* questions */
 .faq{gap:0;border-top:1px solid var(--hair)}.faq details.card{border:0!important;border-bottom:1px solid var(--hair)!important;background:none;padding:0}
@@ -2147,6 +2156,7 @@ document.querySelectorAll('.gc').forEach(gc=>{
 /* Big numbers count up once, the first time they scroll into view. The real number stays in the page for screen readers,
    print, and anyone who has reduced motion on. */
 {const calm=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.facts b,.rsStat>b').forEach(b=>b.dataset.n=b.textContent.trim());// text for the shadow behind it
 if('IntersectionObserver' in window&&!calm.matches){
  const show=(c,v)=>{c.view.textContent=c.pre+v.toLocaleString('en-US',{minimumFractionDigits:c.dp,maximumFractionDigits:c.dp})+c.post};
  const finish=c=>{cancelAnimationFrame(c.raf);clearTimeout(c.wait);c.done=true;c.el.textContent=c.text;c.el.style.width=c.el.style.display='';c.el.classList.remove('counting')};
