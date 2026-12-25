@@ -659,7 +659,7 @@ const topics=[
  ['Transportation','Thai tea','Getting to campus takes time and money, whether by bus, car or bike.','What makes getting to Foothill harder than it should be?','#a9745a'],
  ['Mental health','Lavender cream','Stress, burnout and access to counseling affect learning.','What support do you wish were easier to reach?','#b4b3ba'],
  ['Transfer pathways','Strawberry oolong','Clear transfer routes save students time and units.','Where did you get stuck planning your transfer?','#c4838b'],
- ['Student representation','House special','Students have seats on committees and in statewide advocacy.','Where should student voices be heard that they aren\'t yet?','#7b1e2e']
+ ['Student representation','House special','Students have seats on committees and in statewide advocacy.','Where should student voices be heard that they aren\'t yet?','#cfb297']
 ];
 const cup=c=>`<svg viewBox="0 0 44 58" aria-hidden="true"><path d="M6 12h32l-4 42q0 3-3 3H13q-3 0-3-3z" fill="${c}"/><path d="M4 8h36v6H4z" fill="#fffdfc"/><rect x="24" y="0" width="5" height="16" rx="2" fill="#fffdfc"/><circle cx="16" cy="50" r="3.5" fill="#24140e"/><circle cx="23" cy="51" r="3.5" fill="#24140e"/><circle cx="30" cy="49" r="3.5" fill="#24140e"/><circle cx="20" cy="44" r="3.5" fill="#24140e"/><circle cx="27" cy="44" r="3.5" fill="#24140e"/></svg>`;
 document.getElementById('menu').innerHTML=topics.map(t=>`<article class="drink">${cup(t[4])}<div><h3>${esc(t[0])}</h3><i>${esc(t[1])}</i><p>${esc(t[2])}</p><q>${esc(t[3])}</q></div></article>`).join('');
