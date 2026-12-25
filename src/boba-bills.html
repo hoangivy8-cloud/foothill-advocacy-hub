@@ -10,10 +10,10 @@
 <style>
 /* VOICE occasion: a friendly launch-day poster, warm and inviting, still clear for first-timers
    IDEA a boba shop menu board: topics are the drinks, the event card is a cup ticket
-   PICTURE a big illustrated milk tea cup with tapioca pearls, a burgundy straw and a rolled bill
-   COLOUR milk tea cream ground, tea brown support, tapioca ink, Foothill burgundy accent; night is a tapioca-dark cafe
-   TYPE San Francisco on Apple devices, Geist elsewhere; headings 600, tight tracking
-   LAYOUT laptop: title and event ticket left, cup right, quick-start row beneath; phone: title, cup, ticket, quick links */
+   PICTURE our own owl sipping boba, and small black ink doodles by the headings
+   COLOUR ink on white, burgundy and creamy brown as the only accents; night flips the ink
+   TYPE Gaegu handwriting for titles and buttons, the site font for reading
+   LAYOUT lots of white space, thin ink rules instead of boxes. The page's look is set in index.base.html ("ink on white") */
 :root{color-scheme:light dark;
 --bg:light-dark(#f2ede8,#1b1210);
 --card:light-dark(#fffdfc,#2a1c17);
@@ -312,42 +312,23 @@ footer p{color:#cec3bb;margin-top:8px}
           </div>
         </div>
       </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bbWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
       <div class="cupBox" aria-hidden="true">
-        <svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid meet"><g class="sway">
-          <defs>
-            <linearGradient id="tea" x1="0" x2="1"><stop offset="0" stop-color="#b09482"/><stop offset=".55" stop-color="#cdb4a4"/><stop offset="1" stop-color="#a08370"/></linearGradient>
-            <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <radialGradient id="pearl" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#7a5444"/><stop offset=".6" stop-color="#2e1912"/><stop offset="1" stop-color="#1a0d09"/></radialGradient>
-            <clipPath id="cupClip"><path d="M70 110 L250 110 L226 370 Q224 384 210 384 L110 384 Q96 384 94 370 Z"/></clipPath>
-          </defs>
-          <ellipse cx="160" cy="390" rx="110" ry="9" fill="#2b1a14" opacity=".18"/>
-          <!-- straw -->
-          <rect x="176" y="8" width="22" height="300" rx="8" fill="#7b1e2e" transform="rotate(12 187 158)"/>
-          <rect x="180" y="8" width="5" height="300" rx="2" fill="#fff" opacity=".25" transform="rotate(12 187 158)"/>
-          <!-- cup body -->
-          <path d="M70 110 L250 110 L226 370 Q224 384 210 384 L110 384 Q96 384 94 370 Z" fill="#f1edea" opacity=".55"/>
-          <g clip-path="url(#cupClip)">
-            <rect x="60" y="138" width="200" height="260" fill="url(#tea)"/>
-            <path d="M60 140 Q110 128 160 140 T260 138 L260 150 L60 150Z" fill="#e4d6cd" opacity=".8"/>
-            <g id="bbCupPearls"></g><g id="fizz"></g>
-            <rect x="60" y="100" width="200" height="300" fill="url(#glass)"/>
-          </g>
-          <path d="M70 110 L250 110 L226 370 Q224 384 210 384 L110 384 Q96 384 94 370 Z" fill="none" stroke="#2b1a14" stroke-opacity=".25" stroke-width="3"/>
-          <!-- sleeve -->
-          <path d="M82 214 L238 214 L232 276 L88 276 Z" fill="#7b1e2e"/>
-          <text text-anchor="middle" style="font-family:var(--hand,var(--font))" font-weight="700" font-size="25" fill="#ece5e1"><tspan x="160" y="241">Boba &amp;</tspan><tspan x="160" y="265">Bills</tspan></text>
-          <!-- lid -->
-          <path d="M60 112 Q160 50 260 112 Z" fill="#fffdfc" opacity=".85" stroke="#ccbcb2" stroke-width="2"/>
-          <rect x="56" y="106" width="208" height="14" rx="7" fill="#fffdfc" stroke="#ccbcb2" stroke-width="2"/>
-          <!-- paper bill, in front -->
-          <g transform="translate(14 262) rotate(-9) scale(.72) translate(-184 -168)"><g class="billSheet">
-            <path d="M184 168 H296 L314 186 V334 Q314 340 308 340 H190 Q184 340 184 334 Z" fill="#fffdfc" stroke="#ccbcb2" stroke-width="2"/>
-            <path d="M296 168 V186 H314 Z" fill="#e5dcd6" stroke="#ccbcb2" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="196" y="180" width="64" height="10" rx="3" fill="#7b1e2e"/>
-            <g stroke="#bcaba0" stroke-width="3" stroke-linecap="round"><line x1="196" y1="204" x2="300" y2="204"/><line x1="196" y1="218" x2="292" y2="218"/><line x1="196" y1="232" x2="300" y2="232"/><line x1="196" y1="246" x2="284" y2="246"/><line x1="196" y1="260" x2="300" y2="260"/><line x1="196" y1="274" x2="270" y2="274"/><line x1="196" y1="288" x2="296" y2="288"/></g>
-            <circle cx="286" cy="314" r="13" fill="#7b1e2e" opacity=".9"/><circle cx="286" cy="314" r="8" fill="none" stroke="#ece5e1" stroke-width="2"/>
-            <path d="M200 318 q10 -12 18 0 t18 0" fill="none" stroke="#5e1422" stroke-width="2.2" stroke-linecap="round"/>
-          </g></g>
+        <!-- our own owl, sipping -->
+        <svg viewBox="0 0 440 450" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><g class="sway" filter="url(#bbWob)">
+          <path d="M165 412v18M150 432h30M255 412v18M240 432h30"/>
+          <path d="M210 62C118 62 70 132 70 242c0 112 52 172 140 172s140-60 140-172C350 132 302 62 210 62Z" fill="var(--bg)"/>
+          <path d="M77 212C66 154 78 112 96 86L82 26c28 6 52 20 66 40 36-12 88-12 124 0 14-20 38-34 66-40l-14 60c18 26 30 68 19 126-16-56-78-72-133-30-55-42-117-26-133 30Z" fill="currentColor"/>
+          <ellipse cx="122" cy="252" rx="17" ry="10" fill="#dcb9a4" stroke="none"/><ellipse cx="298" cy="252" rx="17" ry="10" fill="#dcb9a4" stroke="none"/>
+          <path d="M126 220q22 22 46 0M248 220q22 22 46 0"/>
+          <path d="M232 318 212 250" stroke="#7b1e2e" stroke-width="13"/>
+          <path d="M194 228h32l-16 24Z" fill="currentColor"/>
+          <path d="M152 316h116l-13 98q-1 8-9 8h-72q-8 0-9-8Z" fill="var(--bg)"/>
+          <path d="M160 340h100l-9 72q-1 6-7 6h-68q-6 0-7-6Z" fill="#d5bda6" stroke="none"/>
+          <path d="M152 316h116l-13 98q-1 8-9 8h-72q-8 0-9-8Z M142 314h136"/>
+          <g fill="#1a1718" stroke="none"><circle cx="184" cy="406" r="8"/><circle cx="204" cy="408" r="8"/><circle cx="224" cy="406" r="8"/><circle cx="194" cy="390" r="8"/><circle cx="215" cy="391" r="8"/><circle cx="236" cy="391" r="8"/></g>
+          <path d="M72 262c4 62 44 104 92 96 10-2 10-16 0-18-32-6-52-28-58-62" fill="var(--bg)"/><path d="M348 262c-4 62-44 104-92 96-10-2-10-16 0-18 32-6 52-28 58-62" fill="var(--bg)"/>
+          <path d="M372 150l22-14M380 182l28-2M366 122l12-22" stroke-width="5"/>
         </g></svg>
       </div>
     </div>
@@ -366,6 +347,7 @@ footer p{color:#cec3bb;margin-top:8px}
 
 <section class="band" id="tonight">
   <div class="wrap">
+    <svg class="dood " viewBox="0 0 220 170" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#bbWob)"><path d="M20 26q0-14 14-14h82q14 0 14 14v36q0 14-14 14H64l-22 20 2-20H34q-14 0-14-14Z"/><path d="M46 36h58M46 54h36"/><path d="M206 92q0-12-12-12h-52q-12 0-12 12v26q0 12 12 12h32l18 18-2-18h4q12 0 12-12Z" fill="var(--bg)"/><path d="M168 118c-14-9-14-22-5-22 4 0 5 4 5 4s1-4 5-4c9 0 9 13-5 22Z" fill="#7b1e2e" stroke="none"/></g></svg>
     <h2>What happens at Boba &amp; Bills</h2>
     <p class="lead bh">Grab a drink, <mark>sit with other Foothill students</mark>, and talk about <mark>the decisions that shape your classes, costs and campus</mark>. Here is what launch day is for.</p>
     <div class="cols">
@@ -384,12 +366,9 @@ footer p{color:#cec3bb;margin-top:8px}
     <p class="lead">An idea from one student can reach Sacramento. Tap each stop to see what happens there.</p>
     <div class="route" id="route">
       <svg viewBox="0 0 1000 230" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d2737"/><stop offset="1" stop-color="#6c1826"/></linearGradient></defs>
-        <rect width="1000" height="230" fill="url(#sky)"/>
-        <g fill="#9a3444" opacity=".55"><circle cx="160" cy="40" r="70"/><circle cx="820" cy="30" r="90"/></g>
-        <g transform="translate(40,70)"><rect x="0" y="40" width="110" height="60" rx="6" fill="#f8f5f3"/><rect x="0" y="40" width="110" height="10" fill="#d9cec7"/><path d="M-6 42 55 8 116 42Z" fill="#c7b2a4"/><g fill="#7b1e2e"><rect x="14" y="60" width="16" height="22" rx="3"/><rect x="47" y="60" width="16" height="40" rx="3"/><rect x="80" y="60" width="16" height="22" rx="3"/></g></g>
-        <g transform="translate(830,52)"><rect x="0" y="72" width="140" height="46" rx="4" fill="#f8f5f3"/><rect x="45" y="44" width="50" height="30" fill="#e6ded8"/><path d="M45 46a25 25 0 0 1 50 0Z" fill="#c7b2a4"/><rect x="67" y="6" width="6" height="16" fill="#c7b2a4"/><circle cx="70" cy="22" r="7" fill="#c7b2a4"/><g fill="#beb0a6"><rect x="12" y="80" width="8" height="34"/><rect x="34" y="80" width="8" height="34"/><rect x="98" y="80" width="8" height="34"/><rect x="120" y="80" width="8" height="34"/></g><rect x="60" y="88" width="20" height="30" rx="3" fill="#7b1e2e"/></g>
-        <g id="hillArt"></g>
+        <g class="ink" transform="translate(40,70)"><rect x="0" y="40" width="110" height="60" rx="6" fill="#f8f5f3"/><rect x="0" y="40" width="110" height="10" fill="#d9cec7"/><path d="M-6 42 55 8 116 42Z" fill="#c7b2a4"/><g fill="#7b1e2e"><rect x="14" y="60" width="16" height="22" rx="3"/><rect x="47" y="60" width="16" height="40" rx="3"/><rect x="80" y="60" width="16" height="22" rx="3"/></g></g>
+        <g class="ink" transform="translate(830,52)"><rect x="0" y="72" width="140" height="46" rx="4" fill="#f8f5f3"/><rect x="45" y="44" width="50" height="30" fill="#e6ded8"/><path d="M45 46a25 25 0 0 1 50 0Z" fill="#c7b2a4"/><rect x="67" y="6" width="6" height="16" fill="#c7b2a4"/><circle cx="70" cy="22" r="7" fill="#c7b2a4"/><g fill="#beb0a6"><rect x="12" y="80" width="8" height="34"/><rect x="34" y="80" width="8" height="34"/><rect x="98" y="80" width="8" height="34"/><rect x="120" y="80" width="8" height="34"/></g><rect x="60" y="88" width="20" height="30" rx="3" fill="#7b1e2e"/></g>
+        <g id="hillArt" class="ink"></g>
         <path id="trk" d="M95 196 C230 196 250 150 340 150 S470 196 560 186 S690 140 760 150 S860 196 900 196" fill="none" stroke="#5e1422" stroke-width="14" stroke-linecap="round"/>
         <path id="trkFill" d="M95 196 C230 196 250 150 340 150 S470 196 560 186 S690 140 760 150 S860 196 900 196" fill="none" stroke="#c7b2a4" stroke-width="6" stroke-linecap="round"/>
         <g id="marks" fill="#f8f5f3" stroke="#5e1422" stroke-width="5"><circle cx="95" cy="196" r="13"/><circle cx="340" cy="150" r="13"/><circle cx="560" cy="186" r="13"/><circle cx="760" cy="150" r="13"/><circle cx="900" cy="196" r="13"/></g>
@@ -438,8 +417,9 @@ footer p{color:#cec3bb;margin-top:8px}
   </div>
 </section>
 
-<section class="band" id="photos" style="background:var(--tea2)">
+<section class="band" id="photos">
   <div class="wrap">
+    <svg class="dood " viewBox="0 0 220 170" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#bbWob)"><path d="M24 56h36l12-20h56l12 20h36q10 0 10 10v72q0 10-10 10H24q-10 0-10-10V66q0-10 10-10Z"/><circle cx="100" cy="100" r="30"/><path d="M86 100q14 14 28 0M90 90h.1M110 90h.1M160 76h8"/><path d="M196 34l10-14M206 48l14-4M184 26l2-16"/></g></svg>
     <div class="galHead">
       <div>
         <h2>Foothill students in action</h2>
@@ -488,6 +468,7 @@ footer p{color:#cec3bb;margin-top:8px}
 
 <section class="band" id="learn">
   <div class="wrap">
+    <svg class="dood " viewBox="0 0 220 190" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#bbWob)"><path d="M64 16h74l26 26v96q0 6-6 6H64q-6 0-6-6V22q0-6 6-6Z"/><path d="M138 16v26h26M78 42h36M78 60h64"/><path d="M92 88q6 7 12 0M122 88q6 7 12 0M108 104q6 6 12 0"/><path d="M90 144l-14 30h-14M130 144l12 30h16"/><path d="M58 104 32 84M164 104l24-22V44M188 46l26 8-26 12" /><path d="M188 46l26 8-26 12Z" fill="#7b1e2e"/><path d="M8 150h30M2 132h22"/></g></svg>
     <h2>How a California bill becomes law</h2>
     <p class="lead">The short version, so you can follow any bill we talk about.</p>
     <div class="learnGrid">
@@ -531,6 +512,7 @@ footer p{color:#cec3bb;margin-top:8px}
   <div class="wrap">
     <div class="formGrid">
       <div>
+        <svg class="dood " viewBox="0 0 220 170" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#bbWob)"><path d="M150 16l34 26-78 92-42 18 8-46Z"/><path d="M130 40l34 26M72 106l34 28"/><path d="M64 152l5-24 16 14Z" fill="currentColor"/><path d="M14 152c10-22 18-14 14-2s10 10 16-6"/><path d="M196 92l16 4M190 114l12 12"/></g></svg>
         <h2>How was it?</h2>
         <p class="lead">Two minutes, anonymous unless you choose to leave a name. Your feedback shapes the next Boba &amp; Bills.</p>
       </div>
@@ -602,12 +584,6 @@ footer p{color:#cec3bb;margin-top:8px}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* pearls in the cup */
-const pg=document.getElementById('bbCupPearls');
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-let pearls='';
-for(let row=0;row<4;row++){for(let i=0;i<9;i++){const x=88+i*18+rnd()*6+(row%2)*8,y=372-row*17-rnd()*5;if(x<102+row*-2||x>228)continue;pearls+=`<circle class="bob" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="url(#pearl)"/>`}}
-pg.innerHTML=pearls;
-
 /* pathway */
 const stops=[
  ['Foothill students','You','It starts with you: a cost, a class, a policy that isn\'t working. Raise it at Boba & Bills, in this Hub, or directly with a student rep.'],
@@ -658,10 +634,10 @@ const topics=[
  ['Housing insecurity','Taro milk tea','Rent in the Bay Area shapes where students live, sleep and study.','What would help students who are struggling with housing?','#8f8b92'],
  ['Transportation','Thai tea','Getting to campus takes time and money, whether by bus, car or bike.','What makes getting to Foothill harder than it should be?','#a9745a'],
  ['Mental health','Lavender cream','Stress, burnout and access to counseling affect learning.','What support do you wish were easier to reach?','#b4b3ba'],
- ['Transfer pathways','Strawberry oolong','Clear transfer routes save students time and units.','Where did you get stuck planning your transfer?','#c4838b'],
+ ['Transfer pathways','Strawberry oolong','Clear transfer routes save students time and units.','Where did you get stuck planning your transfer?','#9a3b46'],
  ['Student representation','House special','Students have seats on committees and in statewide advocacy.','Where should student voices be heard that they aren\'t yet?','#cfb297']
 ];
-const cup=c=>`<svg viewBox="0 0 44 58" aria-hidden="true"><path d="M6 12h32l-4 42q0 3-3 3H13q-3 0-3-3z" fill="${c}"/><path d="M4 8h36v6H4z" fill="#fffdfc"/><rect x="24" y="0" width="5" height="16" rx="2" fill="#fffdfc"/><circle cx="16" cy="50" r="3.5" fill="#24140e"/><circle cx="23" cy="51" r="3.5" fill="#24140e"/><circle cx="30" cy="49" r="3.5" fill="#24140e"/><circle cx="20" cy="44" r="3.5" fill="#24140e"/><circle cx="27" cy="44" r="3.5" fill="#24140e"/></svg>`;
+const cup=c=>`<svg viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#bbWob)"><path d="M76 40 86 6" stroke="#7b1e2e" stroke-width="9"/><path d="M22 42h76l-10 104q-1 7-8 7H40q-7 0-8-7Z" fill="var(--bg)"/><path d="M26 62h68l-8 82q-1 6-7 6H41q-6 0-7-6Z" fill="${c}" stroke="none"/><path d="M22 42h76l-10 104q-1 7-8 7H40q-7 0-8-7ZM14 41h92"/><g fill="#1a1718" stroke="none"><circle cx="46" cy="140" r="6"/><circle cx="60" cy="142" r="6"/><circle cx="74" cy="140" r="6"/><circle cx="53" cy="128" r="6"/><circle cx="68" cy="128" r="6"/></g></g></svg>`;
 document.getElementById('menu').innerHTML=topics.map(t=>`<article class="drink">${cup(t[4])}<div><h3>${esc(t[0])}</h3><i>${esc(t[1])}</i><p>${esc(t[2])}</p><q>${esc(t[3])}</q></div></article>`).join('');
 
 /* bill steps */
@@ -751,9 +727,7 @@ fill(0);if(quiet()||!('IntersectionObserver' in window))print(0);else{lift.style
 const tw=['Free boba','Real conversations','Your voice','Sip. Discuss. Advocate.','Foothill Student Advocacy Hub'];
 const tset=tw.map(w=>`<span>${esc(w)}<i></i></span>`).join('');
 document.getElementById('tick').innerHTML=tset+tset+tset+tset;
-/* fizz bubbles in the cup */
-let fz='';for(let i=0;i<9;i++){fz+=`<circle class="fz" cx="${(110+rnd()*100).toFixed(1)}" cy="${(330+rnd()*30).toFixed(1)}" r="${(2+rnd()*3).toFixed(1)}" fill="#fff" style="animation-delay:${(i*0.5).toFixed(1)}s"/>`}
-document.getElementById('fizz').innerHTML=fz;
+
 /* scroll reveal, only for things below the first screen */
 const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!still&&'IntersectionObserver' in window){

@@ -684,6 +684,41 @@ section#v-boba-bills .tag{font-size:clamp(28px,3.2vw,38px)}
 section#v-boba-bills :is(.hub,.btn,.sub .nav a,.q b,.stop b),#boba-banner .btn{font-size:21px;line-height:1.15}
 section#v-boba-bills .drink i{font-size:19px}
 #boba-banner .sub{font-size:20px;text-transform:none}
+/* Boba & Bills: ink on white, handwriting, doodles, lots of air (Ivy likes heytea.com; every drawing here is our own) */
+section#v-boba-bills{--bg:light-dark(#fff,#151314);--card:var(--bg);--ink:light-dark(#1a1718,#f3f1f0);--soft:light-dark(#5b5657,#bdb8b8);--line:light-dark(#cfcbca,#4a4546);--tea2:light-dark(#efe7df,#3a302a);background:var(--bg);color:var(--ink)}
+section#v-boba-bills :is(h1,h2){text-transform:lowercase;color:var(--ink)}section#v-boba-bills .hero h1{color:var(--ink)}
+section#v-boba-bills .hero{background:none}section#v-boba-bills .hero::before{display:none!important}
+section#v-boba-bills .band:not(.hero){padding-block:clamp(64px,9vw,130px)}section#v-boba-bills #reps{padding-top:0!important}
+section#v-boba-bills .hub{background:none;color:var(--soft);padding:0}section#v-boba-bills .tag{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}section#v-boba-bills .tag::before{display:none!important}
+section#v-boba-bills .launch{background:none;border:0;padding:0}
+section#v-boba-bills .ticket{border:0;border-block:2px solid var(--ink);padding:22px 0;background:none}section#v-boba-bills .ticket::before,section#v-boba-bills .ticket::after{display:none}
+section#v-boba-bills .q,section#v-boba-bills .stop{background:none;border:0;border-top:2px solid var(--ink);padding:16px 0}section#v-boba-bills .q svg circle{fill:var(--wineBg)}section#v-boba-bills .q:first-child svg path{fill:#fff}
+section#v-boba-bills .stop{padding-inline:10px}section#v-boba-bills .stop[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+section#v-boba-bills .card{background:none;border:0!important;box-shadow:none!important;padding:0}section#v-boba-bills .cols{gap:clamp(28px,4vw,56px)}
+section#v-boba-bills .goal .dot{width:26px;height:26px;align-self:flex-start;border-radius:0!important;box-shadow:none;background:var(--ink);-webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat;--tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M29 7C16 0 4 9 5 21c1 11 13 16 22 12 8-4 10-13 7-20M12 19l7 8L36 5'/%3E%3C/svg%3E")}
+section#v-boba-bills .ticker{background:none;color:var(--ink);border-block:2px solid var(--ink)}section#v-boba-bills .tickTrack i{background:var(--ink);box-shadow:none;width:9px;height:9px}
+section#v-boba-bills .dood{float:right;width:clamp(84px,17vw,210px);height:auto;margin:0 0 12px 20px;color:var(--ink)}
+section#v-boba-bills :is(.cols,.learnGrid,.gc){clear:both}section#v-boba-bills .gc::before,section#v-boba-bills .gcGlow{display:none!important}
+@media(min-width:1001px){section#v-boba-bills #tonight .cols{grid-template-columns:repeat(4,minmax(0,1fr))}}section#v-boba-bills .btn:not(.ghost){background:var(--burBg);border-color:var(--burBg);color:#fff}
+section#v-boba-bills .cupBox{color:var(--ink)}section#v-boba-bills .sway{transform-origin:210px 430px}
+section#v-boba-bills .route{background:none;overflow:visible}section#v-boba-bills .route .ink *{fill:var(--bg);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}section#v-boba-bills .route .ink{filter:url(#bbWob)}
+section#v-boba-bills #trk{stroke:var(--ink);stroke-width:3}section#v-boba-bills #trkFill{stroke:var(--wine);stroke-width:6}section#v-boba-bills #marks circle{fill:var(--bg);stroke:var(--ink);stroke-width:3.5}section#v-boba-bills #marks circle.on{fill:var(--wine)}
+section#v-boba-bills .pathOut{background:none;border:0;padding:8px 0;max-width:46em}
+section#v-boba-bills .me{background:none;border:0;padding:0;margin-block:clamp(56px,8vw,110px)}
+section#v-boba-bills .menuBand{background:none;color:var(--ink)}section#v-boba-bills .menuBand :is(.lead,.rcpHint){color:var(--soft)}
+section#v-boba-bills .menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(48px,6vw,84px) clamp(24px,3.4vw,52px);margin-top:clamp(36px,5vw,70px)}
+section#v-boba-bills .drink{background:none!important;border:0;padding:0;display:block;text-align:center}section#v-boba-bills .drink svg{width:min(150px,70%);height:auto;margin:0 auto 14px;display:block;color:var(--ink)}
+section#v-boba-bills .drink :is(h3,q){color:var(--ink)}section#v-boba-bills .drink :is(i,p){color:var(--soft)}
+@media(max-width:980px){section#v-boba-bills .menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){section#v-boba-bills .menu{grid-template-columns:minmax(0,1fr);gap:36px}section#v-boba-bills .drink{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;text-align:left}section#v-boba-bills .drink svg{width:84px;margin:0}}
+section#v-boba-bills .rcp{border-top:2px solid var(--ink)}section#v-boba-bills .rcp h3{color:var(--ink)}
+section#v-boba-bills .rcp .chip{color:var(--ink);border-color:var(--line)}section#v-boba-bills .rcp .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+section#v-boba-bills .rcp .btn{background:var(--wineBg);border-color:var(--wineBg);color:#fff}section#v-boba-bills .rcp .btn.ghost{background:none;color:var(--ink);border-color:var(--ink)}section#v-boba-bills .rcp :is(.chip,.btn):focus-visible{outline-color:var(--wine)}
+section#v-boba-bills .rcpBox{background:#fff;border:3px solid #1a1718;color:#1a1718;box-shadow:none}section#v-boba-bills .rcpBox::before{background:#1a1718;box-shadow:none}section#v-boba-bills .rcpBox::after{display:none}section#v-boba-bills .rcpPaper{background:#fff}section#v-boba-bills .rcpLift{filter:drop-shadow(0 0 1px #1a1718) drop-shadow(0 8px 12px rgba(20,16,16,.22))}
+section#v-boba-bills .steps{gap:26px}section#v-boba-bills .steps li,section#v-boba-bills .links a{background:none;border:0;padding:0}section#v-boba-bills .steps li span{background:none;color:var(--ink);border:2.5px solid var(--ink);font:700 25px/1 var(--hand)}
+section#v-boba-bills .links a{border-bottom:2px solid var(--ink);padding-bottom:14px}
+section#v-boba-bills :is(.card,.q,.links a,.steps li):hover{box-shadow:none!important;transform:none!important}
+section#v-boba-bills :is(input[type=text],textarea,.pearl){background:var(--bg);border-color:var(--ink)}
 .crewPic{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 42%}
 @media(max-width:700px){.crewPic{aspect-ratio:4/3}}
 .heroPics img[src*=find-a-way]{object-position:50% 100%}
